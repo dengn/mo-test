@@ -1,0 +1,47 @@
+{
+  "project": "mem0ai/mem0",
+  "key": "mem0",
+  "app_commit": "cae3d8cda89437863e047a311688d7f44cceef60",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "mem0",
+  "workload": "通过记忆历史组件保存会话消息并检索最近消息",
+  "upstream": "https://github.com/mem0ai/mem0/tree/cae3d8cda89437863e047a311688d7f44cceef60",
+  "adaptation": "patches/mem0.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "mem0/memory/main.py",
+    "mem0/memory/matrixone_history.py",
+    "mem0/memory/storage.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "mem0-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "mem0",
+        "sweep_mem0_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "mem0-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "mem0",
+        "sweep_capacity_mem0_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_mem0.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "mem0",
+        "case_mem0_<unique>"
+      ]
+    }
+  }
+}

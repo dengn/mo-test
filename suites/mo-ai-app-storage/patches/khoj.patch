@@ -1,0 +1,274 @@
+diff --git a/src/khoj/app/settings.py b/src/khoj/app/settings.py
+index f52a812..ef9a206 100644
+--- a/src/khoj/app/settings.py
++++ b/src/khoj/app/settings.py
+@@ -188,6 +188,11 @@ DATABASES = {
+     }
+ }
+ 
++if lock_url := os.environ.get("KHOJ_MATRIXONE_PROCESS_LOCK_URL"):
++    from khoj.database.matrixone_locks import process_lock_database
++    DATABASES["process_locks"] = process_lock_database(lock_url)
++    DATABASE_ROUTERS = ["khoj.database.matrixone_locks.ProcessLockRouter"]
++
+ # User Settings
+ AUTH_USER_MODEL = "database.KhojUser"
+ 
+diff --git a/src/khoj/database/adapters/__init__.py b/src/khoj/database/adapters/__init__.py
+index ba07462..cc5d05e 100644
+--- a/src/khoj/database/adapters/__init__.py
++++ b/src/khoj/database/adapters/__init__.py
+@@ -586,73 +586,7 @@ def get_or_create_search_models():
+     return search_models
+ 
+ 
+-class ProcessLockAdapters:
+-    @staticmethod
+-    def get_process_lock(process_name: str):
+-        return ProcessLock.objects.filter(name=process_name).first()
+-
+-    @staticmethod
+-    def set_process_lock(process_name: str, max_duration_in_seconds: int = 600):
+-        return ProcessLock.objects.create(name=process_name, max_duration_in_seconds=max_duration_in_seconds)
+-
+-    @staticmethod
+-    def is_process_locked_by_name(process_name: str):
+-        process_lock = ProcessLock.objects.filter(name=process_name).first()
+-        if not process_lock:
+-            return False
+-        return ProcessLockAdapters.is_process_locked(process_lock)
+-
+-    @staticmethod
+-    def is_process_locked(process_lock: ProcessLock):
+-        started_at_ts = process_lock.started_at
+-        # Ensure started_at_ts is timezone-aware (UTC) if it's naive
+-        if django_timezone.is_naive(started_at_ts):
+-            started_at_ts = django_timezone.make_aware(started_at_ts, timezone.utc)
+-
+-        max_duration_in_seconds = process_lock.max_duration_in_seconds
+-        if started_at_ts + timedelta(seconds=max_duration_in_seconds) < datetime.now(tz=timezone.utc):
+-            process_lock.delete()
+-            logger.info(f"🔓 Deleted stale {process_lock.name} process lock on timeout")
+-            return False
+-        return True
+-
+-    @staticmethod
+-    def remove_process_lock(process_lock: ProcessLock):
+-        return process_lock.delete()
+-
+-    @staticmethod
+-    def run_with_lock(func: Callable, operation: ProcessLock.Operation, max_duration_in_seconds: int = 600, **kwargs):
+-        # Exit early if process lock is already taken
+-        if ProcessLockAdapters.is_process_locked_by_name(operation):
+-            logger.debug(f"🔒 Skip executing {func} as {operation} lock is already taken")
+-            return
+-
+-        success = False
+-        process_lock = None
+-        try:
+-            # Set process lock
+-            process_lock = ProcessLockAdapters.set_process_lock(operation, max_duration_in_seconds)
+-            logger.info(f"🔐 Locked {operation} to execute {func}")
+-
+-            # Execute Function
+-            with timer(f"🔒 Run {func} with {operation} process lock", logger):
+-                func(**kwargs)
+-            success = True
+-        except IntegrityError as e:
+-            logger.debug(f"⚠️ Unable to create the process lock for {func} with {operation}: {e}")
+-            success = False
+-        except Exception as e:
+-            logger.error(f"🚨 Error executing {func} with {operation} process lock: {e}", exc_info=True)
+-            success = False
+-        finally:
+-            # Remove Process Lock
+-            if process_lock:
+-                ProcessLockAdapters.remove_process_lock(process_lock)
+-                logger.info(
+-                    f"🔓 Unlocked {operation} process after executing {func} {'Succeeded' if success else 'Failed'}"
+-                )
+-            else:
+-                logger.debug(f"Skip removing {operation} process lock as it was not set")
++from khoj.database.process_locks import ProcessLockAdapters
+ 
+ 
+ @util.close_old_connections
+diff --git a/src/khoj/database/matrixone_locks.py b/src/khoj/database/matrixone_locks.py
+new file mode 100644
+index 0000000..26fcd25
+--- /dev/null
++++ b/src/khoj/database/matrixone_locks.py
+@@ -0,0 +1,25 @@
++from urllib.parse import unquote, urlsplit
++
++def process_lock_database(url: str) -> dict:
++    import pymysql
++    pymysql.install_as_MySQLdb()
++    parsed=urlsplit(url)
++    if parsed.scheme not in {"matrixone","mysql"} or not parsed.path.strip("/"):
++        raise ValueError("KHOJ_MATRIXONE_PROCESS_LOCK_URL requires a MatrixOne database")
++    return {"ENGINE":"django.db.backends.mysql","NAME":unquote(parsed.path[1:]),
++            "HOST":parsed.hostname,"PORT":parsed.port or 6001,"USER":unquote(parsed.username or ""),
++            "PASSWORD":unquote(parsed.password or ""),"OPTIONS":{"charset":"utf8mb4"}}
++
++
++class ProcessLockRouter:
++    def db_for_read(self, model, **hints):
++        if model._meta.label_lower == "database.processlock":
++            return "process_locks"
++        return None
++
++    db_for_write = db_for_read
++
++    def allow_migrate(self, db, app_label, model_name=None, **hints):
++        if db == "process_locks":
++            return app_label == "database" and model_name == "processlock"
++        return None
+diff --git a/src/khoj/database/process_locks.py b/src/khoj/database/process_locks.py
+new file mode 100644
+index 0000000..bdfe861
+--- /dev/null
++++ b/src/khoj/database/process_locks.py
+@@ -0,0 +1,78 @@
++from datetime import datetime, timedelta, timezone
++import logging
++from typing import Callable
++from django.db.utils import IntegrityError
++from django.utils import timezone as django_timezone
++from khoj.database.models import ProcessLock
++from khoj.utils.timing import timer
++
++logger = logging.getLogger(__name__)
++
++
++class ProcessLockAdapters:
++    @staticmethod
++    def get_process_lock(process_name: str):
++        return ProcessLock.objects.filter(name=process_name).first()
++
++    @staticmethod
++    def set_process_lock(process_name: str, max_duration_in_seconds: int = 600):
++        return ProcessLock.objects.create(name=process_name, max_duration_in_seconds=max_duration_in_seconds)
++
++    @staticmethod
++    def is_process_locked_by_name(process_name: str):
++        process_lock = ProcessLock.objects.filter(name=process_name).first()
++        if not process_lock:
++            return False
++        return ProcessLockAdapters.is_process_locked(process_lock)
++
++    @staticmethod
++    def is_process_locked(process_lock: ProcessLock):
++        started_at_ts = process_lock.started_at
++        # Ensure started_at_ts is timezone-aware (UTC) if it's naive
++        if django_timezone.is_naive(started_at_ts):
++            started_at_ts = django_timezone.make_aware(started_at_ts, timezone.utc)
++
++        max_duration_in_seconds = process_lock.max_duration_in_seconds
++        if started_at_ts + timedelta(seconds=max_duration_in_seconds) < datetime.now(tz=timezone.utc):
++            process_lock.delete()
++            logger.info(f"🔓 Deleted stale {process_lock.name} process lock on timeout")
++            return False
++        return True
++
++    @staticmethod
++    def remove_process_lock(process_lock: ProcessLock):
++        return process_lock.delete()
++
++    @staticmethod
++    def run_with_lock(func: Callable, operation: ProcessLock.Operation, max_duration_in_seconds: int = 600, **kwargs):
++        # Exit early if process lock is already taken
++        if ProcessLockAdapters.is_process_locked_by_name(operation):
++            logger.debug(f"🔒 Skip executing {func} as {operation} lock is already taken")
++            return
++
++        success = False
++        process_lock = None
++        try:
++            # Set process lock
++            process_lock = ProcessLockAdapters.set_process_lock(operation, max_duration_in_seconds)
++            logger.info(f"🔐 Locked {operation} to execute {func}")
++
++            # Execute Function
++            with timer(f"🔒 Run {func} with {operation} process lock", logger):
++                func(**kwargs)
++            success = True
++        except IntegrityError as e:
++            logger.debug(f"⚠️ Unable to create the process lock for {func} with {operation}: {e}")
++            success = False
++        except Exception as e:
++            logger.error(f"🚨 Error executing {func} with {operation} process lock: {e}", exc_info=True)
++            success = False
++        finally:
++            # Remove Process Lock
++            if process_lock:
++                ProcessLockAdapters.remove_process_lock(process_lock)
++                logger.info(
++                    f"🔓 Unlocked {operation} process after executing {func} {'Succeeded' if success else 'Failed'}"
++                )
++            else:
++                logger.debug(f"Skip removing {operation} process lock as it was not set")
+diff --git a/src/khoj/utils/helpers.py b/src/khoj/utils/helpers.py
+index 1c07a26..84903c0 100644
+--- a/src/khoj/utils/helpers.py
++++ b/src/khoj/utils/helpers.py
+@@ -190,24 +190,7 @@ def get_class_by_name(name: str) -> object:
+     return getattr(import_module(module_name), class_name)
+ 
+ 
+-class timer:
+-    """Context manager to log time taken for a block of code to run"""
+-
+-    def __init__(self, message: str, logger: logging.Logger, device: torch.device = None, log_level=logging.DEBUG):
+-        self.message = message
+-        self.logger = logger.debug if log_level == logging.DEBUG else logger.info
+-        self.device = device
+-
+-    def __enter__(self):
+-        self.start = perf_counter()
+-        return self
+-
+-    def __exit__(self, *_):
+-        elapsed = perf_counter() - self.start
+-        if self.device is None:
+-            self.logger(f"{self.message}: {elapsed:.3f} seconds")
+-        else:
+-            self.logger(f"{self.message}: {elapsed:.3f} seconds on device: {self.device}")
++from khoj.utils.timing import timer
+ 
+ 
+ class LRU(OrderedDict):
+diff --git a/src/khoj/utils/timing.py b/src/khoj/utils/timing.py
+new file mode 100644
+index 0000000..54640a8
+--- /dev/null
++++ b/src/khoj/utils/timing.py
+@@ -0,0 +1,28 @@
++from __future__ import annotations
++
++import logging
++from time import perf_counter
++from typing import TYPE_CHECKING
++
++if TYPE_CHECKING:
++    import torch
++
++
++class timer:
++    """Context manager to log time taken for a block of code to run"""
++
++    def __init__(self, message: str, logger: logging.Logger, device: torch.device = None, log_level=logging.DEBUG):
++        self.message = message
++        self.logger = logger.debug if log_level == logging.DEBUG else logger.info
++        self.device = device
++
++    def __enter__(self):
++        self.start = perf_counter()
++        return self
++
++    def __exit__(self, *_):
++        elapsed = perf_counter() - self.start
++        if self.device is None:
++            self.logger(f"{self.message}: {elapsed:.3f} seconds")
++        else:
++            self.logger(f"{self.message}: {elapsed:.3f} seconds on device: {self.device}")

@@ -1,0 +1,164 @@
+"""Retained workloads on audited project-specific repositories."""
+import asyncio
+import datetime
+import json
+import os
+from pathlib import Path
+import sys
+from uuid import UUID
+
+PROJECTS={"kag","llmgraphbuilder","everos","aichat","maibot","deeptutor","evidently","opensre"}
+
+async def build(project,name,out):
+    root=Path(__file__).resolve().parents[1]
+    native="mysql+pymysql://root:111@127.0.0.1:16001/"+name
+    plugin=native.replace("mysql+","matrixone+")
+    def thread(fn):
+        async def call(*args):
+            return await asyncio.to_thread(fn,*args)
+        return call
+    if project=="deeptutor":
+        sys.path.insert(0,str(root/"sources/deeptutor"))
+        from deeptutor.services.session.sqlite_store import SQLiteSessionStore
+        os.environ["DEEPTUTOR_REWARD_MATRIXONE_URL"]=plugin
+        store=SQLiteSessionStore(out/"ancillary.sqlite")
+        async def put(i):
+            result=await store.upsert_reading_quiz_reward("book"+str(i),1,5)
+            assert result["stars"]==5
+        async def get(i):
+            records=await store.list_reading_quiz_rewards("book"+str(i))
+            assert [(r["locator"],r["stars"]) for r in records]==[(1,5)]
+        async def reopen():
+            nonlocal store
+            store._matrixone_rewards.engine.dispose()
+            store=SQLiteSessionStore(out/"ancillary.sqlite")
+    elif project=="everos":
+        sys.path.insert(0,str(root/"sources/everos/src"))
+        from everos.config import SqliteSettings
+        from everos.infra.persistence.memory_root import MemoryRoot
+        from everos.infra.persistence.sqlite.sqlite_manager import SqliteDatabase
+        from everos.infra.persistence.sqlite.repositories import SqliteRepos
+        from everos.infra.persistence.sqlite.stores import SqliteReflectionReportStore
+        from everos.memory.models import ReflectionReport
+        os.environ["EVEROS_REFLECTION_MATRIXONE_URL"]=native.replace("+pymysql","+asyncmy")
+        def new():
+            db=SqliteDatabase(MemoryRoot(out/"root"),SqliteSettings())
+            repo=SqliteRepos.over(db).reflection_report
+            return db,repo,SqliteReflectionReportStore(repo)
+        db,repo,store=new()
+        await db.create_schema()
+        async def put(i):
+            await store.create(ReflectionReport(id=str(i),cluster_id="c"+str(i),owner_id="u",app_id="a",project_id="p",mode="init",source_members=[("合成-"+str(i),"episode")],merged_entry_id="output"+str(i),deprecated_fact_count=0))
+        async def get(i):
+            row=await repo.get_latest_for_cluster("c"+str(i))
+            assert row and row.id==str(i) and row.source_count==1 and row.merged_entry_id=="output"+str(i)
+        async def reopen():
+            nonlocal db,repo,store
+            await db.dispose()
+            db,repo,store=new()
+    elif project=="evidently":
+        from sqlalchemy import create_engine
+        from evidently.ui.service.base import Project,User
+        from evidently.ui.service.storage.sql.metadata import SQLProjectMetadataStorage
+        from evidently.ui.service.storage.sql.models import Base
+        def new():
+            engine=create_engine(plugin)
+            return engine,SQLProjectMetadataStorage(engine)
+        engine,store=new()
+        Base.create_all(engine);user=User(id=UUID(int=100),name="本地作者")
+        async def put(i):
+            await store.add_project(Project(id=UUID(int=i+2),name=f"监控 {i}",description=f"描述 {i}",created_at=datetime.datetime(2026,1,1)),user)
+        async def get(i):
+            row=await store.get_project(UUID(int=i+2))
+            assert row.name==f"监控 {i}" and row.description==f"描述 {i}"
+        async def reopen():
+            nonlocal engine,store
+            engine.dispose()
+            engine,store=new()
+    else:
+        if project=="kag":
+            os.environ["KAG_CHECKPOINT_MATRIXONE_URL"]=native
+            sys.path.insert(0,str(root/"sources/kag"))
+            from kag.common.checkpointer import CheckpointerManager as Manager
+            cfg={"type":"matrixone","ckpt_dir":str(out/"checkpoint")}
+            store=Manager.get_checkpointer(cfg)
+            def insert(i):store.write_to_ckpt(str(i),{"seq":i,"key":"检查点"})
+            def fetch(i):assert store.read_from_ckpt(str(i))=={"seq":i,"key":"检查点"}
+            def reset():
+                nonlocal store
+                Manager.close();store=Manager.get_checkpointer(cfg)
+        elif project=="llmgraphbuilder":
+            os.environ["GRAPH_BUILDER_MATRIXONE_HISTORY_URL"]=native
+            sys.path.insert(0,str(root/"sources/llmgraphbuilder/backend"))
+            from src.chat_history import create_neo4j_chat_message_history,get_user_session_id
+            from src.matrixone_chat_history import history_engine
+            def history(i):
+                email=f"user-{i}@local.invalid"
+                return create_neo4j_chat_message_history(None,get_user_session_id(email,"local"),email,"local")
+            def insert(i):history(i).add_user_message(f"消息 {i}")
+            def fetch(i):
+                rows=history(i).messages
+                assert [(m.type,m.content) for m in rows]==[("human",f"消息 {i}")]
+            def reset():history_engine(native).dispose();history_engine.cache_clear()
+        elif project=="maibot":
+            os.environ["MAIBOT_MATRIXONE_REGISTRY_URL"]=plugin
+            sys.path.insert(0,str(root/"sources/maibot"))
+            from src.host.registry import Registry
+            folder=out/"host";folder.mkdir()
+            store=Registry(folder);store.create()
+            def ident(i):return f"{i+2:032x}"
+            def insert(i):store.add_bot("助理"+str(i),folder/"bots"/str(i),owned=True,initialization="initialized",bot_id=ident(i))
+            def fetch(i):
+                bot=store.get_bot(ident(i))
+                assert bot.name=="助理"+str(i) and bot.initialization=="initialized"
+            def reset():
+                nonlocal store
+                store.remote.engine.dispose();store=Registry(folder)
+        elif project=="aichat":
+            os.environ["ACF_DATA_DIR"]=str(out/"private")
+            from acf import config,db,projects
+            config.settings.db_url=plugin
+            db.init_db()
+            with db.session_scope() as session:
+                user=db.User(email="local@example.invalid",name="fixture",password_hash="fixture");session.add(user);session.flush();uid=user.id
+            ids={}
+            def insert(i):
+                with db.session_scope() as session:
+                    p=projects.create(session,uid,{"name":f"任务{i}","instructions":f"指令 {i} 🪶"})
+                    session.flush();key=p.id
+                ids[i]=key
+            def fetch(i):
+                with db.session_scope() as session:
+                    p=projects.own(session,uid,ids[i])
+                    assert (p.name,p.instructions)==(f"任务{i}",f"指令 {i} 🪶")
+            def reset():
+                (out/"project-ids.json").write_text(json.dumps(ids))
+                db.init_db()
+        elif project=="opensre":
+            import types
+            path=root/"sources/opensre";sys.path.insert(0,str(path))
+            key="gateway.core.storage"
+            if key not in sys.modules:
+                mod=types.ModuleType(key);mod.__path__=[str(path/"gateway/core/storage")];sys.modules[key]=mod
+            from gateway.core.storage.events.repository import handled_slack_event_repository
+            os.environ["OPENSRE_MATRIXONE_HANDLED_EVENTS_URL"]=native.replace("mysql+pymysql","matrixone")
+            store=handled_slack_event_repository(None)
+            def insert(i):
+                key=f"event-{i}"
+                assert store.claim(key) and store.confirm(key)
+            def fetch(i):assert store.claim(f"event-{i}") is False
+            def reset():
+                nonlocal store
+                store=handled_slack_event_repository(None)
+        else:raise ValueError(project)
+        put,get,reopen=thread(insert),thread(fetch),thread(reset)
+    await put(-1)
+    async def op(kind,i):
+        if kind=="write":await put(i)
+        else:await get(-1)
+    async def cold(ids):
+        await reopen()
+        await get(-1)
+        for start in range(0,len(ids),8):
+            await asyncio.gather(*(get(i) for i in ids[start:start+8]))
+    return op,cold

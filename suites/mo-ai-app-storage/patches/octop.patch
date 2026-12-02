@@ -1,0 +1,108 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 0a4a4e5..cf66f6a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -60,6 +60,7 @@ dependencies = [
+ ]
+ 
+ [project.optional-dependencies]
++matrixone = ["sqlalchemy>=2.0,<3", "pymysql>=1.1,<2"]
+ # PEP 621 extras — kept so `pip install -e ".[dev]"` keeps working for
+ # legacy / CI flows. `uv sync` reads `[dependency-groups].dev` below.
+ dev = [
+diff --git a/src/octop/infra/db/repos/skill_packages.py b/src/octop/infra/db/repos/skill_packages.py
+index a535292..1619da0 100644
+--- a/src/octop/infra/db/repos/skill_packages.py
++++ b/src/octop/infra/db/repos/skill_packages.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++import os
+ from dataclasses import dataclass
+ 
+ from octop.infra.db.pool import DatabasePool
+@@ -46,6 +47,14 @@ class SkillPackageRow:
+ 
+ 
+ class SkillPackageRepo:
++    @classmethod
++    def from_pool(cls, db: DatabasePool) -> SkillPackageRepo:
++        url = os.environ.get("OCTOP_MATRIXONE_SKILL_PACKAGES_URL")
++        if url:
++            from octop.infra.db.skill_package_matrixone import MatrixOneSkillPackagePool
++            return cls(MatrixOneSkillPackagePool(url))
++        return cls(db)
++
+     def __init__(self, db: DatabasePool) -> None:
+         self._db = db
+ 
+diff --git a/src/octop/infra/db/services.py b/src/octop/infra/db/services.py
+index 0ba1c91..55a7d45 100644
+--- a/src/octop/infra/db/services.py
++++ b/src/octop/infra/db/services.py
+@@ -114,7 +114,7 @@ class RepoBundle:
+             storage_backend_repo=SealedBackendRepo(BackendRepo(db), secret_repo),
+             bridge_connection_repo=BridgeConnectionRepo(db),
+             connector_repo=ConnectorRepo(db),
+-            skill_package_repo=SkillPackageRepo(db),
++            skill_package_repo=SkillPackageRepo.from_pool(db),
+             published_expert_repo=PublishedExpertRepo(db),
+             knowledge_repo=KnowledgeRepo(db),
+             voice_provider_repo=SealedVoiceProviderRepo(VoiceProviderRepo(db), secret_repo),
+diff --git a/src/octop/infra/db/skill_package_matrixone.py b/src/octop/infra/db/skill_package_matrixone.py
+new file mode 100644
+index 0000000..685ad7d
+--- /dev/null
++++ b/src/octop/infra/db/skill_package_matrixone.py
+@@ -0,0 +1,50 @@
++"""MatrixOne storage for Octop's skill-package catalog."""
++from contextlib import contextmanager
++
++from sqlalchemy import create_engine
++from sqlalchemy.pool import NullPool
++
++from octop.infra.db.pool import qmark_to_pyformat
++
++
++class _CatalogConnection:
++    def __init__(self, conn):
++        self.conn = conn
++
++    def execute(self, sql, params=()):
++        result = self.conn.exec_driver_sql(qmark_to_pyformat(sql), tuple(params))
++        return result.mappings() if result.returns_rows else result
++
++
++class MatrixOneSkillPackagePool:
++    dialect = "matrixone"
++
++    def __init__(self, url):
++        # The catalog has its own connection lifetime inside a larger RepoBundle.
++        self.engine = create_engine(url, poolclass=NullPool)
++        with self.engine.begin() as conn:
++            conn.exec_driver_sql("""
++                CREATE TABLE IF NOT EXISTS skill_packages (
++                    id BIGINT PRIMARY KEY AUTO_INCREMENT,
++                    skill_package_id VARCHAR(255) NOT NULL UNIQUE,
++                    name VARCHAR(512) NOT NULL UNIQUE,
++                    description TEXT NOT NULL, created_by VARCHAR(255) NOT NULL,
++                    skill_count BIGINT NOT NULL DEFAULT 0, icon_name VARCHAR(255) NOT NULL,
++                    icon_url TEXT NOT NULL, copy_policy VARCHAR(32) NOT NULL DEFAULT 'snapshot',
++                    allow_download INTEGER NOT NULL DEFAULT 1, shared INTEGER NOT NULL DEFAULT 0,
++                    created_at VARCHAR(64) NOT NULL, updated_at VARCHAR(64) NOT NULL
++                )
++            """)
++
++    @contextmanager
++    def connect(self):
++        with self.engine.connect() as conn:
++            yield _CatalogConnection(conn)
++
++    @contextmanager
++    def transaction(self):
++        with self.engine.begin() as conn:
++            yield _CatalogConnection(conn)
++
++    def close(self):
++        self.engine.dispose()

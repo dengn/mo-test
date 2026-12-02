@@ -1,0 +1,48 @@
+{
+  "project": "neo4j-labs/llm-graph-builder",
+  "key": "llmgraphbuilder",
+  "app_commit": "a728de68d8c75720081816d47b5900a84d93fdcf",
+  "matrixone_commit": "32ffdd4ac2722972be184af63906c8f23901e323",
+  "source_checkout": "llmgraphbuilder",
+  "workload": "写入并读取聊天历史",
+  "upstream": "https://github.com/neo4j-labs/llm-graph-builder/tree/a728de68d8c75720081816d47b5900a84d93fdcf",
+  "adaptation": "patches/llmgraphbuilder.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "backend/requirements.txt",
+    "backend/src/QA_integration.py",
+    "backend/src/chat_history.py",
+    "backend/src/matrixone_chat_history.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "llmgraphbuilder-venv",
+      "overrides": "history/runs/6c4009562316681036674c6c0ed61f45fc0e311a9adc87269ed6debb7dac62ad.json",
+      "arguments": [
+        "llmgraphbuilder",
+        "sweep_llmgraphbuilder_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "llmgraphbuilder-venv",
+      "overrides": "history/runs/f4fe957e7232b592cf6066fa0db803f4f1587cae5d37443fa4e36841ebafef8a.json",
+      "arguments": [
+        "llmgraphbuilder",
+        "sweep_capacity_llmgraphbuilder_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_llmgraphbuilder.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "llmgraphbuilder",
+        "case_llmgraphbuilder_<unique>"
+      ]
+    }
+  }
+}

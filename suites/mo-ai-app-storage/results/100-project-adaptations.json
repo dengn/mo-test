@@ -1,0 +1,1014 @@
+[
+  {
+    "project": "google/adk-python",
+    "app_commit": "30737fa45f087c4aaf4a1678b09bffd74779e278",
+    "upstream": "https://github.com/google/adk-python/tree/30737fa45f087c4aaf4a1678b09bffd74779e278",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "创建会话和事件，读取会话状态"
+  },
+  {
+    "project": "CatchTheTornado/open-agents-builder",
+    "app_commit": "a26afcee12475ad31f2136db4088e5f200bb4644",
+    "upstream": "https://github.com/CatchTheTornado/open-agents-builder/tree/a26afcee12475ad31f2136db4088e5f200bb4644",
+    "integration": "上游源码补丁",
+    "artifact": "patches/agentsbuilder.patch",
+    "sha256": "8d49072b82263a746c84eb75524ffa7a70b31fd44ee5b26c4ce192d6295d7896",
+    "workload_scope": "保存并检索知识向量条目",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "npm",
+        "artifact": "patches/dependency-locks/agentsbuilder-npm-lock.patch",
+        "sha256": "949b072bf823fc9652c35747e996e717292233eadf7946a0c5a4ac21d1027723",
+        "receipt": "results/dependency-lock-patches/agentsbuilder-npm.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "agno-agi/agno",
+    "app_commit": "d49502244838dae5c80ab367e4649b0c798cad2e",
+    "upstream": "https://github.com/agno-agi/agno/tree/d49502244838dae5c80ab367e4649b0c798cad2e",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "写入和检索 Agent 会话"
+  },
+  {
+    "project": "alfredfrancis/ai-chatbot-framework",
+    "app_commit": "29ee8ce275a2d277a78a7dac7d7cb92c7ccecc8f",
+    "upstream": "https://github.com/alfredfrancis/ai-chatbot-framework/tree/29ee8ce275a2d277a78a7dac7d7cb92c7ccecc8f",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "应用配置和项目记录"
+  },
+  {
+    "project": "Mintplex-Labs/anything-llm",
+    "app_commit": "b01447009150507ae0cfd1304e3492fcaf2a92d8",
+    "upstream": "https://github.com/Mintplex-Labs/anything-llm/tree/b01447009150507ae0cfd1304e3492fcaf2a92d8",
+    "integration": "上游源码补丁",
+    "artifact": "patches/anythingllm.patch",
+    "sha256": "e72d0ca8c5e70a968c442291a24560c375355f652993bf670c3b3bfcfdda6e26",
+    "workload_scope": "创建并查询工作区记忆"
+  },
+  {
+    "project": "coleam00/Archon",
+    "app_commit": "cd2296df5178510a5cae5b2661d584a7de4b0bdf",
+    "upstream": "https://github.com/coleam00/Archon/tree/cd2296df5178510a5cae5b2661d584a7de4b0bdf",
+    "integration": "上游源码补丁",
+    "artifact": "patches/archon.patch",
+    "sha256": "f85cbb9415cd29f25dd9e41229759eee5c1af82d8cf7dc45413012c272dc538c",
+    "workload_scope": "写入并列出工作流节点会话",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "bun",
+        "artifact": "patches/dependency-locks/archon-bun-lock.patch",
+        "sha256": "66652104efc3867aab5a0ce477c0e76f4662e912bc71585a3b5e1b48d4301a3a",
+        "receipt": "results/dependency-lock-patches/archon-bun.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "AstrBotDevs/AstrBot",
+    "app_commit": "cf02aeee32c4baba6f9e3aa323b826ea0d929e1a",
+    "upstream": "https://github.com/AstrBotDevs/AstrBot/tree/cf02aeee32c4baba6f9e3aa323b826ea0d929e1a",
+    "integration": "上游源码补丁",
+    "artifact": "patches/astrbot.patch",
+    "sha256": "c9210e7879367609272243fbb75bc167bb416a0c2a1a57a6a80a6e5f6b430906",
+    "workload_scope": "写入和读取用户偏好"
+  },
+  {
+    "project": "basicmachines-co/basic-memory",
+    "app_commit": "31142105366a9715ed13f400c8443934ba4f4290",
+    "upstream": "https://github.com/basicmachines-co/basic-memory/tree/31142105366a9715ed13f400c8443934ba4f4290",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "知识项目仓库写入和查询"
+  },
+  {
+    "project": "BESSER-PEARL/BESSER",
+    "app_commit": "9deaedacfb38e3cfd6636eadc91e219414bc241e",
+    "upstream": "https://github.com/BESSER-PEARL/BESSER/tree/9deaedacfb38e3cfd6636eadc91e219414bc241e",
+    "integration": "上游源码补丁",
+    "artifact": "patches/besser.patch",
+    "sha256": "d542cec506525420556b3c3d3763040811cdd79a689aef8096d55495d392e057",
+    "workload_scope": "创建生成任务、追加 SSE 并恢复结果"
+  },
+  {
+    "project": "dataelement/bisheng",
+    "app_commit": "72eac61575812d49b0989ad6ac2ec59b7761c856",
+    "upstream": "https://github.com/dataelement/bisheng/tree/72eac61575812d49b0989ad6ac2ec59b7761c856",
+    "integration": "上游源码补丁",
+    "artifact": "patches/bisheng.patch",
+    "sha256": "0ffbb1d6a64f35bb78e386b3448b38b404d40420712290b83e9ab00f2178f30b",
+    "workload_scope": "创建并查询聊天项目"
+  },
+  {
+    "project": "chatboxai/chatbox",
+    "app_commit": "446bcf43e7a89a0411218821de54d87d7f3cfe11",
+    "upstream": "https://github.com/chatboxai/chatbox/tree/446bcf43e7a89a0411218821de54d87d7f3cfe11",
+    "integration": "上游源码补丁",
+    "artifact": "patches/chatbox.patch",
+    "sha256": "fcc038dc4d097de02ead71c02895f8e54c951426ef7e8a179c8dcc415c1c2e37",
+    "workload_scope": "保存并读取生成图像历史",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "pnpm",
+        "artifact": "patches/dependency-locks/chatbox-pnpm-lock.patch",
+        "sha256": "79e31d1a6471bd7d1813bbcd56d913f3cf83fa769f084e70419c3734e05f7f90",
+        "receipt": "results/dependency-lock-patches/chatbox-pnpm.json",
+        "apply_after": "primary source patch",
+        "locked_driver_application_check": {
+          "build": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+          "driver": "3.24.6",
+          "reference": "SQLite",
+          "evidence": "batch-5b42e69a/results/sweep_chatbox_history_5b42e69a_1/verified.json"
+        }
+      }
+    ]
+  },
+  {
+    "project": "gunthercox/ChatterBot",
+    "app_commit": "a7d8ec9d54496b5a8723f5f3b1a61172b488eec4",
+    "upstream": "https://github.com/gunthercox/ChatterBot/tree/a7d8ec9d54496b5a8723f5f3b1a61172b488eec4",
+    "integration": "上游源码补丁",
+    "artifact": "patches/ChatterBot.patch",
+    "sha256": "b4fff81b3b468870c2c929ccf30f79275442165886e95dfaf472e3587a1db474",
+    "workload_scope": "新增对话语句，检索已训练的匹配回答"
+  },
+  {
+    "project": "huggingface/chat-ui",
+    "app_commit": "62690d1f24a705b7712ae93e9b5148406d7f8f34",
+    "upstream": "https://github.com/huggingface/chat-ui/tree/62690d1f24a705b7712ae93e9b5148406d7f8f34",
+    "integration": "上游源码补丁",
+    "artifact": "patches/chatui.patch",
+    "sha256": "11a641c8d231bd09623aa25adda16b02bdd51b3a68c975f40d905243237ff49a",
+    "workload_scope": "写入并读取会话模型偏好和自定义提示词"
+  },
+  {
+    "project": "thedotmack/claude-mem",
+    "app_commit": "170de9d6b1d6df27d0cd6affccb950ef4c100dbb",
+    "upstream": "https://github.com/thedotmack/claude-mem/tree/170de9d6b1d6df27d0cd6affccb950ef4c100dbb",
+    "integration": "上游源码补丁",
+    "artifact": "patches/claudemem.patch",
+    "sha256": "37f3f8a1eb159558d713691fa8bdb7b94da09af3035d60960f8b839a6bf7c088",
+    "workload_scope": "首次请求通过限流，重复请求返回 429 并更新计数"
+  },
+  {
+    "project": "dataelement/Clawith",
+    "app_commit": "45fc701c366c69f89dff26d91d6a4a9cbc38e6f8",
+    "upstream": "https://github.com/dataelement/Clawith/tree/45fc701c366c69f89dff26d91d6a4a9cbc38e6f8",
+    "integration": "上游源码补丁",
+    "artifact": "patches/clawith.patch",
+    "sha256": "a73b876e2f6c5d73618051a47f38bfa60144ef653bcad333d8c2176c5a2f7e63",
+    "workload_scope": "写入并读取结构化系统设置"
+  },
+  {
+    "project": "topoteretes/cognee",
+    "app_commit": "f63e43e4bc7df671ed3ca32a3dc4cdec616fb805",
+    "upstream": "https://github.com/topoteretes/cognee/tree/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805",
+    "integration": "上游源码补丁",
+    "artifact": "patches/cognee.patch",
+    "sha256": "7a125c897c3610e81deba8df198a3e7cb9f9045b12f61f7ad87c5abec0f817b5",
+    "workload_scope": "创建并按用户读取数据集"
+  },
+  {
+    "project": "crewAIInc/crewAI",
+    "app_commit": "02b55fea7471c8f6f1efd3e9696ca29ddfab2313",
+    "upstream": "https://github.com/crewAIInc/crewAI/tree/02b55fea7471c8f6f1efd3e9696ca29ddfab2313",
+    "integration": "上游源码补丁",
+    "artifact": "patches/crewai.patch",
+    "sha256": "0df0cbcf7292d13a562af579981aae38c7ef31c4a3d5a2625d5069963a596444",
+    "workload_scope": "写入和重载 Flow 状态"
+  },
+  {
+    "project": "cvat-ai/cvat",
+    "app_commit": "0eaab8ecfe06e221b1372c864e59c6b9046730e8",
+    "upstream": "https://github.com/cvat-ai/cvat/tree/0eaab8ecfe06e221b1372c864e59c6b9046730e8",
+    "integration": "上游源码补丁",
+    "artifact": "patches/cvat.patch",
+    "sha256": "05ffc713b6b759f3a99a1baa300d4c37b210426b2069acfc739f46ee497aaf71",
+    "workload_scope": "创建组织邀请并读取成员关系"
+  },
+  {
+    "project": "optuna/optuna-dashboard",
+    "app_commit": "d40a4e0820033fb44d4c061db36031717a799677",
+    "upstream": "https://github.com/optuna/optuna-dashboard/tree/d40a4e0820033fb44d4c061db36031717a799677",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "通过 Dashboard HTTP 接口创建和读取研究"
+  },
+  {
+    "project": "eosphoros-ai/DB-GPT",
+    "app_commit": "a9caaccc670c018edd6649aa55570ec32f229cc3",
+    "upstream": "https://github.com/eosphoros-ai/DB-GPT/tree/a9caaccc670c018edd6649aa55570ec32f229cc3",
+    "integration": "上游源码补丁",
+    "artifact": "patches/dbgpt.patch",
+    "sha256": "25dcbf2f9c64ac8cabd67af99721c3effea78867d7dd2cfc900fba68b5369b2c",
+    "workload_scope": "写入会话历史并查询"
+  },
+  {
+    "project": "confident-ai/deepeval",
+    "app_commit": "70a5f8dd45b5eadd6be5e3b9da74a60d58fe017b",
+    "upstream": "https://github.com/confident-ai/deepeval/tree/70a5f8dd45b5eadd6be5e3b9da74a60d58fe017b",
+    "integration": "上游源码补丁",
+    "artifact": "patches/deepeval.patch",
+    "sha256": "058097ba45fe553e3eb76d8f9fe5052e1708c74e3962dc0a3c946848c7f55033",
+    "workload_scope": "写入并重载含测试用例的评估运行"
+  },
+  {
+    "project": "HKUDS/DeepTutor",
+    "app_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+    "upstream": "https://github.com/HKUDS/DeepTutor/tree/122cd9846e692fe8e5637815a626e906d4f7dc9c",
+    "integration": "上游源码补丁",
+    "artifact": "patches/deeptutor.patch",
+    "sha256": "8ebecf796392b632e5c390ce75b4f22b5f2a15ce3c00e4f48011e0d2b5e93c63",
+    "workload_scope": "记录章节学习奖励并查询"
+  },
+  {
+    "project": "babyvibe/deplao-builder",
+    "app_commit": "bb084530bedb32e81b320b730d14f62aaa65207b",
+    "upstream": "https://github.com/babyvibe/deplao-builder/tree/bb084530bedb32e81b320b730d14f62aaa65207b",
+    "integration": "上游源码补丁",
+    "artifact": "patches/deplao.patch",
+    "sha256": "932e8f0cdfca2839cc6fab26406808700f27041154efa6eee4e1ba13f87ef94d",
+    "workload_scope": "追加、刷写并按插件列出工作流日志"
+  },
+  {
+    "project": "GanymedeNil/document.ai",
+    "app_commit": "265cb9f82eacfc30f31dfbb0aaa009805846fa35",
+    "upstream": "https://github.com/GanymedeNil/document.ai/tree/265cb9f82eacfc30f31dfbb0aaa009805846fa35",
+    "integration": "上游源码补丁",
+    "artifact": "patches/documentai.patch",
+    "sha256": "c5de4dd7b862f219d5304a8a71233f060c77cb0dcb2e47311a931465b3c7be15",
+    "workload_scope": "首次查询并再次检查限流，重复查询也更新计数"
+  },
+  {
+    "project": "stanfordnlp/dspy",
+    "app_commit": "bba944560b58d71684ee8a7e953ef4478c55c869",
+    "upstream": "https://github.com/stanfordnlp/dspy/tree/bba944560b58d71684ee8a7e953ef4478c55c869",
+    "integration": "上游源码补丁",
+    "artifact": "patches/dspy.patch",
+    "sha256": "ef0737e6a061f7d8fa90bb19eaf7b31437afca6e9e78dab13ae3eaa89ab6bb9f",
+    "workload_scope": "写入并读取模型请求缓存，禁用内存层"
+  },
+  {
+    "project": "yuanzui0728/Enclave",
+    "app_commit": "023b653cf9e6a408f6a458731dacefe6b6f52a70",
+    "upstream": "https://github.com/yuanzui0728/Enclave/tree/023b653cf9e6a408f6a458731dacefe6b6f52a70",
+    "integration": "上游源码补丁",
+    "artifact": "patches/enclave.patch",
+    "sha256": "f48cb4ece8099a4883149abbc7f5a5d17c3ae7996d810cf91f872d4ea585251b",
+    "workload_scope": "通过租户上下文写入和查询系统设置"
+  },
+  {
+    "project": "EverMind-AI/EverOS",
+    "app_commit": "7f4598eb57b8d788b3e892ea321e8b1f4d4a82db",
+    "upstream": "https://github.com/EverMind-AI/EverOS/tree/7f4598eb57b8d788b3e892ea321e8b1f4d4a82db",
+    "integration": "上游源码补丁",
+    "artifact": "patches/everos.patch",
+    "sha256": "16cff13a57b4b946e8784e40a7642736ff3214b0a6990f7a9199e31cf16152d2",
+    "workload_scope": "持久化和检索记忆反思报告"
+  },
+  {
+    "project": "evidentlyai/evidently",
+    "app_commit": "34771fe41c08ca074d96a52aaf4a45cd640cbaf5",
+    "upstream": "https://github.com/evidentlyai/evidently/tree/34771fe41c08ca074d96a52aaf4a45cd640cbaf5",
+    "integration": "上游源码补丁",
+    "artifact": "patches/evidently.patch",
+    "sha256": "70e7d989008b92d4a9d5d4431826f3352f77a0e982c87cc3933cec41baee62a7",
+    "workload_scope": "写入监测项目和评估快照及指标数据点，按标签、元数据与时间筛选并回读指标序列"
+  },
+  {
+    "project": "future-agi/future-agi",
+    "app_commit": "7efb6b0e6df13adff277e24ef6b78d3969637d0c",
+    "upstream": "https://github.com/future-agi/future-agi/tree/7efb6b0e6df13adff277e24ef6b78d3969637d0c",
+    "integration": "上游源码补丁",
+    "artifact": "patches/futureagi.patch",
+    "sha256": "0cd29c26300d7fdeb3bed9cdad782fb8c26bfac21888dbf8debed3eb985b4727",
+    "workload_scope": "记录并检索指标提示词验证缓存"
+  },
+  {
+    "project": "yaojingang/GEOFlow",
+    "app_commit": "6976eec849cc8be7829f15723c600b111552d99c",
+    "upstream": "https://github.com/yaojingang/GEOFlow/tree/6976eec849cc8be7829f15723c600b111552d99c",
+    "integration": "上游源码补丁",
+    "artifact": "patches/geoflow.patch",
+    "sha256": "746fdbd5fada2ca4a37d0add59a1a701a62a485bfa1b4f1b8660db6dfff6f93e",
+    "workload_scope": "Laravel AI 对话仓库"
+  },
+  {
+    "project": "assafelovic/gpt-researcher",
+    "app_commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "upstream": "https://github.com/assafelovic/gpt-researcher/tree/38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+    "integration": "上游源码补丁",
+    "artifact": "patches/gptresearcher.patch",
+    "sha256": "a7af63777fb72494782e8ddb3ee60cc2b023a720d8c2fd1a8b43c2f63303471e",
+    "workload_scope": "切分并索引研究文档，检索合成向量"
+  },
+  {
+    "project": "langchain-ai/langgraph",
+    "app_commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+    "upstream": "https://github.com/langchain-ai/langgraph/tree/3e3dbd42c5329dd404669ccd923c005c814bee3a",
+    "integration": "独立的 LangGraph 检查点适配器",
+    "artifact": "bench/matrixone_graph.py",
+    "sha256": "6fe6b1457311c5e47b606482d6ec116f43ac32d00096dfdc4251ca9d85dcd27f",
+    "workload_scope": "执行状态图并重新加载检查点"
+  },
+  {
+    "project": "getzep/graphiti",
+    "app_commit": "700953e0850d582763017d51e2ed674ff10fbc8a",
+    "upstream": "https://github.com/getzep/graphiti/tree/700953e0850d582763017d51e2ed674ff10fbc8a",
+    "integration": "上游源码补丁",
+    "artifact": "patches/graphiti.patch",
+    "sha256": "d1a48e91c3218cf185b49a89a4770fd03692ad47bba416ffff158518e4479f36",
+    "workload_scope": "持久化摄取提交并读取已保存的增量"
+  },
+  {
+    "project": "andrew-yangy/gru-ai",
+    "app_commit": "8fba47928a0fe3fdfda7a31d22b73625c78cbfc4",
+    "upstream": "https://github.com/andrew-yangy/gru-ai/tree/8fba47928a0fe3fdfda7a31d22b73625c78cbfc4",
+    "integration": "上游源码补丁",
+    "artifact": "patches/gruai.patch",
+    "sha256": "bc063f1afd41679b6510af34ae9da791cce11da711cb072f54125b8de55a2d20",
+    "workload_scope": "处理 Agent 任务事件并加载最近事件"
+  },
+  {
+    "project": "deepset-ai/hayhooks",
+    "app_commit": "7aa64aaae33ab79e2a63f9c71b371bcb0fb3486c",
+    "upstream": "https://github.com/deepset-ai/hayhooks/tree/7aa64aaae33ab79e2a63f9c71b371bcb0fb3486c",
+    "integration": "上游源码补丁",
+    "artifact": "patches/hayhooks.patch",
+    "sha256": "9b8bc8d6422bc7671a68704fbfa4e3728a4006226d27890133fb7cbea062ee4a",
+    "workload_scope": "写入和查询持久执行记录"
+  },
+  {
+    "project": "Helicone/helicone",
+    "app_commit": "9254d10e5f11af76912f050e6198f274abc2f005",
+    "upstream": "https://github.com/Helicone/helicone/tree/9254d10e5f11af76912f050e6198f274abc2f005",
+    "integration": "上游源码补丁",
+    "artifact": "patches/helicone.patch",
+    "sha256": "bbe61e2356451981b09f60b79d82feddb914ff3105c340000b1144cfebeb4467",
+    "workload_scope": "创建并查询推理成本告警规则",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "yarn",
+        "artifact": "patches/dependency-locks/helicone-yarn-lock.patch",
+        "sha256": "7314fb7921b0a3cb7e24b976e5f2fde09c50aace34c6a5abdcba666a876cea7a",
+        "receipt": "results/dependency-lock-patches/helicone-yarn.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "NousResearch/hermes-agent",
+    "app_commit": "a1c258492970ab6e22ec06bd3344c2261045b8db",
+    "upstream": "https://github.com/NousResearch/hermes-agent/tree/a1c258492970ab6e22ec06bd3344c2261045b8db",
+    "integration": "上游源码补丁",
+    "artifact": "patches/hermesagent.patch",
+    "sha256": "e6084e90a8657fe0541e8558acaceed1a6270e5523811e0a52e221fcc2d91bd2",
+    "workload_scope": "保存并加载 CLI 会话目标"
+  },
+  {
+    "project": "HolmesGPT/holmesgpt",
+    "app_commit": "9b3654e2c05f10637bf9bb7cee6883762ed59b8d",
+    "upstream": "https://github.com/HolmesGPT/holmesgpt/tree/9b3654e2c05f10637bf9bb7cee6883762ed59b8d",
+    "integration": "上游源码补丁",
+    "artifact": "patches/holmesgpt.patch",
+    "sha256": "1fcf528bf6e813470524017204f9fcdf1114c1782fdf59469167d211880bb0c4",
+    "workload_scope": "保存并重新加载离线测试凭据"
+  },
+  {
+    "project": "plastic-labs/honcho",
+    "app_commit": "c505a2491d1aa6a6207a4517041f09e71eb07cd6",
+    "upstream": "https://github.com/plastic-labs/honcho/tree/c505a2491d1aa6a6207a4517041f09e71eb07cd6",
+    "integration": "上游源码补丁",
+    "artifact": "patches/honcho.patch",
+    "sha256": "28940930a8da84ab6e6ebda00a0e1dfdcae26d35201d8bc2d2367ec485a4efc7",
+    "workload_scope": "向量记录写入及查询"
+  },
+  {
+    "project": "OpenSPG/KAG",
+    "app_commit": "e162ce1884ae9f5d7357091f18be9d2d722c5834",
+    "upstream": "https://github.com/OpenSPG/KAG/tree/e162ce1884ae9f5d7357091f18be9d2d722c5834",
+    "integration": "上游源码补丁",
+    "artifact": "patches/kag.patch",
+    "sha256": "fe226ab8e175576893160e56637e047d357ae5ebd48b1b40f385781c5d7a1fc4",
+    "workload_scope": "写入和恢复图任务检查点"
+  },
+  {
+    "project": "kubeflow/katib",
+    "app_commit": "40be3eeff11392f1ad353b29ab6f401c677bb86c",
+    "upstream": "https://github.com/kubeflow/katib/tree/40be3eeff11392f1ad353b29ab6f401c677bb86c",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "写入和检索训练测量值"
+  },
+  {
+    "project": "kubeflow/pipelines",
+    "app_commit": "1a799f2ee2521e2a93e416dddab57edd93845503",
+    "upstream": "https://github.com/kubeflow/pipelines/tree/1a799f2ee2521e2a93e416dddab57edd93845503",
+    "integration": "使用应用实验仓库，通过测试连接配置改接 MatrixOne",
+    "artifact": "patches/kfp.patch",
+    "sha256": "633264615a441c02f9abb315459707d4c279664fd6104add0dc9eceb1e3a8e1a",
+    "workload_scope": "创建和读取流水线实验"
+  },
+  {
+    "project": "khoj-ai/khoj",
+    "app_commit": "ae229ca894c0b80ad84664afcfdde523b5e87057",
+    "upstream": "https://github.com/khoj-ai/khoj/tree/ae229ca894c0b80ad84664afcfdde523b5e87057",
+    "integration": "上游源码补丁",
+    "artifact": "patches/khoj.patch",
+    "sha256": "0defff01ce3e77e83fe678c173537e32541f5108c5b5c556526af66bbd4577c1",
+    "workload_scope": "创建并查询搜索索引进程锁"
+  },
+  {
+    "project": "HumanSignal/label-studio",
+    "app_commit": "03dfd885fb77a68f249a9b6fdd151a033c26723e",
+    "upstream": "https://github.com/HumanSignal/label-studio/tree/03dfd885fb77a68f249a9b6fdd151a033c26723e",
+    "integration": "上游源码补丁",
+    "artifact": "patches/label-studio.patch",
+    "sha256": "79140d0d5fe94c4b4816f650f7fea48e5265d2fe80adc6030cc7257d5f17f9b1",
+    "workload_scope": "使用应用项目、任务及标注模型"
+  },
+  {
+    "project": "langbot-app/LangBot",
+    "app_commit": "834cd18c747259969a2bcd615d564172296c0bcb",
+    "upstream": "https://github.com/langbot-app/LangBot/tree/834cd18c747259969a2bcd615d564172296c0bcb",
+    "integration": "上游源码补丁",
+    "artifact": "patches/langbot.patch",
+    "sha256": "9885e49be85d0d2f2088643d1b6e38c5034cc767003cc44396fb7e51da5a1b19",
+    "workload_scope": "写入和读取 Agent 运行状态"
+  },
+  {
+    "project": "langflow-ai/langflow",
+    "app_commit": "11a933756e089f53154fa58a9228a6fc938381af",
+    "upstream": "https://github.com/langflow-ai/langflow/tree/11a933756e089f53154fa58a9228a6fc938381af",
+    "integration": "上游源码补丁",
+    "artifact": "patches/langflow.patch",
+    "sha256": "046cd070a63748d9da86c0c07346ffa139382e7452cf226751fca74c107f07d0",
+    "workload_scope": "保存和检索聊天消息"
+  },
+  {
+    "project": "langroid/langroid",
+    "app_commit": "e990ef1ca2af08411143c134047a2bf301117420",
+    "upstream": "https://github.com/langroid/langroid/tree/e990ef1ca2af08411143c134047a2bf301117420",
+    "integration": "上游源码补丁",
+    "artifact": "patches/langroid.patch",
+    "sha256": "04936aeb8dd6642fbb53cc2c842b9538c1d3ab4e43ec5e758159b194f88673fb",
+    "workload_scope": "使用 SQLChatAgent 工具插入和读取合成评估结果"
+  },
+  {
+    "project": "Scale3-Labs/langtrace",
+    "app_commit": "8c0a31fc2ff20f8078c53d3b92b07668f74d7247",
+    "upstream": "https://github.com/Scale3-Labs/langtrace/tree/8c0a31fc2ff20f8078c53d3b92b07668f74d7247",
+    "integration": "上游源码补丁",
+    "artifact": "patches/langtrace.patch",
+    "sha256": "0a3a5119c3e87441b9064ca03029cce924e40abcafecda422fae0b950f8f337e",
+    "workload_scope": "创建项目提示词样本，读取项目提示集统计"
+  },
+  {
+    "project": "langwatch/langwatch",
+    "app_commit": "ce24a1aa4317bd17e21472d63cfb7ee7418dc0cd",
+    "upstream": "https://github.com/langwatch/langwatch/tree/ce24a1aa4317bd17e21472d63cfb7ee7418dc0cd",
+    "integration": "上游源码补丁",
+    "artifact": "patches/langwatch.patch",
+    "sha256": "45a5afa4c593a679f7d683194d48b3d4e628b620e9c6bfdc9ade0399ebbe5393",
+    "workload_scope": "创建并查询组织提示词标签"
+  },
+  {
+    "project": "LibreChat-AI/LibreChat",
+    "app_commit": "b59574c6a65270b08475bd3abaa23d1dcabb312d",
+    "upstream": "https://github.com/LibreChat-AI/LibreChat/tree/b59574c6a65270b08475bd3abaa23d1dcabb312d",
+    "integration": "上游源码补丁",
+    "artifact": "patches/librechat.patch",
+    "sha256": "53071c0af34cbe166f764514e5f3592c978bafc4cd6bf9fa59404b6ceb5844f5",
+    "workload_scope": "通过租户上下文添加并查询收藏工具",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "bun",
+        "artifact": "patches/dependency-locks/librechat-bun-lock.patch",
+        "sha256": "635a9d87b76adc4a612cc50ec25b2d251fc3e0f8fee9bc5fb4c88e779bdf59b1",
+        "receipt": "results/dependency-lock-patches/librechat-bun.json",
+        "apply_after": "primary source patch"
+      },
+      {
+        "package_manager": "npm",
+        "artifact": "patches/dependency-locks/librechat-npm-lock.patch",
+        "sha256": "b405699e78bfed73bb475f9f8f0d63c99a749f320eac7abe6c30197149613055",
+        "receipt": "results/dependency-lock-patches/librechat-npm.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "HKUDS/LightRAG",
+    "app_commit": "ad60c1fe12a2cbb7a3e1a812d3194901600b066d",
+    "upstream": "https://github.com/HKUDS/LightRAG/tree/ad60c1fe12a2cbb7a3e1a812d3194901600b066d",
+    "integration": "上游源码补丁",
+    "artifact": "patches/LightRAG.patch",
+    "sha256": "702802c9007cd790410f8692f887a54cc1fd14cb4d6d96f0aaa8eafd65c22696",
+    "workload_scope": "写入向量，按 ID 查询并核对种子向量的近邻"
+  },
+  {
+    "project": "run-llama/llama_index",
+    "app_commit": "cc0d8ed3aceb05055ccdf406e5e0756019923e2b",
+    "upstream": "https://github.com/run-llama/llama_index/tree/cc0d8ed3aceb05055ccdf406e5e0756019923e2b",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "写入和检索聊天记录"
+  },
+  {
+    "project": "neo4j-labs/llm-graph-builder",
+    "app_commit": "a728de68d8c75720081816d47b5900a84d93fdcf",
+    "upstream": "https://github.com/neo4j-labs/llm-graph-builder/tree/a728de68d8c75720081816d47b5900a84d93fdcf",
+    "integration": "上游源码补丁",
+    "artifact": "patches/llmgraphbuilder.patch",
+    "sha256": "d2a38be27cd594cdb8064d1e626f053592ba37c8029f98032c5813be166dce58",
+    "workload_scope": "写入并读取聊天历史"
+  },
+  {
+    "project": "lmnr-ai/lmnr",
+    "app_commit": "95cc998f7ea7d3f37d3174146f332061f0c3ac3c",
+    "upstream": "https://github.com/lmnr-ai/lmnr/tree/95cc998f7ea7d3f37d3174146f332061f0c3ac3c",
+    "integration": "上游源码补丁",
+    "artifact": "patches/lmnr.patch",
+    "sha256": "ef9c56bae97fb0f47c15792e1e16c5514ec0f0f67ec37574488c9fededfa477b",
+    "workload_scope": "写入并查询项目自定义模型价格",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "pnpm",
+        "artifact": "patches/dependency-locks/lmnr-pnpm-lock.patch",
+        "sha256": "aedc983d09dce9840d1b8dceef1dcc1f22cff2a533629fd9abb51c572531faba",
+        "receipt": "results/dependency-lock-patches/lmnr-pnpm.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "Bino5150/lumina",
+    "app_commit": "ee1d95394e6151efa8293a8dbede0f19dc050a64",
+    "upstream": "https://github.com/Bino5150/lumina/tree/ee1d95394e6151efa8293a8dbede0f19dc050a64",
+    "integration": "上游源码补丁",
+    "artifact": "patches/lumina.patch",
+    "sha256": "37862bd2658ffa83fbbca6ed40b99759396d87c443b5571e460b5803634559a4",
+    "workload_scope": "写入和查询幂等记录"
+  },
+  {
+    "project": "Mai-with-u/MaiBot",
+    "app_commit": "8bcdd666dc6e490b41cadf0dd31532882bdea623",
+    "upstream": "https://github.com/Mai-with-u/MaiBot/tree/8bcdd666dc6e490b41cadf0dd31532882bdea623",
+    "integration": "上游源码补丁",
+    "artifact": "patches/maibot.patch",
+    "sha256": "1a9aab3e4662882eaa84afb2e67aba836183238ae6763039732f21cf821d08a5",
+    "workload_scope": "应用注册表读写"
+  },
+  {
+    "project": "1Panel-dev/MaxKB",
+    "app_commit": "649c9b9957c497eabf2b1c85a98fd7733f4b1c50",
+    "upstream": "https://github.com/1Panel-dev/MaxKB/tree/649c9b9957c497eabf2b1c85a98fd7733f4b1c50",
+    "integration": "上游源码补丁",
+    "artifact": "patches/maxkb.patch",
+    "sha256": "4dc0f50eadd07b314692894f76d59993b5db5c7f2716311d2024b7cb1184ae29",
+    "workload_scope": "保存并查询应用长期记忆"
+  },
+  {
+    "project": "mem0ai/mem0",
+    "app_commit": "cae3d8cda89437863e047a311688d7f44cceef60",
+    "upstream": "https://github.com/mem0ai/mem0/tree/cae3d8cda89437863e047a311688d7f44cceef60",
+    "integration": "上游源码补丁",
+    "artifact": "patches/mem0.patch",
+    "sha256": "3185ee1d86bba0c0df0a34df0ef7724cb1be7338fb3ac2502ca424b0a90b3c83",
+    "workload_scope": "通过记忆历史组件保存会话消息并检索最近消息"
+  },
+  {
+    "project": "hellangleZ/Agent-MemoryForge",
+    "app_commit": "a582a70394138acc4a19e642ed8c070faf1bfb2e",
+    "upstream": "https://github.com/hellangleZ/Agent-MemoryForge/tree/a582a70394138acc4a19e642ed8c070faf1bfb2e",
+    "integration": "上游源码补丁",
+    "artifact": "patches/memoryforge.patch",
+    "sha256": "eb8f2ddb23abd43f54e64424b6a4597b151c8e8fee73c1ebc00d02fca155e2b8",
+    "workload_scope": "记录令牌用量并查询月度统计"
+  },
+  {
+    "project": "MemTensor/MemOS",
+    "app_commit": "adcb9f270c982f2b9ff8db9714792829d3bd6ab8",
+    "upstream": "https://github.com/MemTensor/MemOS/tree/adcb9f270c982f2b9ff8db9714792829d3bd6ab8",
+    "integration": "上游源码补丁",
+    "artifact": "patches/MemOS.patch",
+    "sha256": "8004c9008cc3ebe460304b2bab719646ad46795f2f47e99c8a4b5c24c07d4ec0",
+    "workload_scope": "注册用户、创建并查询其记忆立方体"
+  },
+  {
+    "project": "FoundationAgents/MetaGPT",
+    "app_commit": "11cdf466d042aece04fc6cfd13b28e1a70341b1f",
+    "upstream": "https://github.com/FoundationAgents/MetaGPT/tree/11cdf466d042aece04fc6cfd13b28e1a70341b1f",
+    "integration": "上游源码补丁",
+    "artifact": "patches/metagpt.patch",
+    "sha256": "324009e6b79999f9720d1ddfd96fc27201b4c5e1bd2562b8e81d2968b1a2d5d6",
+    "workload_scope": "保存和检索技能文档，核对正文、元数据、最近邻 ID 和平方 L2 距离"
+  },
+  {
+    "project": "mindsdb/mindshub",
+    "app_commit": "3f7d3c690295c52b64f512333c59465d20bce0b9",
+    "upstream": "https://github.com/mindsdb/mindshub/tree/3f7d3c690295c52b64f512333c59465d20bce0b9",
+    "integration": "上游源码补丁",
+    "artifact": "patches/mindshub-anton.patch",
+    "sha256": "2dad39809a72022a88d67d670165dee1a53e4af8f369320e1ce639f825e98b68",
+    "workload_scope": "写入和查询 Agent 调度消息"
+  },
+  {
+    "project": "mlflow/mlflow",
+    "app_commit": "c4d8b3a29dff5b443bb825dbaec735c37343a801",
+    "upstream": "https://github.com/mlflow/mlflow/tree/c4d8b3a29dff5b443bb825dbaec735c37343a801",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "新建并结束运行，记录指标和参数，再读回运行"
+  },
+  {
+    "project": "TencentCloud/Octop",
+    "app_commit": "3935f8438b3d9c0e7eb5c690516e52e3d97cd1fe",
+    "upstream": "https://github.com/TencentCloud/Octop/tree/3935f8438b3d9c0e7eb5c690516e52e3d97cd1fe",
+    "integration": "上游源码补丁",
+    "artifact": "patches/octop.patch",
+    "sha256": "63d3791aba4750360c9073c5b51cd64165e9e0a86c157a143a3b6858dd6b9a2b",
+    "workload_scope": "创建和检索技能包"
+  },
+  {
+    "project": "off-grid-ai/OGAM",
+    "app_commit": "25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90",
+    "upstream": "https://github.com/off-grid-ai/OGAM/tree/25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90",
+    "integration": "上游源码补丁",
+    "artifact": "patches/ogam.patch",
+    "sha256": "3f11fb6c2e32e8062fa77977b85051e26b2f0d816d1dc28db9aed633cb60cd93",
+    "workload_scope": "创建和查询 RAG 文档成员记录",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "npm",
+        "artifact": "patches/dependency-locks/ogam-npm-lock.patch",
+        "sha256": "f67bb5b49cc075a5de296bb826679abdab79b3a54368632e15d31d94d15bcb7f",
+        "receipt": "results/dependency-lock-patches/ogam-npm.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "songquanpeng/one-api",
+    "app_commit": "3915ce9814b8261a1ab13ed93adec58b463cd75c",
+    "upstream": "https://github.com/songquanpeng/one-api/tree/3915ce9814b8261a1ab13ed93adec58b463cd75c",
+    "integration": "使用已有 MySQL 存储路径，补丁将测试服务绑定到回环地址",
+    "artifact": "patches/one-api.patch",
+    "sha256": "44a4e624265c7239c5c1d01ebb3bc2dc181e84a1847b84e0dba39f821532469f",
+    "workload_scope": "通过 HTTP 网关创建并搜索令牌"
+  },
+  {
+    "project": "the-open-agent/openagent",
+    "app_commit": "f2338321f65ad7dd65d0749ad0bd95efa7c2c881",
+    "upstream": "https://github.com/the-open-agent/openagent/tree/f2338321f65ad7dd65d0749ad0bd95efa7c2c881",
+    "integration": "上游源码补丁",
+    "artifact": "patches/openagent.patch",
+    "sha256": "7f589bb31d855affb3604395d964cd7e09071dfd6f05a6a8238dad9a5d181303",
+    "workload_scope": "通过 Agent 应用的收藏仓库保存并读取收藏条目"
+  },
+  {
+    "project": "openai/openai-agents-python",
+    "app_commit": "47d03529ca0a1a37cece47022e50b73029c0ca26",
+    "upstream": "https://github.com/openai/openai-agents-python/tree/47d03529ca0a1a37cece47022e50b73029c0ca26",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "会话追加及读取消息"
+  },
+  {
+    "project": "openclaw/openclaw",
+    "app_commit": "56ab5e4f71de5c9f40ecbfe59e2057089c69055d",
+    "upstream": "https://github.com/openclaw/openclaw/tree/56ab5e4f71de5c9f40ecbfe59e2057089c69055d",
+    "integration": "上游源码补丁",
+    "artifact": "patches/openclaw.patch",
+    "sha256": "0fc062db5d47a686a3a0fb720e6e46dc38dc8db795d4864966f37255ee084d25",
+    "workload_scope": "启动并结算报告任务，通过运行日志核对状态、统计与周期",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "pnpm",
+        "artifact": "patches/dependency-locks/openclaw-pnpm-lock.patch",
+        "sha256": "390aaca8d6618f7d73398cf0bff3fe92554b36eeb39cc6920ed3b269d11f57fd",
+        "receipt": "results/dependency-lock-patches/openclaw-pnpm.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "RightNow-AI/openfang",
+    "app_commit": "acf2587e46be174c10200489c9a2d23a39a98aeb",
+    "upstream": "https://github.com/RightNow-AI/openfang/tree/acf2587e46be174c10200489c9a2d23a39a98aeb",
+    "integration": "上游源码补丁",
+    "artifact": "patches/openfang.patch",
+    "sha256": "0e2c00362889e8674331740070a4ee4576fca103c55ed4fa01fc9e2b334860d3",
+    "workload_scope": "Agent 内存键值接口"
+  },
+  {
+    "project": "openlit/openlit",
+    "app_commit": "e27e2bf64b4c50e8e716d9330d4963efa62f2208",
+    "upstream": "https://github.com/openlit/openlit/tree/e27e2bf64b4c50e8e716d9330d4963efa62f2208",
+    "integration": "上游源码补丁",
+    "artifact": "patches/openlit.patch",
+    "sha256": "3a93b4b7355bb8de89205ae0a1cf25dfdf5be1926d96dc7e8b4689567d323d3c",
+    "workload_scope": "写入规则样本，清除应用缓存并加载实时规则"
+  },
+  {
+    "project": "Tracer-Cloud/opensre",
+    "app_commit": "804081b3dd58c423b07299e0cf43d6f6096f53fb",
+    "upstream": "https://github.com/Tracer-Cloud/opensre/tree/804081b3dd58c423b07299e0cf43d6f6096f53fb",
+    "integration": "上游源码补丁",
+    "artifact": "patches/opensre.patch",
+    "sha256": "1080a1de27f378691c62263f1302cfa6ef329e6f565e3421ed58163ef6ea50dc",
+    "workload_scope": "处理并查询合成事件 ID"
+  },
+  {
+    "project": "optuna/optuna",
+    "app_commit": "a2b99b2537717483c63a307b2fcebf921d6f4f91",
+    "upstream": "https://github.com/optuna/optuna/tree/a2b99b2537717483c63a307b2fcebf921d6f4f91",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "创建试验、参数和中间值，查询已完成试验"
+  },
+  {
+    "project": "Orkas-AI/Orkas",
+    "app_commit": "ac61f618013532fd265f91a105448effa702a269",
+    "upstream": "https://github.com/Orkas-AI/Orkas/tree/ac61f618013532fd265f91a105448effa702a269",
+    "integration": "上游源码补丁",
+    "artifact": "patches/orkas.patch",
+    "sha256": "3162ecd27b1a9db31eb2fc8bf1aad6c48d32077918b16158f1eab2fd5b1c88ac",
+    "workload_scope": "写入 512 维文件片段，按路径回读并核对近邻",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "npm",
+        "artifact": "patches/dependency-locks/orkas-npm-lock.patch",
+        "sha256": "0fa4419b69396c7ad544d68184cbb1425dbbfbe0c7c8907991b39b0c99096796",
+        "receipt": "results/dependency-lock-patches/orkas-npm.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "Future-House/paper-qa",
+    "app_commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+    "upstream": "https://github.com/Future-House/paper-qa/tree/c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+    "integration": "上游源码补丁",
+    "artifact": "patches/paperqa.patch",
+    "sha256": "a7831b1d1fbc2a9294bca52cc8bbf7787b189811f5e4556fe2ac2d3237dcd239",
+    "workload_scope": "通过 Docs 写入文本，检索文献片段和向量"
+  },
+  {
+    "project": "pezzolabs/pezzo",
+    "app_commit": "5bd81aa054800f876d0924f867382565dbc7ca1e",
+    "upstream": "https://github.com/pezzolabs/pezzo/tree/5bd81aa054800f876d0924f867382565dbc7ca1e",
+    "integration": "上游源码补丁",
+    "artifact": "patches/pezzo.patch",
+    "sha256": "a01de177590078946474e255cae7c6ffead764c00b05267529043415c5b7548d",
+    "workload_scope": "发布并查询提示词环境版本"
+  },
+  {
+    "project": "zylon-ai/private-gpt",
+    "app_commit": "16d907133081fb23f377c52b91a87862806d16ce",
+    "upstream": "https://github.com/zylon-ai/private-gpt/tree/16d907133081fb23f377c52b91a87862806d16ce",
+    "integration": "上游源码补丁",
+    "artifact": "patches/privategpt.patch",
+    "sha256": "9e192a3e2a81719ce66d94cec20fd023e04f6c56e991e23bf10d70651b02361f",
+    "workload_scope": "写入并检索技能仓库"
+  },
+  {
+    "project": "promptfoo/promptfoo",
+    "app_commit": "4993336bbd6ebc2c79201e82b92b7fd6645a4984",
+    "upstream": "https://github.com/promptfoo/promptfoo/tree/4993336bbd6ebc2c79201e82b92b7fd6645a4984",
+    "integration": "上游源码补丁",
+    "artifact": "patches/promptfoo.patch",
+    "sha256": "897044b5df8d1e3b7cf50831cc70541dc13ea4d71d92f9bec56d21785cd1da4f",
+    "workload_scope": "创建合成摘要 trace 及 span，查询保存的追踪",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "npm",
+        "artifact": "patches/dependency-locks/promptfoo-npm-lock.patch",
+        "sha256": "6df783e6f0af4257ff092186ae30f297b4ffcfbe22564d0927cee79eb7293537",
+        "receipt": "results/dependency-lock-patches/promptfoo-npm.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "PySpur-Dev/pyspur",
+    "app_commit": "97b9856e49f227a52868b73493c23c43fb4de358",
+    "upstream": "https://github.com/PySpur-Dev/pyspur/tree/97b9856e49f227a52868b73493c23c43fb4de358",
+    "integration": "上游源码补丁",
+    "artifact": "patches/pyspur.patch",
+    "sha256": "234e8f83cc2e8198ebcf68d84a74a71de58960ab8f86c6dcd0b7889fffaee557",
+    "workload_scope": "使用应用模型创建输出文件记录，通过应用路由读取"
+  },
+  {
+    "project": "microsoft/qlib",
+    "app_commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "upstream": "https://github.com/microsoft/qlib/tree/54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "实验记录及其持久化字段"
+  },
+  {
+    "project": "The-Vibe-Company/quivr",
+    "app_commit": "1a728ccea47fc138774e1afd70081d0978c5d727",
+    "upstream": "https://github.com/The-Vibe-Company/quivr/tree/1a728ccea47fc138774e1afd70081d0978c5d727",
+    "integration": "上游源码补丁",
+    "artifact": "patches/quivr.patch",
+    "sha256": "7fe4732aa2b3edb5ccdf4c4a8e3e96de604f6c5be4e6b96cd8597c465c438b81",
+    "workload_scope": "检索配置搜索试验"
+  },
+  {
+    "project": "infiniflow/ragflow",
+    "app_commit": "adc72e7d68357e79e5ce83e13f76c037f4c6d14b",
+    "upstream": "https://github.com/infiniflow/ragflow/tree/adc72e7d68357e79e5ce83e13f76c037f4c6d14b",
+    "integration": "使用原生聊天仓库，通过上游测试连接配置改接 MatrixOne",
+    "artifact": "patches/ragflow.patch",
+    "sha256": "88bd726c34f609c5650bd2ea0e84533d130568d2ac2885c854317884b04420ba",
+    "workload_scope": "创建和读取聊天会话"
+  },
+  {
+    "project": "sirocco-ventures/raggenie",
+    "app_commit": "8a069ccc9cd9b40cfdffa5a8f3044ed0eec2959c",
+    "upstream": "https://github.com/sirocco-ventures/raggenie/tree/8a069ccc9cd9b40cfdffa5a8f3044ed0eec2959c",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "保存和检索聊天回答"
+  },
+  {
+    "project": "Zleap-AI/SAG",
+    "app_commit": "cc784f54203b6b2e169cf4c3100a4f158712a888",
+    "upstream": "https://github.com/Zleap-AI/SAG/tree/cc784f54203b6b2e169cf4c3100a4f158712a888",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "通过注册服务创建用户，读取用户资料"
+  },
+  {
+    "project": "semantica-agi/semantica",
+    "app_commit": "a71639c3b6456dce8fde70108970459f54cf42f7",
+    "upstream": "https://github.com/semantica-agi/semantica/tree/a71639c3b6456dce8fde70108970459f54cf42f7",
+    "integration": "上游源码补丁",
+    "artifact": "patches/semantica.patch",
+    "sha256": "cad46c848233d24d85b401ebd06f54c1bccba338833860e9785844099248d85e",
+    "workload_scope": "保存并读取结构化实体提取缓存"
+  },
+  {
+    "project": "pathwaycom/serviette",
+    "app_commit": "53c6382ba8587b232cd9f3be5f316141b136b700",
+    "upstream": "https://github.com/pathwaycom/serviette/tree/53c6382ba8587b232cd9f3be5f316141b136b700",
+    "integration": "上游源码补丁",
+    "artifact": "patches/serviette.patch",
+    "sha256": "ebf9322b690077539fd4a0f8022d98ee1bd0ffa5a6ff41b25ec9b1c91eaf9574",
+    "workload_scope": "通过索引器回调写入 32 维文档分块，按余弦相似度检索，重连逐文档核对正文、元数据和完整向量"
+  },
+  {
+    "project": "Hoanganhvu123/ShoppingGPT",
+    "app_commit": "bc059c5cec6f5fd09b322041bf93bf0b4bb399c2",
+    "upstream": "https://github.com/Hoanganhvu123/ShoppingGPT/tree/bc059c5cec6f5fd09b322041bf93bf0b4bb399c2",
+    "integration": "上游源码补丁",
+    "artifact": "patches/shoppinggpt.patch",
+    "sha256": "236f9166fdd2bc0d9b3084b33b344a22e22ab5563f42fb16f9b24b3bd56296ac",
+    "workload_scope": "通过适配中新增的商品目录导入接口提交写入，使用上游商品搜索数据加载器查询并核对"
+  },
+  {
+    "project": "stanford-oval/storm",
+    "app_commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+    "upstream": "https://github.com/stanford-oval/storm/tree/fb951af7744dab086e34962e9bc6fe878e145f83",
+    "integration": "上游源码补丁",
+    "artifact": "patches/storm.patch",
+    "sha256": "fe7721a5baa5c367885310fb81aca1c7e3dc887a89b8a8127d67f481e19607ce",
+    "workload_scope": "索引带来源的文档，通过 VectorRM 检索引用及片段"
+  },
+  {
+    "project": "PeterH0323/Streamer-Sales",
+    "app_commit": "11acb44b62edb93a1902d356f9c8b6f10a535cc8",
+    "upstream": "https://github.com/PeterH0323/Streamer-Sales/tree/11acb44b62edb93a1902d356f9c8b6f10a535cc8",
+    "integration": "上游源码补丁",
+    "artifact": "patches/streamer.patch",
+    "sha256": "00c82f4d1925e0d887190260585d6761dac2d8f51a6ee92f7c83d8e92a797d40",
+    "workload_scope": "创建并按所有者查询商品"
+  },
+  {
+    "project": "streamlit/example-app-langchain-rag",
+    "app_commit": "83d150474fd50d8dae19df2ecf2b57c061bfa497",
+    "upstream": "https://github.com/streamlit/example-app-langchain-rag/tree/83d150474fd50d8dae19df2ecf2b57c061bfa497",
+    "integration": "上游源码补丁",
+    "artifact": "patches/streamlitrag.patch",
+    "sha256": "ebc86a9364767fbdeb8d2fcc151b4f73ccc622d9a827977ffd09cac28208792b",
+    "workload_scope": "切分并索引文档，经应用入口查询相似片段"
+  },
+  {
+    "project": "superagentxai/superagentx",
+    "app_commit": "28f2759f20d2dba9fa184ca4fe6b50943388cfbc",
+    "upstream": "https://github.com/superagentxai/superagentx/tree/28f2759f20d2dba9fa184ca4fe6b50943388cfbc",
+    "integration": "上游源码补丁",
+    "artifact": "patches/superagentx.patch",
+    "sha256": "b99a924467563302fe892d78d657069a38f3ae6c1a9371409d90fc95cd825ebd",
+    "workload_scope": "工作流跟踪存储"
+  },
+  {
+    "project": "TransformerOptimus/SuperAGI",
+    "app_commit": "c3c1982e7bd6a11cfed53c5a193ea502f924b1b6",
+    "upstream": "https://github.com/TransformerOptimus/SuperAGI/tree/c3c1982e7bd6a11cfed53c5a193ea502f924b1b6",
+    "integration": "上游源码补丁",
+    "artifact": "patches/superagi.patch",
+    "sha256": "6648e74ed5a52ce2414b0876a1d1a87484593e334ebcac98a0720529b592c829",
+    "workload_scope": "Agent 执行记录与执行消息"
+  },
+  {
+    "project": "superduper-io/superduper",
+    "app_commit": "6d192e7bf255f913b445a44dc9486e7013ddc6bc",
+    "upstream": "https://github.com/superduper-io/superduper/tree/6d192e7bf255f913b445a44dc9486e7013ddc6bc",
+    "integration": "上游源码补丁",
+    "artifact": "patches/superduper.patch",
+    "sha256": "c050cd19f0a50f2630da401120390cc8cdbc2e7849e8b302274ddcdf519f6fd3",
+    "workload_scope": "写入预测表并按 ID 读取"
+  },
+  {
+    "project": "JoshuaC215/agent-service-toolkit",
+    "app_commit": "ab558df54842099b36347c15c630c16ffa96cb15",
+    "upstream": "https://github.com/JoshuaC215/agent-service-toolkit/tree/ab558df54842099b36347c15c630c16ffa96cb15",
+    "integration": "上游源码补丁",
+    "artifact": "patches/agent-service-toolkit.patch",
+    "sha256": "c214fc2947b090c4c1a39bd04018745aa417fcd07c12ed6d9c95d2bd92e1dd5e",
+    "workload_scope": "保存和重载短期记忆检查点"
+  },
+  {
+    "project": "Jwuthri/Tracely-ai",
+    "app_commit": "8afc8e57ed3c5d2135d2e37a063d32d751d478a0",
+    "upstream": "https://github.com/Jwuthri/Tracely-ai/tree/8afc8e57ed3c5d2135d2e37a063d32d751d478a0",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "保存用户对话，列出并读取消息"
+  },
+  {
+    "project": "ItzCrazyKns/Vane",
+    "app_commit": "348feca3e378fb4157b217724ed508dc707f853f",
+    "upstream": "https://github.com/ItzCrazyKns/Vane/tree/348feca3e378fb4157b217724ed508dc707f853f",
+    "integration": "上游源码补丁",
+    "artifact": "patches/vane.patch",
+    "sha256": "af90d4848e21a2a0cdb4d876ff092e50a08f1f3904efe64f35ab0bf9a5e8dcf4",
+    "workload_scope": "写入及查询搜索会话消息",
+    "dependency_lock_patches": [
+      {
+        "package_manager": "yarn",
+        "artifact": "patches/dependency-locks/vane-yarn-lock.patch",
+        "sha256": "47a51c0265f713e3c0acf039bd28c9ba3a6351f583693f0e326ba02552ce8900",
+        "receipt": "results/dependency-lock-patches/vane-yarn.json",
+        "apply_after": "primary source patch"
+      }
+    ]
+  },
+  {
+    "project": "wandb/weave",
+    "app_commit": "30f07a1c8297c75676f770f174349a09294f824c",
+    "upstream": "https://github.com/wandb/weave/tree/30f07a1c8297c75676f770f174349a09294f824c",
+    "integration": "上游源码补丁",
+    "artifact": "patches/weave.patch",
+    "sha256": "ac01396d204fd60e5c802086fd296d428a515e6c1f719472e28283f0702e461d",
+    "workload_scope": "通过追踪缓存工厂写入和读取响应，内存缓存容量设为零"
+  },
+  {
+    "project": "OpenBMB/XAgent",
+    "app_commit": "0dea79924347fad46e114621d7334d1136b30691",
+    "upstream": "https://github.com/OpenBMB/XAgent/tree/0dea79924347fad46e114621d7334d1136b30691",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "写入和查询运行记录"
+  },
+  {
+    "project": "XSafeAI/XSafeClaw",
+    "app_commit": "4ed287764160324ef0a2e2df77cc5b0ca48b80b2",
+    "upstream": "https://github.com/XSafeAI/XSafeClaw/tree/4ed287764160324ef0a2e2df77cc5b0ca48b80b2",
+    "integration": "上游源码补丁",
+    "artifact": "patches/xsafeclaw.patch",
+    "sha256": "b2fdac455221df104ca68f7de25ef7987a96c55ebb58117d77e45283d1c0f281",
+    "workload_scope": "通过同步服务导入合成消息，通过消息接口读取"
+  },
+  {
+    "project": "zenml-io/zenml",
+    "app_commit": "61569b1e08e71372c37effd94f7e1f17da4140c4",
+    "upstream": "https://github.com/zenml-io/zenml/tree/61569b1e08e71372c37effd94f7e1f17da4140c4",
+    "integration": "复用应用存储接口，通过连接配置、驱动或 ORM 方言适配",
+    "artifact": null,
+    "sha256": null,
+    "workload_scope": "创建并检索部署标签"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "project": "mindsdb/mindshub",
+  "key": "mindshub",
+  "app_commit": "3f7d3c690295c52b64f512333c59465d20bce0b9",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "mindshub",
+  "workload": "写入和查询 Agent 调度消息",
+  "upstream": "https://github.com/mindsdb/mindshub/tree/3f7d3c690295c52b64f512333c59465d20bce0b9",
+  "adaptation": "patches/mindshub-anton.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": "backend/core_agent",
+  "adapted_source_files": [
+    "backend/core_agent/anton/core/dispatch/matrixone_session.py",
+    "backend/core_agent/anton/core/dispatch/repository.py",
+    "backend/core_agent/anton/core/dispatch/session_store.py",
+    "backend/core_agent/pyproject.toml"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "mindshub-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "mindshub",
+        "sweep_mindshub_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "mindshub-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "mindshub",
+        "sweep_capacity_mindshub_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_mindshub.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "mindshub",
+        "case_mindshub_<unique>"
+      ]
+    }
+  }
+}

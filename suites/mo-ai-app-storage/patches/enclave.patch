@@ -1,0 +1,82 @@
+diff --git a/api/src/modules/config/config-datasource.ts b/api/src/modules/config/config-datasource.ts
+new file mode 100644
+index 0000000..731104b
+--- /dev/null
++++ b/api/src/modules/config/config-datasource.ts
+@@ -0,0 +1,20 @@
++import { DataSource } from 'typeorm';
++import { SystemConfigEntity } from './config.entity';
++
++export const configConnectionName = process.env.ENCLAVE_MATRIXONE_CONFIG_URL ? 'matrixone-world-config' : undefined;
++
++export async function openConfigDataSource(url: string) {
++  const dataSource = await new DataSource({
++    name: 'matrixone-world-config', type: 'mysql', url, connectorPackage: 'mysql2',
++    entities: [SystemConfigEntity], synchronize: false, timezone: 'Z', charset: 'utf8mb4',
++  }).initialize();
++  try {
++    const [{ version }] = await dataSource.query('SELECT VERSION() AS version');
++    if (!String(version).toLowerCase().includes('matrixone')) throw new Error('Expected MatrixOne for world configuration');
++    await dataSource.query('CREATE TABLE IF NOT EXISTS system_config (`key` VARCHAR(255) PRIMARY KEY, value LONGTEXT NOT NULL, updatedAt DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6))');
++    return dataSource;
++  } catch (error) {
++    await dataSource.destroy();
++    throw error;
++  }
++}
+diff --git a/api/src/modules/config/config.entity.ts b/api/src/modules/config/config.entity.ts
+index 7592163..c8d42e1 100644
+--- a/api/src/modules/config/config.entity.ts
++++ b/api/src/modules/config/config.entity.ts
+@@ -5,7 +5,7 @@ export class SystemConfigEntity {
+   @PrimaryColumn()
+   key: string;
+ 
+-  @Column()
++  @Column({type: 'text'})
+   value: string;
+ 
+   @UpdateDateColumn()
+diff --git a/api/src/modules/config/config.module.ts b/api/src/modules/config/config.module.ts
+index f518f9c..5966044 100644
+--- a/api/src/modules/config/config.module.ts
++++ b/api/src/modules/config/config.module.ts
+@@ -1,3 +1,4 @@
++import { configConnectionName, openConfigDataSource } from './config-datasource';
+ import { Module } from '@nestjs/common';
+ import { TypeOrmModule } from '@nestjs/typeorm';
+ import { SystemConfigEntity } from './config.entity';
+@@ -7,7 +8,14 @@ import { WorldLanguageController } from './world-language.controller';
+ import { WorldLanguageService } from './world-language.service';
+ 
+ @Module({
+-  imports: [TypeOrmModule.forFeature([SystemConfigEntity])],
++  imports: [
++    ...(configConnectionName ? [TypeOrmModule.forRootAsync({
++      name: configConnectionName,
++      useFactory: () => ({ type: 'mysql' as const, url: process.env.ENCLAVE_MATRIXONE_CONFIG_URL }),
++      dataSourceFactory: () => openConfigDataSource(process.env.ENCLAVE_MATRIXONE_CONFIG_URL!),
++    })] : []),
++    TypeOrmModule.forFeature([SystemConfigEntity], configConnectionName),
++  ],
+   providers: [SystemConfigService, WorldLanguageService],
+   controllers: [SystemConfigController, WorldLanguageController],
+   exports: [SystemConfigService, WorldLanguageService],
+diff --git a/api/src/modules/config/config.service.ts b/api/src/modules/config/config.service.ts
+index e921b36..2856438 100644
+--- a/api/src/modules/config/config.service.ts
++++ b/api/src/modules/config/config.service.ts
+@@ -1,3 +1,4 @@
++import { configConnectionName } from './config-datasource';
+ import { Injectable } from '@nestjs/common';
+ import { InjectRepository } from '@nestjs/typeorm';
+ import { Repository } from 'typeorm';
+@@ -31,7 +32,7 @@ function isGlobalConfigKey(key: string): boolean {
+ @Injectable()
+ export class SystemConfigService {
+   constructor(
+-    @InjectRepository(SystemConfigEntity)
++    @InjectRepository(SystemConfigEntity, configConnectionName)
+     private readonly repo: Repository<SystemConfigEntity>,
+   ) {}
+ 

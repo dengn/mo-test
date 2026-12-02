@@ -1,0 +1,149 @@
+diff --git a/besser/utilities/web_modeling_editor/backend/services/spec_driven/matrixone_run_store.py b/besser/utilities/web_modeling_editor/backend/services/spec_driven/matrixone_run_store.py
+new file mode 100644
+index 0000000..b39051d
+--- /dev/null
++++ b/besser/utilities/web_modeling_editor/backend/services/spec_driven/matrixone_run_store.py
+@@ -0,0 +1,63 @@
++"""MatrixOne persistence for a single durable generation worker and its SSE subscribers."""
++import threading
++from urllib.parse import unquote, urlsplit
++
++import pymysql
++
++from .run_manager import SqliteRunEventStore
++
++
++class _Connection:
++    def __init__(self, url):
++        uri = urlsplit(url)
++        self.db = pymysql.connect(
++            host=uri.hostname, port=uri.port or 6001, user=unquote(uri.username or ""),
++            password=unquote(uri.password or ""), database=unquote(uri.path.lstrip("/")),
++            charset="utf8mb4", binary_prefix=True, autocommit=True,
++            cursorclass=pymysql.cursors.DictCursor,
++        )
++
++    def __enter__(self):
++        self.db.begin()
++        return self
++
++    def __exit__(self, exc_type, exc, traceback):
++        if exc_type is None:
++            self.db.commit()
++        else:
++            self.db.rollback()
++
++    def execute(self, sql, params=()):
++        cursor = self.db.cursor()
++        cursor.execute(sql.replace("?", "%s"), params)
++        return cursor
++
++    def close(self):
++        self.db.close()
++
++
++class MatrixOneRunEventStore(SqliteRunEventStore):
++    def __init__(self, url, *, has_checkpoint=None):
++        self._lock = threading.RLock()
++        self._conn = _Connection(url)
++        self._conn.execute("""
++            CREATE TABLE IF NOT EXISTS spec_runs (
++                run_id VARCHAR(255) PRIMARY KEY, status VARCHAR(32) NOT NULL,
++                created_at DOUBLE NOT NULL, updated_at DOUBLE NOT NULL,
++                last_sequence BIGINT NOT NULL DEFAULT 0, terminal_event VARCHAR(64), error TEXT,
++                subscriber_count INTEGER NOT NULL DEFAULT 0, last_subscriber_at DOUBLE,
++                disconnected_at DOUBLE, abandonment_requested_at DOUBLE,
++                resume_available INTEGER NOT NULL DEFAULT 0, events_swept_at DOUBLE,
++                INDEX idx_spec_runs_updated_at(updated_at)
++            )
++        """)
++        self._conn.execute("""
++            CREATE TABLE IF NOT EXISTS spec_run_events (
++                run_id VARCHAR(255) NOT NULL, sequence BIGINT NOT NULL,
++                event_type VARCHAR(64) NOT NULL, frame BLOB NOT NULL,
++                payload_json TEXT NOT NULL, created_at DOUBLE NOT NULL,
++                PRIMARY KEY(run_id, sequence),
++                FOREIGN KEY (run_id) REFERENCES spec_runs(run_id) ON DELETE CASCADE
++            )
++        """)
++        self._recover_interrupted(has_checkpoint)
+diff --git a/besser/utilities/web_modeling_editor/backend/services/spec_driven/run_manager.py b/besser/utilities/web_modeling_editor/backend/services/spec_driven/run_manager.py
+index 6ae5886..6b3a81b 100644
+--- a/besser/utilities/web_modeling_editor/backend/services/spec_driven/run_manager.py
++++ b/besser/utilities/web_modeling_editor/backend/services/spec_driven/run_manager.py
+@@ -35,8 +35,7 @@ from dataclasses import dataclass
+ from pathlib import Path
+ from typing import AsyncIterator, Callable, Literal, Optional
+ 
+-from besser.utilities.web_modeling_editor.backend.services.cleanup import TEMP_DIR_MAX_AGE_HOURS
+-from besser.utilities.web_modeling_editor.backend.settings import BackendSettings
++from besser.utilities.web_modeling_editor.backend.settings import BackendSettings, TEMP_DIR_MAX_AGE_HOURS
+ 
+ from .sse_events import ErrorEvent, format_sse
+ 
+@@ -262,6 +261,10 @@ class SqliteRunEventStore:
+                        AND run_id NOT IN (SELECT run_id FROM spec_run_events)
+                     """
+                 )
++        self._recover_interrupted(has_checkpoint)
++
++    def _recover_interrupted(self, has_checkpoint) -> None:
++        with self._lock, self._conn:
+             # No producer can survive a Python process restart.  Preserve its
+             # events/checkpoint but tell reconnecting clients the truth.
+             now = time.time()
+@@ -597,9 +600,9 @@ class SqliteRunEventStore:
+                  WHERE updated_at < ? AND status NOT IN ('queued', 'running')
+             """
+             swept = self._conn.execute(
+-                f"SELECT COUNT(DISTINCT run_id) FROM spec_run_events WHERE run_id IN ({expired})",
++                f"SELECT COUNT(DISTINCT run_id) AS swept_count FROM spec_run_events WHERE run_id IN ({expired})",
+                 (events_cutoff,),
+-            ).fetchone()[0]
++            ).fetchone()["swept_count"]
+             # Not updated_at: the record cutoff below is measured from it.
+             self._conn.execute(
+                 f"""
+@@ -625,12 +628,20 @@ class SqliteRunEventStore:
+             self._conn.execute("DELETE FROM spec_runs")
+ 
+ 
++def open_run_store(path=None, *, has_checkpoint=None):
++    path = path or default_store_path()
++    if path.startswith("matrixone://"):
++        from .matrixone_run_store import MatrixOneRunEventStore
++        return MatrixOneRunEventStore(path, has_checkpoint=has_checkpoint)
++    return SqliteRunEventStore(path, has_checkpoint=has_checkpoint)
++
++
+ class DurableRunManager:
+     """Own producer tasks and expose replayable event subscriptions."""
+ 
+     def __init__(self, store: Optional[SqliteRunEventStore] = None) -> None:
+         """Wrap ``store`` (a fresh SQLite store by default) with in-process run state."""
+-        self.store = store or SqliteRunEventStore()
++        self.store = store or open_run_store()
+         self._tasks: dict[str, asyncio.Task[None]] = {}
+         self._conditions: dict[str, asyncio.Condition] = {}
+         self._subscriber_counts: dict[str, int] = {}
+diff --git a/besser/utilities/web_modeling_editor/backend/services/spec_driven/runtime.py b/besser/utilities/web_modeling_editor/backend/services/spec_driven/runtime.py
+index 9678118..3cf6992 100644
+--- a/besser/utilities/web_modeling_editor/backend/services/spec_driven/runtime.py
++++ b/besser/utilities/web_modeling_editor/backend/services/spec_driven/runtime.py
+@@ -20,6 +20,7 @@ from besser.utilities.web_modeling_editor.backend.services.spec_driven.run_manag
+     DurableRunManager,
+     SqliteRunEventStore,
+     default_store_path,
++    open_run_store,
+ )
+ from besser.utilities.web_modeling_editor.backend.services.spec_driven.runner import (
+     SmartRunRegistry,
+@@ -124,7 +125,7 @@ class SpecDrivenRuntime:
+         cap = settings.llm_max_concurrent_runs
+         return cls(
+             registry=SmartRunRegistry(),
+-            durable_runs=DurableRunManager(store or SqliteRunEventStore(
++            durable_runs=DurableRunManager(store or open_run_store(
+                 default_store_path(settings),
+                 has_checkpoint=lambda run_id: _locate_run_temp_dir(run_id) is not None,
+             )),

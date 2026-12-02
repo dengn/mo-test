@@ -1,0 +1,80 @@
+diff --git a/hermes_cli/goals.py b/hermes_cli/goals.py
+index 4809bbb2..9065b35f 100644
+--- a/hermes_cli/goals.py
++++ b/hermes_cli/goals.py
+@@ -619,15 +619,26 @@ def _warn_dropped_write(manager: str, kind: str, session_id: str) -> None:
+     )
+ 
+ 
++def _goal_metadata():
++    import os
++    url=os.environ.get("HERMES_GOAL_MATRIXONE_URL")
++    if url:
++        from hermes_constants import get_hermes_home
++        from hermes_cli.matrixone_goals import goal_metadata
++        return goal_metadata(url,str(get_hermes_home()))
++    db=_get_session_db()
++    return db.state_meta if db is not None else None
++
++
+ def load_goal(session_id: str) -> Optional[GoalState]:
+     """Load the goal for a session, or None if none exists."""
+     if not session_id:
+         return None
+-    db = _get_session_db()
+-    if db is None:
++    meta = _goal_metadata()
++    if meta is None:
+         return None
+     try:
+-        raw = db.state_meta.get(_meta_key(session_id))
++        raw = meta.get(_meta_key(session_id))
+     except Exception as exc:
+         logger.debug("GoalManager: get_meta failed: %s", exc)
+         return None
+@@ -644,12 +655,12 @@ def save_goal(session_id: str, state: GoalState) -> None:
+     """Persist a goal to the session store. No-op if the store is unavailable."""
+     if not session_id:
+         return
+-    db = _get_session_db()
+-    if db is None:
++    meta = _goal_metadata()
++    if meta is None:
+         _warn_dropped_write("GoalManager", "goal", session_id)
+         return
+     try:
+-        db.state_meta.set(_meta_key(session_id), state.to_json())
++        meta.set(_meta_key(session_id), state.to_json())
+     except Exception as exc:
+         logger.debug("GoalManager: set_meta failed: %s", exc)
+ 
+diff --git a/hermes_cli/matrixone_goals.py b/hermes_cli/matrixone_goals.py
+new file mode 100644
+index 00000000..610ebf66
+--- /dev/null
++++ b/hermes_cli/matrixone_goals.py
+@@ -0,0 +1,24 @@
++"""Profile-scoped durable goal metadata for shared MatrixOne deployments."""
++from functools import lru_cache
++from sqlalchemy import create_engine
++
++class GoalMetadata:
++    def __init__(self,url,profile):
++        self.engine=create_engine(url,pool_pre_ping=True)
++        self.profile=profile
++        with self.engine.begin() as conn:
++            if "matrixone" not in conn.exec_driver_sql("SELECT VERSION()").scalar_one().lower():
++                raise ValueError("Expected MatrixOne for goal storage")
++            conn.exec_driver_sql("CREATE TABLE IF NOT EXISTS hermes_goals (profile VARCHAR(512),meta_key VARCHAR(512),value LONGTEXT NOT NULL,PRIMARY KEY(profile,meta_key))")
++
++    def get(self,key):
++        with self.engine.connect() as conn:
++            return conn.exec_driver_sql("SELECT value FROM hermes_goals WHERE profile=%s AND meta_key=%s",(self.profile,key)).scalar()
++
++    def set(self,key,value):
++        with self.engine.begin() as conn:
++            conn.exec_driver_sql("INSERT INTO hermes_goals VALUES (%s,%s,%s) ON DUPLICATE KEY UPDATE value=VALUES(value)",(self.profile,key,value))
++
++@lru_cache(maxsize=16)
++def goal_metadata(url,profile):
++    return GoalMetadata(url,profile)

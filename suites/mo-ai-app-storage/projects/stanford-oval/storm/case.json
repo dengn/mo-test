@@ -1,0 +1,46 @@
+{
+  "project": "stanford-oval/storm",
+  "key": "storm",
+  "app_commit": "fb951af7744dab086e34962e9bc6fe878e145f83",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "storm",
+  "workload": "索引带来源的文档，通过 VectorRM 检索引用及片段",
+  "upstream": "https://github.com/stanford-oval/storm/tree/fb951af7744dab086e34962e9bc6fe878e145f83",
+  "adaptation": "patches/storm.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "knowledge_storm/rm.py",
+    "knowledge_storm/vector_rm.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "storm-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "storm",
+        "sweep_storm_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "storm-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "storm",
+        "sweep_capacity_storm_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_storm.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "storm",
+        "case_storm_<unique>"
+      ]
+    }
+  }
+}

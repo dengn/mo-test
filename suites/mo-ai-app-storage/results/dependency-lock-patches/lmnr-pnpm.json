@@ -1,0 +1,27 @@
+{
+  "project": "lmnr-ai/lmnr",
+  "application_commit": "95cc998f7ea7d3f37d3174146f332061f0c3ac3c",
+  "package_manager": "pnpm",
+  "lockfile": "frontend/pnpm-lock.yaml",
+  "changed_manifest": "frontend/package.json",
+  "primary_lock_sha256": "b06c97789833dd3b8f8bfe5bc2d9f742ccfaa913006ba8ecfa870f45e03d9b55",
+  "managed_files": 2,
+  "version": "12.8.1",
+  "declared": {
+    "mysql2": "^3.15.0"
+  },
+  "original_frozen_exit": 1,
+  "original_frozen_message": "Error: ERR_PNPM_OUTDATED_LOCKFILE\n\n  × installing dependencies\n  ╰─▶ Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up\n      to date with package.json.\n      \n        Failure reason:\n        specifiers in the lockfile don't match specifiers in package.json:\n      * in importers[\".\"]:\n      * 1 dependency was added: mysql2@^3.15.0\n  help: Regenerate the lockfile with `pnpm install --lockfile-only` so that\n        pnpm-lock.yaml reflects the current package.json, then re-run `pnpm\n        install --frozen-lockfile`.\n\n",
+  "resolve_exit": 0,
+  "resolve_message": "ckfile against supply-chain policies (1240 entries)...\n.                                        | [WARN] deprecated @react-email/components@1.0.12\n[WARN] 27 deprecated subdependencies found: @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, @opentelemetry/propagator-jaeger@2.10.0, @opentelemetry/sdk-trace-base@2.10.0, @opentelemetry/sdk-trace-base@2.11.0, @opentelemetry/sdk-trace-node@2.10.0, @react-email/body@0.3.0, @react-email/button@0.2.1, @react-email/code-block@0.2.1, @react-email/code-inline@0.0.6, @react-email/column@0.0.14, @react-email/container@0.0.16, @react-email/font@0.0.10, @react-email/head@0.0.13, @react-email/heading@0.0.16, @react-email/hr@0.0.12, @react-email/html@0.0.12, @react-email/img@0.0.12, @react-email/link@0.0.13, @react-email/markdown@0.0.18, @react-email/preview@0.0.14, @react-email/row@0.0.13, @react-email/section@0.0.17, @react-email/tailwind@2.0.7, @react-email/text@0.1.6, node-domexception@1.0.0, tldts-core@7.4.20\n✓ Lockfile passes supply-chain policies (1240 entries in 21.5s)\n[WARN] Issues with peer dependencies found. Run \"pnpm peers check\" to list them.\nDone in 23s using pnpm v12.8.1\n",
+  "frozen_workspace_lock_exit": 0,
+  "frozen_message": "✓ Lockfile passes supply-chain policies (verified 1s ago)\nDone in 110ms using pnpm v12.8.1\n",
+  "resolved_database_dependency": [
+    "3.26.0(@types/node@24.10.9)"
+  ],
+  "check_scope": "Native package manager resolved complete workspace metadata and checked its lock with frozen offline flags and lifecycle scripts disabled.",
+  "result_lock_sha256": "48f085dd2c455ad47d53b96b1d0b3f8940988a90e02e0fb1d98b8c9c255983bb",
+  "companion_patch": "lmnr-pnpm-lock.patch",
+  "companion_patch_sha256": "aedc983d09dce9840d1b8dceef1dcc1f22cff2a533629fd9abb51c572531faba",
+  "patch_replay_matches": true
+}

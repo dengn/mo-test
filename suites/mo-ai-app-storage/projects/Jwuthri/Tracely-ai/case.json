@@ -1,0 +1,43 @@
+{
+  "project": "Jwuthri/Tracely-ai",
+  "key": "tracely",
+  "app_commit": "8afc8e57ed3c5d2135d2e37a063d32d751d478a0",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "tracely",
+  "workload": "保存用户对话，列出并读取消息",
+  "upstream": "https://github.com/Jwuthri/Tracely-ai/tree/8afc8e57ed3c5d2135d2e37a063d32d751d478a0",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "tracely-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "tracely",
+        "sweep_tracely_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "tracely-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "tracely",
+        "sweep_capacity_tracely_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_tracely.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "tracely",
+        "case_tracely_<unique>"
+      ]
+    }
+  }
+}

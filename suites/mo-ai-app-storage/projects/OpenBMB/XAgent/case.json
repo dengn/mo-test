@@ -1,0 +1,43 @@
+{
+  "project": "OpenBMB/XAgent",
+  "key": "xagent",
+  "app_commit": "0dea79924347fad46e114621d7334d1136b30691",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "xagent",
+  "workload": "写入和查询运行记录",
+  "upstream": "https://github.com/OpenBMB/XAgent/tree/0dea79924347fad46e114621d7334d1136b30691",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "xagent-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "xagent",
+        "sweep_xagent_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "xagent-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "xagent",
+        "sweep_capacity_xagent_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_xagent.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "xagent",
+        "case_xagent_<unique>"
+      ]
+    }
+  }
+}

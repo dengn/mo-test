@@ -1,0 +1,148 @@
+diff --git a/metagpt/document_store/chromadb_store.py b/metagpt/document_store/chromadb_store.py
+index 1d3a014..4198e87 100644
+--- a/metagpt/document_store/chromadb_store.py
++++ b/metagpt/document_store/chromadb_store.py
+@@ -5,15 +5,25 @@
+ @Author  : alexanderwu
+ @File    : chromadb_store.py
+ """
++import os
++
+ import chromadb
+ 
+ 
+ class ChromaStore:
+     """If inherited from BaseStore, or importing other modules from metagpt, a Python exception occurs, which is strange."""
+ 
+-    def __init__(self, name: str, get_or_create: bool = False):
+-        client = chromadb.Client()
+-        collection = client.create_collection(name, get_or_create=get_or_create)
++    def __init__(self, name: str, get_or_create: bool = False, *, client=None, embedding_function=None):
++        url = os.environ.get("METAGPT_MATRIXONE_SKILLS_URL")
++        if name == "skill_manager" and url:
++            from .matrixone_collection import MatrixOneSkillCollection
++            from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
++            self.collection = MatrixOneSkillCollection(url, name, embedding_function or DefaultEmbeddingFunction(), get_or_create)
++            self.client = self.collection
++            return
++        client = client or chromadb.Client()
++        kwargs = {"embedding_function": embedding_function} if embedding_function is not None else {}
++        collection = client.create_collection(name, get_or_create=get_or_create, **kwargs)
+         self.client = client
+         self.collection = collection
+ 
+diff --git a/metagpt/document_store/matrixone_collection.py b/metagpt/document_store/matrixone_collection.py
+new file mode 100644
+index 0000000..04af3c9
+--- /dev/null
++++ b/metagpt/document_store/matrixone_collection.py
+@@ -0,0 +1,75 @@
++"""Chroma-compatible skill add, lookup and delete operations on MatrixOne."""
++import hashlib
++import json
++
++from sqlalchemy import create_engine
++
++
++class MatrixOneSkillCollection:
++    def __init__(self, url, name, embedding, get_or_create):
++        self.embedding = embedding
++        self.dimension = len(embedding(["vector dimension"])[0])
++        if not 1 <= self.dimension <= 16384:
++            raise ValueError("Unsupported embedding dimension")
++        self.table = "skill_" + hashlib.sha256(name.encode()).hexdigest()[:40]
++        self.engine = create_engine(url, pool_pre_ping=True)
++        clause = "IF NOT EXISTS " if get_or_create else ""
++        with self.engine.begin() as db:
++            db.exec_driver_sql(
++                f"CREATE TABLE {clause}{self.table} (doc_id VARCHAR(512) PRIMARY KEY, "
++                f"document LONGTEXT NOT NULL, metadata JSON NOT NULL, embedding VECF32({self.dimension}) NOT NULL)"
++            )
++
++            columns = db.exec_driver_sql(f"SHOW COLUMNS FROM {self.table}").mappings()
++            document_type = next(row["Type"] for row in columns if row["Field"] == "document")
++            if document_type.lower() == "text":
++                db.exec_driver_sql(f"ALTER TABLE {self.table} MODIFY COLUMN document LONGTEXT NOT NULL")
++
++    def _serialize(self, vector):
++        if len(vector) != self.dimension:
++            raise ValueError("Wrong embedding dimension")
++        return json.dumps([float(x) for x in vector], allow_nan=False)
++
++    def add(self, documents, metadatas, ids):
++        records = [(ident, doc, json.dumps(meta, ensure_ascii=False), self._serialize(vec))
++                   for ident, doc, meta, vec in zip(ids, documents, metadatas, self.embedding(documents), strict=True)]
++        if not records:
++            return
++        with self.engine.begin() as db:
++            db.exec_driver_sql(f"INSERT INTO {self.table} VALUES (%s,%s,%s,%s) "
++                               "ON DUPLICATE KEY UPDATE doc_id=VALUES(doc_id)", records)
++
++    def delete(self, ids):
++        if ids:
++            with self.engine.begin() as db:
++                db.exec_driver_sql(f"DELETE FROM {self.table} WHERE doc_id=%s", [(ident,) for ident in ids])
++
++    def query(self, query_texts, n_results, where=None, where_document=None):
++        output = {"ids": [], "documents": [], "metadatas": [], "distances": [], "embeddings": None}
++        if n_results <= 0:
++            raise ValueError("n_results must be positive")
++        clauses, filters = [], []
++        for key, value in (where or {}).items():
++            if not isinstance(value, (str, int, float, bool)):
++                raise ValueError("Skill metadata filters support scalar equality")
++            clauses.append("JSON_EXTRACT(metadata, %s) = CAST(%s AS JSON)")
++            filters.extend(["$."+json.dumps(key), json.dumps(value)])
++        if where_document:
++            if set(where_document) != {"$contains"}:
++                raise ValueError("Skill document filters support $contains")
++            clauses.append("LOCATE(%s,document)>0")
++            filters.append(where_document["$contains"])
++        predicate = " WHERE "+" AND ".join(clauses) if clauses else ""
++        query = (f"SELECT doc_id, document, metadata, l2_distance(embedding,CAST(%s AS VECF32({self.dimension}))) AS dist "
++                 f"FROM {self.table}{predicate} ORDER BY dist,doc_id LIMIT %s")
++        with self.engine.connect() as db:
++            for vector in self.embedding(query_texts):
++                rows = db.exec_driver_sql(query, (self._serialize(vector), *filters, n_results)).all()
++                output["ids"].append([r.doc_id for r in rows])
++                output["documents"].append([r.document for r in rows])
++                output["metadatas"].append([json.loads(r.metadata) for r in rows])
++                output["distances"].append([float(r.dist)**2 for r in rows])
++        return output
++
++    def close(self):
++        self.engine.dispose()
+diff --git a/metagpt/management/skill_manager.py b/metagpt/management/skill_manager.py
+index 2ddf98e..c27d649 100644
+--- a/metagpt/management/skill_manager.py
++++ b/metagpt/management/skill_manager.py
+@@ -6,6 +6,8 @@
+ @File    : skill_manager.py
+ @Modified By: mashenquan, 2023/8/20. Remove useless `llm`
+ """
++import os
++
+ from metagpt.actions import Action
+ from metagpt.const import PROMPT_PATH
+ from metagpt.document_store.chromadb_store import ChromaStore
+@@ -18,7 +20,7 @@ class SkillManager:
+     """Used to manage all skills"""
+ 
+     def __init__(self):
+-        self._store = ChromaStore("skill_manager")
++        self._store = ChromaStore("skill_manager", get_or_create=bool(os.environ.get("METAGPT_MATRIXONE_SKILLS_URL")))
+         self._skills: dict[str:Skill] = {}
+ 
+     def add_skill(self, skill: Skill):
+diff --git a/setup.py b/setup.py
+index fc01916..8531850 100644
+--- a/setup.py
++++ b/setup.py
+@@ -24,6 +24,7 @@ requirements = (here / "requirements.txt").read_text(encoding="utf-8").splitline
+ 
+ 
+ extras_require = {
++    "matrixone-skills": ["chromadb", "SQLAlchemy>=2", "PyMySQL>=1.1"],
+     "selenium": ["selenium>4", "webdriver_manager", "beautifulsoup4"],
+     "search-google": ["google-api-python-client==2.94.0"],
+     "search-ddg": ["duckduckgo-search~=4.1.1"],

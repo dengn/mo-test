@@ -1,0 +1,48 @@
+{
+  "project": "openclaw/openclaw",
+  "key": "openclaw",
+  "app_commit": "56ab5e4f71de5c9f40ecbfe59e2057089c69055d",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "openclaw",
+  "workload": "启动并结算报告任务，通过运行日志核对状态、统计与周期",
+  "upstream": "https://github.com/openclaw/openclaw/tree/56ab5e4f71de5c9f40ecbfe59e2057089c69055d",
+  "adaptation": "patches/openclaw.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/openclaw-pnpm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "extensions/team-reports/package.json",
+    "extensions/team-reports/src/run-journal.ts",
+    "extensions/team-reports/src/store.worker.ts",
+    "pnpm-lock.yaml"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/25d346f3c10ff0d732b6457c883ccd11ca2e94b9c21352ce814151426a1cc490.json",
+      "arguments": [
+        "openclaw",
+        "sweep_openclaw_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/25d346f3c10ff0d732b6457c883ccd11ca2e94b9c21352ce814151426a1cc490.json",
+      "arguments": [
+        "openclaw",
+        "sweep_capacity_openclaw_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_openclaw.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "openclaw",
+        "case_openclaw_<unique>"
+      ]
+    }
+  }
+}

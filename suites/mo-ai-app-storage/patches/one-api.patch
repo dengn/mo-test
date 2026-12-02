@@ -1,0 +1,13 @@
+diff --git a/main.go b/main.go
+index 67a3cd9..3801d9d 100644
+--- a/main.go
++++ b/main.go
+@@ -108,7 +108,7 @@ func main() {
+ 		port = strconv.Itoa(*common.Port)
+ 	}
+ 	logger.SysLogf("server started on http://localhost:%s", port)
+-	err = server.Run(":" + port)
++	err = server.Run(os.Getenv("LISTEN_HOST") + ":" + port)
+ 	if err != nil {
+ 		logger.FatalLog("failed to start HTTP server: " + err.Error())
+ 	}

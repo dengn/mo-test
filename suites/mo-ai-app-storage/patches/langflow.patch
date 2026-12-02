@@ -1,0 +1,54 @@
+diff --git a/src/backend/base/langflow/services/database/models/message/model.py b/src/backend/base/langflow/services/database/models/message/model.py
+index 715e80d..4a1491e 100644
+--- a/src/backend/base/langflow/services/database/models/message/model.py
++++ b/src/backend/base/langflow/services/database/models/message/model.py
+@@ -11,7 +11,9 @@ from fastapi.encoders import jsonable_encoder
+ from lfx.schema.legacy_render import render_v1_content_blocks
+ from lfx.utils.file_path_security import FLOW_STORAGE_SCOPE_PREFIX
+ from pydantic import ConfigDict, field_serializer, field_validator
+-from sqlalchemy import Index, Text, text
++from sqlalchemy import Index, String, Text, text
++from sqlalchemy.ext.compiler import compiles
++from sqlalchemy.sql.expression import ColumnElement
+ from sqlmodel import JSON, Column, Field, SQLModel
+ 
+ from langflow.schema.content_block import ContentType
+@@ -199,6 +201,23 @@ class MessageBase(SQLModel):
+         )
+ 
+ 
++class _MessageMetadataKey(ColumnElement):
++    type = String()
++    inherit_cache = False
++
++    def __init__(self, key: str):
++        if key not in {"tenant_id", "user_id"}:
++            raise ValueError(key)
++        self.key = key
++
++
++@compiles(_MessageMetadataKey)
++def _compile_metadata_key(element, compiler, **kwargs):
++    if getattr(compiler.dialect, "is_matrixone", False):
++        return f"(CAST(session_metadata->>'$.{element.key}' AS CHAR(255)))"
++    return f"(session_metadata->>'{element.key}')"
++
++
+ class MessageTable(MessageBase, table=True):  # type: ignore[call-arg]
+     model_config = ConfigDict(validate_assignment=True, arbitrary_types_allowed=True)
+ 
+@@ -217,12 +236,12 @@ class MessageTable(MessageBase, table=True):  # type: ignore[call-arg]
+         Index("ix_message_flow_id_session_id_timestamp", "flow_id", "session_id", "timestamp"),
+         Index(
+             "ix_message_session_metadata_tenant",
+-            text("(session_metadata->>'tenant_id')"),
++            _MessageMetadataKey("tenant_id"),
+             postgresql_using="btree",
+         ),
+         Index(
+             "ix_message_session_metadata_user",
+-            text("(session_metadata->>'user_id')"),
++            _MessageMetadataKey("user_id"),
+             postgresql_using="btree",
+         ),
+     )

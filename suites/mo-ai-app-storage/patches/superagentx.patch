@@ -1,0 +1,29 @@
+diff --git a/superagentx/db_store/db_storage.py b/superagentx/db_store/db_storage.py
+index 4b6cda1..07284f9 100644
+--- a/superagentx/db_store/db_storage.py
++++ b/superagentx/db_store/db_storage.py
+@@ -33,7 +33,10 @@ class SQLBaseStorage(StorageAdapter):
+         )
+ 
+     async def setup(self) -> None:
+-        async with self.engine.connect() as conn:
++        ddl_engine = self.engine
++        if ddl_engine.url.drivername.startswith("matrixone+"):
++            ddl_engine = ddl_engine.execution_options(isolation_level="AUTOCOMMIT")
++        async with ddl_engine.begin() as conn:
+             await conn.run_sync(Base.metadata.create_all)
+ 
+     # -------------------------------------------------------------------
+diff --git a/superagentx/db_store/schema/models.py b/superagentx/db_store/schema/models.py
+index c5d3c4d..b306b1d 100644
+--- a/superagentx/db_store/schema/models.py
++++ b/superagentx/db_store/schema/models.py
+@@ -121,7 +121,7 @@ class DBSpan(Base):
+ 
+     id: Mapped[int] = mapped_column(primary_key=True)
+ 
+-    span_id: Mapped[str] = mapped_column(String(50), unique=True, index=True)
++    span_id: Mapped[str] = mapped_column(String(50), unique=True)
+ 
+     trace_id: Mapped[int] = mapped_column(
+         ForeignKey("otel_traces.id", ondelete="CASCADE"),

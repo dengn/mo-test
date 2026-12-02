@@ -1,0 +1,46 @@
+{
+  "project": "superagentxai/superagentx",
+  "key": "superagentx",
+  "app_commit": "28f2759f20d2dba9fa184ca4fe6b50943388cfbc",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "superagentx",
+  "workload": "工作流跟踪存储",
+  "upstream": "https://github.com/superagentxai/superagentx/tree/28f2759f20d2dba9fa184ca4fe6b50943388cfbc",
+  "adaptation": "patches/superagentx.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "superagentx/db_store/db_storage.py",
+    "superagentx/db_store/schema/models.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "superagentx-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "superagentx",
+        "sweep_superagentx_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "superagentx-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "superagentx",
+        "sweep_capacity_superagentx_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_superagentx.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "superagentx",
+        "case_superagentx_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "project": "coleam00/Archon",
+  "application_commit": "cd2296df5178510a5cae5b2661d584a7de4b0bdf",
+  "package_manager": "bun",
+  "lockfile": "bun.lock",
+  "changed_manifest": "packages/core/package.json",
+  "primary_lock_sha256": "7825234f79a0ee9b461dca65789439de91e4d1311ec4d903956eae818b8cb5ec",
+  "managed_files": 19,
+  "version": "1.4.5",
+  "declared": {
+    "mysql2": "^3.15.0"
+  },
+  "original_frozen_exit": 1,
+  "original_frozen_message": "bun install v1.4.5 (a7733435c)\nerror: --offline: no cached manifest for \"mysql2\" (run once online, or use --prefer-offline)\nerror: mysql2@^3.15.0 failed to resolve\n",
+  "resolve_exit": 0,
+  "resolve_message": "bun install v1.4.5 (a7733435c)\n\nSaved bun.lock (1197 packages) [740.00ms]\nResolving dependencies\nResolved, downloaded and extracted [18]\nSaved lockfile\n",
+  "frozen_workspace_lock_exit": 0,
+  "frozen_message": "bun install v1.4.5 (a7733435c)\n",
+  "resolved_database_dependency": [
+    "mysql2@3.26.0"
+  ],
+  "check_scope": "Native package manager resolved complete workspace metadata and checked its lock with frozen offline flags and lifecycle scripts disabled.",
+  "result_lock_sha256": "d3172030550d3b3b2e57d8f7e8cd0be81823c012a1fa56168e43532150f4316c",
+  "companion_patch": "archon-bun-lock.patch",
+  "companion_patch_sha256": "66652104efc3867aab5a0ce477c0e76f4662e912bc71585a3b5e1b48d4301a3a",
+  "patch_replay_matches": true
+}

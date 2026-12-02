@@ -1,0 +1,46 @@
+{
+  "project": "thedotmack/claude-mem",
+  "key": "claudemem",
+  "app_commit": "170de9d6b1d6df27d0cd6affccb950ef4c100dbb",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "claudemem",
+  "workload": "首次请求通过限流，重复请求返回 429 并更新计数",
+  "upstream": "https://github.com/thedotmack/claude-mem/tree/170de9d6b1d6df27d0cd6affccb950ef4c100dbb",
+  "adaptation": "patches/claudemem.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/server/middleware/rate-limit.ts",
+    "src/storage/matrixone/rate-limit.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "claudemem-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "claudemem",
+        "sweep_claudemem_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "claudemem-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "claudemem",
+        "sweep_capacity_claudemem_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_claudemem.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "claudemem",
+        "case_claudemem_<unique>"
+      ]
+    }
+  }
+}

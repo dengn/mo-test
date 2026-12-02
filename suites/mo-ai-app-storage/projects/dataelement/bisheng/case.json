@@ -1,0 +1,41 @@
+{
+  "project": "dataelement/bisheng",
+  "key": "bisheng",
+  "app_commit": "72eac61575812d49b0989ad6ac2ec59b7761c856",
+  "matrixone_commit": "15fb4995fa6884f8706fe8cb95beee60c5091377",
+  "source_checkout": "bisheng",
+  "workload": "创建并查询聊天项目",
+  "upstream": "https://github.com/dataelement/bisheng/tree/72eac61575812d49b0989ad6ac2ec59b7761c856",
+  "adaptation": "patches/bisheng.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/backend/bisheng/core/database/connection.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "bisheng",
+        "sweep_bisheng_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "bisheng",
+        "sweep_capacity_bisheng_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_bisheng.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "bisheng",
+        "case_bisheng_<unique>"
+      ]
+    }
+  }
+}

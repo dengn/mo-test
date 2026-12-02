@@ -1,0 +1,50 @@
+{
+  "project": "khoj-ai/khoj",
+  "key": "khoj",
+  "app_commit": "ae229ca894c0b80ad84664afcfdde523b5e87057",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "khoj",
+  "workload": "创建并查询搜索索引进程锁",
+  "upstream": "https://github.com/khoj-ai/khoj/tree/ae229ca894c0b80ad84664afcfdde523b5e87057",
+  "adaptation": "patches/khoj.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/khoj/app/settings.py",
+    "src/khoj/database/adapters/__init__.py",
+    "src/khoj/database/matrixone_locks.py",
+    "src/khoj/database/process_locks.py",
+    "src/khoj/utils/helpers.py",
+    "src/khoj/utils/timing.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "khoj-venv",
+      "overrides": "history/runs/28368fd4fbe189900f4ffbb755fc3b620b85d56691cbe78817f2641f4941a671.json",
+      "arguments": [
+        "khoj",
+        "sweep_khoj_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "khoj-venv",
+      "overrides": "history/runs/658038c12ede1bd26ac60dfa1827ed74f4165feab668a40c113c3771fbd55fe1.json",
+      "arguments": [
+        "khoj",
+        "sweep_capacity_khoj_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_khoj.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "khoj",
+        "case_khoj_<unique>"
+      ]
+    }
+  }
+}

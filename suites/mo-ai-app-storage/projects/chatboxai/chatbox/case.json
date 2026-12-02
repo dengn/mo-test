@@ -1,0 +1,48 @@
+{
+  "project": "chatboxai/chatbox",
+  "key": "chatbox",
+  "app_commit": "446bcf43e7a89a0411218821de54d87d7f3cfe11",
+  "matrixone_commit": "409d8c483f5d87436f689ce39e4c296b69e0f09b",
+  "source_checkout": "chatbox",
+  "workload": "保存并读取生成图像历史",
+  "upstream": "https://github.com/chatboxai/chatbox/tree/446bcf43e7a89a0411218821de54d87d7f3cfe11",
+  "adaptation": "patches/chatbox.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/chatbox-pnpm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package.json",
+    "pnpm-lock.yaml",
+    "src/renderer/storage/SQLiteImageGenerationStorage.ts",
+    "src/renderer/storage/image-history.node.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "chatbox-venv",
+      "arguments": [
+        "chatbox",
+        "sweep_chatbox_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "chatbox-venv",
+      "arguments": [
+        "chatbox",
+        "sweep_capacity_chatbox_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_chatbox.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "chatbox",
+        "case_chatbox_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "project": "plastic-labs/honcho",
+  "key": "honcho",
+  "app_commit": "c505a2491d1aa6a6207a4517041f09e71eb07cd6",
+  "matrixone_commit": "15fb4995fa6884f8706fe8cb95beee60c5091377",
+  "source_checkout": "honcho",
+  "workload": "向量记录写入及查询",
+  "upstream": "https://github.com/plastic-labs/honcho/tree/c505a2491d1aa6a6207a4517041f09e71eb07cd6",
+  "adaptation": "patches/honcho.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "pyproject.toml",
+    "src/config.py",
+    "src/vector_store/__init__.py",
+    "src/vector_store/matrixone.py",
+    "src/vector_store/qdrant.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "honcho",
+        "sweep_honcho_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "honcho",
+        "sweep_capacity_honcho_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_honcho.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "honcho",
+        "case_honcho_<unique>"
+      ]
+    }
+  }
+}

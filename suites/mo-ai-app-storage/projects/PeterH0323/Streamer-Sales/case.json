@@ -1,0 +1,45 @@
+{
+  "project": "PeterH0323/Streamer-Sales",
+  "key": "streamer",
+  "app_commit": "11acb44b62edb93a1902d356f9c8b6f10a535cc8",
+  "matrixone_commit": "acbd597a268eb9f05133767ea30dde0f5bc02fce",
+  "source_checkout": "streamer",
+  "workload": "创建并按所有者查询商品",
+  "upstream": "https://github.com/PeterH0323/Streamer-Sales/tree/11acb44b62edb93a1902d356f9c8b6f10a535cc8",
+  "adaptation": "patches/streamer.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "server/base/database/init_db.py",
+    "server/base/database/migrations/matrixone_product_name.sql",
+    "server/base/models/product_model.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "streamer-venv",
+      "arguments": [
+        "streamer",
+        "sweep_streamer_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "streamer-venv",
+      "arguments": [
+        "streamer",
+        "sweep_capacity_streamer_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_streamer.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "streamer",
+        "case_streamer_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "project": "TencentCloud/Octop",
+  "key": "octop",
+  "app_commit": "3935f8438b3d9c0e7eb5c690516e52e3d97cd1fe",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "octop",
+  "workload": "创建和检索技能包",
+  "upstream": "https://github.com/TencentCloud/Octop/tree/3935f8438b3d9c0e7eb5c690516e52e3d97cd1fe",
+  "adaptation": "patches/octop.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "pyproject.toml",
+    "src/octop/infra/db/repos/skill_packages.py",
+    "src/octop/infra/db/services.py",
+    "src/octop/infra/db/skill_package_matrixone.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "octop-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "octop",
+        "sweep_octop_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "octop-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "octop",
+        "sweep_capacity_octop_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_octop.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "octop",
+        "case_octop_<unique>"
+      ]
+    }
+  }
+}

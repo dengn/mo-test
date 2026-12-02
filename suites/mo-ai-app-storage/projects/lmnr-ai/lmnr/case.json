@@ -1,0 +1,52 @@
+{
+  "project": "lmnr-ai/lmnr",
+  "key": "lmnr",
+  "app_commit": "95cc998f7ea7d3f37d3174146f332061f0c3ac3c",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "lmnr",
+  "workload": "写入并查询项目自定义模型价格",
+  "upstream": "https://github.com/lmnr-ai/lmnr/tree/95cc998f7ea7d3f37d3174146f332061f0c3ac3c",
+  "adaptation": "patches/lmnr.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/lmnr-pnpm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "frontend/lib/actions/custom-model-costs/index.ts",
+    "frontend/lib/actions/custom-model-costs/matrixone.sql",
+    "frontend/lib/actions/custom-model-costs/matrixone.ts",
+    "frontend/lib/actions/custom-model-costs/migrate-project-foreign-key.sql",
+    "frontend/package.json",
+    "frontend/pnpm-lock.yaml"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "lmnr-venv",
+      "overrides": "history/runs/38baf67bb65932d4347c70986b09d7528a17483cf6ee8fd7c8a7561a8c16b5e1.json",
+      "arguments": [
+        "lmnr",
+        "sweep_lmnr_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "lmnr-venv",
+      "overrides": "history/runs/641f3116914daffcd600dbc6cb7dc30e02464ef0240e737dd33dd87e972de323.json",
+      "arguments": [
+        "lmnr",
+        "sweep_capacity_lmnr_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_lmnr.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "lmnr",
+        "case_lmnr_<unique>"
+      ]
+    }
+  }
+}

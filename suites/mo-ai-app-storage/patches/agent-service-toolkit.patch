@@ -1,0 +1,64 @@
+diff --git a/src/core/settings.py b/src/core/settings.py
+index 43b8f5b..524020f 100644
+--- a/src/core/settings.py
++++ b/src/core/settings.py
+@@ -32,6 +32,7 @@ from schema.models import (
+ 
+ 
+ class DatabaseType(StrEnum):
++    MATRIXONE = "matrixone"
+     SQLITE = "sqlite"
+     POSTGRES = "postgres"
+     MONGO = "mongo"
+@@ -123,6 +124,7 @@ class Settings(BaseSettings):
+     DATABASE_TYPE: DatabaseType = (
+         DatabaseType.SQLITE
+     )  # Options: DatabaseType.SQLITE or DatabaseType.POSTGRES
++    MATRIXONE_URL: SecretStr | None = None
+     SQLITE_DB_PATH: str = "checkpoints.db"
+ 
+     # PostgreSQL Configuration
+diff --git a/src/memory/__init__.py b/src/memory/__init__.py
+index 357c5e1..3477657 100644
+--- a/src/memory/__init__.py
++++ b/src/memory/__init__.py
+@@ -17,6 +17,9 @@ def initialize_database() -> AbstractAsyncContextManager[
+     Initialize the appropriate database checkpointer based on configuration.
+     Returns an initialized AsyncCheckpointer instance.
+     """
++    if settings.DATABASE_TYPE == DatabaseType.MATRIXONE:
++        from memory.matrixone import get_matrixone_saver
++        return get_matrixone_saver()
+     if settings.DATABASE_TYPE == DatabaseType.POSTGRES:
+         return get_postgres_saver()
+     if settings.DATABASE_TYPE == DatabaseType.MONGO:
+diff --git a/src/memory/matrixone.py b/src/memory/matrixone.py
+new file mode 100644
+index 0000000..07b2163
+--- /dev/null
++++ b/src/memory/matrixone.py
+@@ -0,0 +1,24 @@
++from langgraph.checkpoint.mysql.aio import AIOMySQLSaver
++from langgraph.checkpoint.mysql.utils import mysql_mariadb_branch
++
++from core.settings import settings
++
++
++def _matrixone_upsert(statement, columns):
++    """Use the existing VALUES row on the MatrixOne MySQL-wire backend."""
++    statement=statement.replace(mysql_mariadb_branch("AS new",""),"")
++    for name in columns:
++        column="`blob`" if name=="blob" else name
++        statement=statement.replace(mysql_mariadb_branch("new."+name,"VALUE("+column+")"),"VALUES("+column+")")
++    return statement
++
++
++class MatrixOneCheckpointSaver(AIOMySQLSaver):
++    UPSERT_CHECKPOINTS_SQL=_matrixone_upsert(AIOMySQLSaver.UPSERT_CHECKPOINTS_SQL,("checkpoint","metadata"))
++    UPSERT_CHECKPOINT_WRITES_SQL=_matrixone_upsert(AIOMySQLSaver.UPSERT_CHECKPOINT_WRITES_SQL,("channel","type","blob"))
++
++
++def get_matrixone_saver():
++    if not settings.MATRIXONE_URL:
++        raise ValueError("MATRIXONE_URL is required for MatrixOne checkpoint storage")
++    return MatrixOneCheckpointSaver.from_conn_string(settings.MATRIXONE_URL.get_secret_value())

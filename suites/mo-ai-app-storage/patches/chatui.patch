@@ -1,0 +1,590 @@
+diff --git a/package-lock.json b/package-lock.json
+index 5efc92e..b548ac0 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -40,6 +40,7 @@
+ 				"marked": "^12.0.1",
+ 				"mime-types": "^2.1.35",
+ 				"mongodb": "^6.21.0",
++				"mysql2": "^3.26.0",
+ 				"nanoid": "^5.0.9",
+ 				"openai": "^4.44.0",
+ 				"openid-client": "^5.4.2",
+@@ -1846,9 +1847,6 @@
+ 			"cpu": [
+ 				"arm"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1865,9 +1863,6 @@
+ 			"cpu": [
+ 				"arm64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1884,9 +1879,6 @@
+ 			"cpu": [
+ 				"ppc64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1903,9 +1895,6 @@
+ 			"cpu": [
+ 				"riscv64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1922,9 +1911,6 @@
+ 			"cpu": [
+ 				"s390x"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1941,9 +1927,6 @@
+ 			"cpu": [
+ 				"x64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1960,9 +1943,6 @@
+ 			"cpu": [
+ 				"arm64"
+ 			],
+-			"libc": [
+-				"musl"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1979,9 +1959,6 @@
+ 			"cpu": [
+ 				"x64"
+ 			],
+-			"libc": [
+-				"musl"
+-			],
+ 			"license": "LGPL-3.0-or-later",
+ 			"optional": true,
+ 			"os": [
+@@ -1998,9 +1975,6 @@
+ 			"cpu": [
+ 				"arm"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -2023,9 +1997,6 @@
+ 			"cpu": [
+ 				"arm64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -2048,9 +2019,6 @@
+ 			"cpu": [
+ 				"ppc64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -2073,9 +2041,6 @@
+ 			"cpu": [
+ 				"riscv64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -2098,9 +2063,6 @@
+ 			"cpu": [
+ 				"s390x"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -2123,9 +2085,6 @@
+ 			"cpu": [
+ 				"x64"
+ 			],
+-			"libc": [
+-				"glibc"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -2148,9 +2107,6 @@
+ 			"cpu": [
+ 				"arm64"
+ 			],
+-			"libc": [
+-				"musl"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -2173,9 +2129,6 @@
+ 			"cpu": [
+ 				"x64"
+ 			],
+-			"libc": [
+-				"musl"
+-			],
+ 			"license": "Apache-2.0",
+ 			"optional": true,
+ 			"os": [
+@@ -4668,7 +4621,7 @@
+ 			"version": "6.21.0",
+ 			"resolved": "https://registry.npmjs.org/@typescript-eslint/types/-/types-6.21.0.tgz",
+ 			"integrity": "sha512-1kFmZ1rOm5epu9NZEZm1kckCDGj5UJEf7P1kliH4LKu/RkwpsfqqGmY2OOcUs18lSlQBKLDYBOGxRVtrMN5lpg==",
+-			"dev": true,
++			"devOptional": true,
+ 			"license": "MIT",
+ 			"engines": {
+ 				"node": "^16.0.0 || >=18.0.0"
+@@ -5191,6 +5144,15 @@
+ 				"node": ">=8.0.0"
+ 			}
+ 		},
++		"node_modules/aws-ssl-profiles": {
++			"version": "1.1.2",
++			"resolved": "https://registry.npmjs.org/aws-ssl-profiles/-/aws-ssl-profiles-1.1.2.tgz",
++			"integrity": "sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==",
++			"license": "MIT",
++			"engines": {
++				"node": ">= 6.0.0"
++			}
++		},
+ 		"node_modules/aws4": {
+ 			"version": "1.13.2",
+ 			"resolved": "https://registry.npmjs.org/aws4/-/aws4-1.13.2.tgz",
+@@ -7258,6 +7220,15 @@
+ 			"integrity": "sha512-UhzJL4KXSdqAKepy/tZwmi2Rcy0YMmtiC4DQS4SURCuIWdh8ECZtnXK2ePRMLigfB61hRKdLK/Vgg2bSw73izQ==",
+ 			"license": "MIT"
+ 		},
++		"node_modules/generate-function": {
++			"version": "2.3.1",
++			"resolved": "https://registry.npmjs.org/generate-function/-/generate-function-2.3.1.tgz",
++			"integrity": "sha512-eeB5GfMNeevm/GRYq20ShmsaGcmI81kIX2K9XQx5miC8KdHaC6Jm0qQ8ZNeGOi7wYB8OsdxKs+Y2oVuTFuVwKQ==",
++			"license": "MIT",
++			"dependencies": {
++				"is-property": "^1.0.2"
++			}
++		},
+ 		"node_modules/get-east-asian-width": {
+ 			"version": "1.6.0",
+ 			"resolved": "https://registry.npmjs.org/get-east-asian-width/-/get-east-asian-width-1.6.0.tgz",
+@@ -7903,6 +7874,12 @@
+ 			"integrity": "sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==",
+ 			"license": "MIT"
+ 		},
++		"node_modules/is-property": {
++			"version": "1.0.2",
++			"resolved": "https://registry.npmjs.org/is-property/-/is-property-1.0.2.tgz",
++			"integrity": "sha512-Ks/IoX00TtClbGQr4TWXemAnktAQvYB7HzcCxDGqEZU6oCmb2INHuOoKxbtR+HFkmYWBKv/dOZtGRiAjDhj92g==",
++			"license": "MIT"
++		},
+ 		"node_modules/is-reference": {
+ 			"version": "1.2.1",
+ 			"resolved": "https://registry.npmjs.org/is-reference/-/is-reference-1.2.1.tgz",
+@@ -8794,6 +8771,12 @@
+ 				"url": "https://github.com/chalk/strip-ansi?sponsor=1"
+ 			}
+ 		},
++		"node_modules/long": {
++			"version": "5.3.2",
++			"resolved": "https://registry.npmjs.org/long/-/long-5.3.2.tgz",
++			"integrity": "sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==",
++			"license": "Apache-2.0"
++		},
+ 		"node_modules/loupe": {
+ 			"version": "3.2.1",
+ 			"resolved": "https://registry.npmjs.org/loupe/-/loupe-3.2.1.tgz",
+@@ -8810,6 +8793,21 @@
+ 				"node": "20 || >=22"
+ 			}
+ 		},
++		"node_modules/lru.min": {
++			"version": "1.1.5",
++			"resolved": "https://registry.npmjs.org/lru.min/-/lru.min-1.1.5.tgz",
++			"integrity": "sha512-5J9ysMYUpYIg9RF2vJpy9SinEmSviFSe0GyPpCQ4L5QSkLAgeLXlTAOu2ZwWUU5m+0SBl6gUU1R1ZQB3aKypfA==",
++			"license": "MIT",
++			"engines": {
++				"bun": ">=1.0.0",
++				"deno": ">=1.30.0",
++				"node": ">=8.0.0"
++			},
++			"funding": {
++				"type": "github",
++				"url": "https://github.com/sponsors/wellwelwel"
++			}
++		},
+ 		"node_modules/lz-string": {
+ 			"version": "1.5.0",
+ 			"resolved": "https://registry.npmjs.org/lz-string/-/lz-string-1.5.0.tgz",
+@@ -9231,6 +9229,26 @@
+ 			"integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+ 			"license": "MIT"
+ 		},
++		"node_modules/mysql2": {
++			"version": "3.26.0",
++			"resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.26.0.tgz",
++			"integrity": "sha512-zM3GPCWL1gHvOr+9IWoYxKLTWGQlY1n+m1lTRClgXp6IN+xcSpoZC+XMJbH3i+0ZRZPxCIxbPjn2uuVpGO90Hg==",
++			"license": "MIT",
++			"dependencies": {
++				"aws-ssl-profiles": "^1.1.2",
++				"generate-function": "^2.3.1",
++				"iconv-lite": "^0.7.3",
++				"long": "^5.3.2",
++				"lru.min": "^1.1.5",
++				"sql-escaper": "^1.10.0"
++			},
++			"engines": {
++				"node": ">= 8.0"
++			},
++			"peerDependencies": {
++				"@types/node": ">= 8"
++			}
++		},
+ 		"node_modules/nanoid": {
+ 			"version": "5.1.16",
+ 			"resolved": "https://registry.npmjs.org/nanoid/-/nanoid-5.1.16.tgz",
+@@ -11375,6 +11393,21 @@
+ 			"integrity": "sha512-Oo+0REFV59/rz3gfJNKQiBlwfHaSESl1pcGyABQsnnIfWOFt6JNj5gCog2U6MLZ//IGYD+nA8nI+mTShREReaA==",
+ 			"license": "BSD-3-Clause"
+ 		},
++		"node_modules/sql-escaper": {
++			"version": "1.10.1",
++			"resolved": "https://registry.npmjs.org/sql-escaper/-/sql-escaper-1.10.1.tgz",
++			"integrity": "sha512-NEyIQEAoIx5y2g5dsNvGdiVGpZce6PlGKusOF4dEYEZhZCLNrrKTBOFdUBLufCiun7mXwgyUd65jwsj1NRHBDg==",
++			"license": "MIT",
++			"engines": {
++				"bun": ">=1.0.0",
++				"deno": ">=2.0.0",
++				"node": ">=12.0.0"
++			},
++			"funding": {
++				"type": "github",
++				"url": "https://github.com/mysqljs/sql-escaper?sponsor=1"
++			}
++		},
+ 		"node_modules/stackback": {
+ 			"version": "0.0.2",
+ 			"resolved": "https://registry.npmjs.org/stackback/-/stackback-0.0.2.tgz",
+diff --git a/package.json b/package.json
+index 76cb00f..ce96b7c 100644
+--- a/package.json
++++ b/package.json
+@@ -112,6 +112,7 @@
+ 		"marked": "^12.0.1",
+ 		"mime-types": "^2.1.35",
+ 		"mongodb": "^6.21.0",
++		"mysql2": "^3.26.0",
+ 		"nanoid": "^5.0.9",
+ 		"openai": "^4.44.0",
+ 		"openid-client": "^5.4.2",
+diff --git a/src/lib/server/billingSettings.ts b/src/lib/server/billingSettings.ts
+index 012a525..a66ceda 100644
+--- a/src/lib/server/billingSettings.ts
++++ b/src/lib/server/billingSettings.ts
+@@ -1,10 +1,10 @@
++import { userSettings } from "$lib/server/userSettings";
+ import { authCondition } from "$lib/server/auth";
+-import { collections } from "$lib/server/database";
+ 
+ /** Load the signed-in user's billing choice for routes outside conversation generation. */
+ export async function loadBillingSettings(locals: App.Locals): Promise<void> {
+ 	if (!locals.user) return;
+-	const settings = await collections.settings.findOne(authCondition(locals), {
++	const settings = await userSettings.findOne(authCondition(locals), {
+ 		projection: { billingOrganization: 1, billingResourceGroup: 1 },
+ 	});
+ 	locals.billingOrganization = settings?.billingOrganization;
+diff --git a/src/lib/server/generation/conversationRequest.ts b/src/lib/server/generation/conversationRequest.ts
+index a38f2b9..b043d2f 100644
+--- a/src/lib/server/generation/conversationRequest.ts
++++ b/src/lib/server/generation/conversationRequest.ts
+@@ -1,3 +1,4 @@
++import { userSettings } from "$lib/server/userSettings";
+ import { offloadStoredToolImages } from "$lib/server/files/toolImages";
+ import { authCondition } from "$lib/server/auth";
+ import { collections } from "$lib/server/database";
+@@ -726,7 +727,7 @@ export async function generateConversationResponse({
+ 
+ 			try {
+ 				// Fetch user settings once for all overrides and billing org
+-				const userSettings = await collections.settings.findOne(authCondition(locals));
++				const userSettings = await userSettings.findOne(authCondition(locals));
+ 
+ 				// Add billing organization to locals for the endpoint to use
+ 				locals.billingOrganization = userSettings?.billingOrganization;
+diff --git a/src/lib/server/generation/parkedSweeper.ts b/src/lib/server/generation/parkedSweeper.ts
+index 8011a0a..82daa6f 100644
+--- a/src/lib/server/generation/parkedSweeper.ts
++++ b/src/lib/server/generation/parkedSweeper.ts
+@@ -1,3 +1,4 @@
++import { userSettings } from "$lib/server/userSettings";
+ import { loadMcpSelection, selectionLocals } from "$lib/server/mcp/savedSelection";
+ import {
+ 	parseLinkedSessionId,
+@@ -284,7 +285,7 @@ export async function rebuildIdentity(park: Pick<ParkedCall, "userId" | "session
+ 			locals = { user, sessionId: linkedSessionId(thread), isAdmin: false };
+ 			tokenExpired = true;
+ 		}
+-		const settings = await collections.settings.findOne({ userId: thread.hfUserId });
++		const settings = await userSettings.findOne({ userId: thread.hfUserId });
+ 		return { locals, settings, tokenExpired };
+ 	}
+ 
+@@ -303,7 +304,7 @@ export async function rebuildIdentity(park: Pick<ParkedCall, "userId" | "session
+ 
+ 	const token = session?.oauth ? decryptSessionOauth(session.oauth)?.token : undefined;
+ 	const tokenExpired = Boolean(token?.expiresAt && token.expiresAt.getTime() <= Date.now());
+-	const settings = await collections.settings.findOne(
++	const settings = await userSettings.findOne(
+ 		park.userId ? { userId: park.userId } : { sessionId: park.sessionId ?? "" }
+ 	);
+ 
+diff --git a/src/lib/server/settingsValidation.ts b/src/lib/server/settingsValidation.ts
+index 320b2da..0d21489 100644
+--- a/src/lib/server/settingsValidation.ts
++++ b/src/lib/server/settingsValidation.ts
+@@ -1,9 +1,9 @@
++import { userSettings } from "$lib/server/userSettings";
+ import { error } from "@sveltejs/kit";
+ import { z } from "zod";
+ import { authCondition } from "$lib/server/auth";
+ import { assertBillableOrganization } from "$lib/server/billingOrganizations";
+ import { config } from "$lib/server/config";
+-import { collections } from "$lib/server/database";
+ import { DEFAULT_SETTINGS } from "$lib/types/Settings";
+ 
+ export const settingsSchema = z
+@@ -57,7 +57,7 @@ export async function assertBillingTargetChange(
+ 	settings: Pick<ParsedSettings, "billingOrganization" | "billingResourceGroup">
+ ): Promise<void> {
+ 	if (!config.isHuggingChat || !settings.billingOrganization) return;
+-	const current = await collections.settings.findOne(authCondition(locals), {
++	const current = await userSettings.findOne(authCondition(locals), {
+ 		projection: { billingOrganization: 1, billingResourceGroup: 1 },
+ 	});
+ 	const resourceGroup = settings.billingResourceGroup || undefined;
+diff --git a/src/lib/server/slack/ownerIdentity.ts b/src/lib/server/slack/ownerIdentity.ts
+index 8203e5a..167cbeb 100644
+--- a/src/lib/server/slack/ownerIdentity.ts
++++ b/src/lib/server/slack/ownerIdentity.ts
+@@ -1,3 +1,4 @@
++import { userSettings } from "$lib/server/userSettings";
+ import { findUser } from "$lib/server/auth";
+ import { collections } from "$lib/server/database";
+ import { slackConfig } from "./config";
+@@ -44,7 +45,7 @@ export async function connectedLocals(thread: SlackThread): Promise<App.Locals>
+ 		{ sessionId: connection.sessionId, userId: thread.hfUserId, expiresAt: { $gt: new Date() } },
+ 		{ $max: { expiresAt: new Date(Date.now() + 14 * 86400_000) }, $set: { updatedAt: new Date() } }
+ 	);
+-	const preferences = await collections.settings.findOne({ userId: thread.hfUserId });
++	const preferences = await userSettings.findOne({ userId: thread.hfUserId });
+ 	return {
+ 		user: result.user,
+ 		sessionId: linkedSessionId(thread),
+diff --git a/src/lib/server/userSettings.ts b/src/lib/server/userSettings.ts
+new file mode 100644
+index 0000000..b6fda26
+--- /dev/null
++++ b/src/lib/server/userSettings.ts
+@@ -0,0 +1,4 @@
++import { collections } from "$lib/server/database";
++import { UserSettingsStore } from "$lib/server/userSettingsStore";
++
++export const userSettings = new UserSettingsStore(() => collections.settings, process.env.CHATUI_MATRIXONE_SETTINGS_URL);
+diff --git a/src/lib/server/userSettingsStore.ts b/src/lib/server/userSettingsStore.ts
+new file mode 100644
+index 0000000..4040b3a
+--- /dev/null
++++ b/src/lib/server/userSettingsStore.ts
+@@ -0,0 +1,85 @@
++import { createHash } from "node:crypto";
++import { BSON, ObjectId } from "mongodb";
++import type { Collection, Filter, WithId } from "mongodb";
++import type { Pool, RowDataPacket } from "mysql2/promise";
++import type { Settings } from "$lib/types/Settings";
++
++type Viewer = { userId: ObjectId } | { sessionId: string; userId?: { $exists: boolean } };
++type Change = { $set: Partial<Settings>; $setOnInsert?: Partial<Settings> };
++
++function identity(viewer: Viewer) {
++	if ("userId" in viewer && viewer.userId instanceof ObjectId) {
++		return { key: "user:" + viewer.userId.toHexString(), owner: { userId: viewer.userId } };
++	}
++	if ("sessionId" in viewer) {
++		return { key: "session:" + viewer.sessionId, owner: { sessionId: viewer.sessionId } };
++	}
++	throw new Error("A user or session is required to access settings");
++}
++
++export class UserSettingsStore {
++	private ready?: Promise<Pool>;
++	constructor(private mongo: () => Collection<Settings>, private url?: string) {}
++
++	private connection(): Promise<Pool> {
++		return this.ready ??= (async () => {
++			const { createPool } = await import("mysql2/promise");
++			const pool = createPool(this.url!);
++			try {
++				await pool.query("CREATE TABLE IF NOT EXISTS chat_user_settings (owner_key CHAR(64) PRIMARY KEY, document LONGTEXT NOT NULL)");
++				return pool;
++			} catch (error) {
++				await pool.end();
++				this.ready = undefined;
++				throw error;
++			}
++		})();
++	}
++
++	async findOne(viewer: Viewer, options?: { projection: Record<string, 1> }) {
++		if (!this.url) return this.mongo().findOne(viewer as Filter<Settings>, options);
++		const pool = await this.connection();
++		const key = createHash("sha256").update(identity(viewer).key).digest("hex");
++		const [rows] = await pool.execute<RowDataPacket[]>("SELECT document FROM chat_user_settings WHERE owner_key=?", [key]);
++		if (!rows.length) return null;
++		const record = BSON.EJSON.parse(rows[0].document) as WithId<Settings>;
++		if (!options?.projection) return record;
++		const fields = new Set(["_id", ...Object.keys(options.projection)]);
++		return Object.fromEntries(Object.entries(record).filter(([k]) => fields.has(k))) as WithId<Settings>;
++	}
++
++	async updateOne(viewer: Viewer, change: Change, options?: { upsert: boolean }) {
++		if (!this.url) {
++			await this.mongo().updateOne(viewer as Filter<Settings>, change, options);
++			return;
++		}
++		const { key, owner } = identity(viewer);
++		const hashed = createHash("sha256").update(key).digest("hex");
++		const pool = await this.connection();
++		const db = await pool.getConnection();
++		try {
++			await db.beginTransaction();
++			if (options?.upsert) {
++				const initial = BSON.EJSON.stringify({ ...owner, ...change.$setOnInsert, _id: new ObjectId() });
++				await db.execute("INSERT INTO chat_user_settings VALUES (?,?) ON DUPLICATE KEY UPDATE owner_key=VALUES(owner_key)", [hashed, initial]);
++			}
++			const [rows] = await db.execute<RowDataPacket[]>("SELECT document FROM chat_user_settings WHERE owner_key=? FOR UPDATE", [hashed]);
++			if (rows.length) {
++				const previous = BSON.EJSON.parse(rows[0].document);
++				// Mongo's $set replaces whole fields, including maps of custom prompts.
++				const document = BSON.EJSON.stringify({ ...previous, ...change.$set });
++				await db.execute("UPDATE chat_user_settings SET document=? WHERE owner_key=?", [document, hashed]);
++			}
++			await db.commit();
++			db.release();
++		} catch (error) {
++			try {
++				await db.rollback();
++				db.release();
++			} catch {
++				db.destroy();
++			}
++			throw error;
++		}
++	}
++}
+diff --git a/src/routes/api/v2/user/settings/+server.ts b/src/routes/api/v2/user/settings/+server.ts
+index 29c61f9..5fd6e9f 100644
+--- a/src/routes/api/v2/user/settings/+server.ts
++++ b/src/routes/api/v2/user/settings/+server.ts
+@@ -1,6 +1,6 @@
++import { userSettings } from "$lib/server/userSettings";
+ import type { RequestHandler } from "@sveltejs/kit";
+ import { superjsonResponse } from "$lib/server/api/utils/superjsonResponse";
+-import { collections } from "$lib/server/database";
+ import { authCondition } from "$lib/server/auth";
+ import { config } from "$lib/server/config";
+ import { requireAuth } from "$lib/server/api/utils/requireAuth";
+@@ -11,11 +11,11 @@ import { assertBillingTargetChange, parseSettingsPayload } from "$lib/server/set
+ 
+ export const GET: RequestHandler = async ({ locals }) => {
+ 	requireAuth(locals);
+-	const settings = await collections.settings.findOne(authCondition(locals));
++	const settings = await userSettings.findOne(authCondition(locals));
+ 
+ 	if (settings && !validateModel(models).safeParse(settings?.activeModel).success) {
+ 		settings.activeModel = defaultModel.id;
+-		await collections.settings.updateOne(authCondition(locals), {
++		await userSettings.updateOne(authCondition(locals), {
+ 			$set: { activeModel: defaultModel.id },
+ 		});
+ 	}
+@@ -26,7 +26,7 @@ export const GET: RequestHandler = async ({ locals }) => {
+ 		models.find((m) => m.id === settings?.activeModel)?.unlisted === true
+ 	) {
+ 		settings.activeModel = defaultModel.id;
+-		await collections.settings.updateOne(authCondition(locals), {
++		await userSettings.updateOne(authCondition(locals), {
+ 			$set: { activeModel: defaultModel.id },
+ 		});
+ 	}
+@@ -84,7 +84,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
+ 		streamingMode,
+ 	} satisfies SettingsEditable;
+ 
+-	await collections.settings.updateOne(
++	await userSettings.updateOne(
+ 		authCondition(locals),
+ 		{
+ 			$set: {
+diff --git a/src/routes/settings/(nav)/+server.ts b/src/routes/settings/(nav)/+server.ts
+index 0cdb08b..acf3444 100644
+--- a/src/routes/settings/(nav)/+server.ts
++++ b/src/routes/settings/(nav)/+server.ts
+@@ -1,4 +1,4 @@
+-import { collections } from "$lib/server/database";
++import { userSettings } from "$lib/server/userSettings";
+ import { authCondition } from "$lib/server/auth";
+ import { config } from "$lib/server/config";
+ import type { SettingsEditable } from "$lib/types/Settings";
+@@ -25,7 +25,7 @@ export async function POST({ request, locals }) {
+ 		streamingMode,
+ 	} satisfies SettingsEditable;
+ 
+-	await collections.settings.updateOne(
++	await userSettings.updateOne(
+ 		authCondition(locals),
+ 		{
+ 			$set: {

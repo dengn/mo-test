@@ -1,0 +1,575 @@
+diff --git a/package-lock.json b/package-lock.json
+index d28c6c9..daa431d 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "gru-ai",
+-  "version": "0.2.1",
++  "version": "0.3.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "gru-ai",
+-      "version": "0.2.1",
++      "version": "0.3.1",
+       "dependencies": {
+         "@modelcontextprotocol/sdk": "^1.27.1",
+         "@radix-ui/react-dialog": "^1.1.14",
+@@ -19,6 +19,7 @@
+         "clsx": "^2.1.1",
+         "concurrently": "^9.2.1",
+         "lucide-react": "^0.575.0",
++        "mysql2": "^3.26.0",
+         "radix-ui": "^1.4.3",
+         "react": "^19.2.0",
+         "react-dom": "^19.2.0",
+@@ -28,6 +29,9 @@
+         "zod": "^3.24.0",
+         "zustand": "^5.0.11"
+       },
++      "bin": {
++        "gru-ai": "dist-cli/index.js"
++      },
+       "devDependencies": {
+         "@eslint/js": "^9.39.1",
+         "@tailwindcss/vite": "^4.2.0",
+@@ -80,7 +84,6 @@
+       "integrity": "sha512-CGOfOJqWjg2qW/Mb6zNsDm+u5vFQ8DxXfbM09z69p5Z6+mE1ikP2jUXw+j42Pf1XTYED2Rni5f95npYeuwMDQA==",
+       "dev": true,
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "@babel/code-frame": "^7.29.0",
+         "@babel/generator": "^7.29.0",
+@@ -3580,7 +3583,6 @@
+       "version": "24.10.13",
+       "resolved": "https://registry.npmjs.org/@types/node/-/node-24.10.13.tgz",
+       "integrity": "sha512-oH72nZRfDv9lADUBSo104Aq7gPHpQZc4BTx38r9xf9pg5LfP6EzSyH2n7qFmmxRQXh7YlUXODcYsg6PuTDSxGg==",
+-      "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "undici-types": "~7.16.0"
+@@ -3592,7 +3594,6 @@
+       "integrity": "sha512-ilcTH/UniCkMdtexkoCN0bI7pMcJDvmQFPvuPvmEaYA/NSfFTAgdUSLAoVjaRJm7+6PvcM+q1zYOwS4wTYMF9w==",
+       "devOptional": true,
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "csstype": "^3.2.2"
+       }
+@@ -3603,7 +3604,6 @@
+       "integrity": "sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ==",
+       "devOptional": true,
+       "license": "MIT",
+-      "peer": true,
+       "peerDependencies": {
+         "@types/react": "^19.2.0"
+       }
+@@ -3663,7 +3663,6 @@
+       "integrity": "sha512-IgSWvLobTDOjnaxAfDTIHaECbkNlAlKv2j5SjpB2v7QHKv1FIfjwMy8FsDbVfDX/KjmCmYICcw7uGaXLhtsLNg==",
+       "dev": true,
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "@typescript-eslint/scope-manager": "8.56.0",
+         "@typescript-eslint/types": "8.56.0",
+@@ -3954,7 +3953,6 @@
+       "integrity": "sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw==",
+       "dev": true,
+       "license": "MIT",
+-      "peer": true,
+       "bin": {
+         "acorn": "bin/acorn"
+       },
+@@ -4071,6 +4069,15 @@
+         "node": ">=10"
+       }
+     },
++    "node_modules/aws-ssl-profiles": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/aws-ssl-profiles/-/aws-ssl-profiles-1.1.2.tgz",
++      "integrity": "sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==",
++      "license": "MIT",
++      "engines": {
++        "node": ">= 6.0.0"
++      }
++    },
+     "node_modules/balanced-match": {
+       "version": "1.0.2",
+       "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+@@ -4200,7 +4207,6 @@
+         }
+       ],
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "baseline-browser-mapping": "^2.9.0",
+         "caniuse-lite": "^1.0.30001759",
+@@ -4776,7 +4782,6 @@
+       "integrity": "sha512-VmQ+sifHUbI/IcSopBCF/HO3YiHQx/AVd3UVyYL6weuwW+HvON9VYn5l6Zl1WZzPWXPNZrSQpxwkkZ/VuvJZzg==",
+       "dev": true,
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "@eslint-community/eslint-utils": "^4.8.0",
+         "@eslint-community/regexpp": "^4.12.1",
+@@ -5244,6 +5249,15 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/generate-function": {
++      "version": "2.3.1",
++      "resolved": "https://registry.npmjs.org/generate-function/-/generate-function-2.3.1.tgz",
++      "integrity": "sha512-eeB5GfMNeevm/GRYq20ShmsaGcmI81kIX2K9XQx5miC8KdHaC6Jm0qQ8ZNeGOi7wYB8OsdxKs+Y2oVuTFuVwKQ==",
++      "license": "MIT",
++      "dependencies": {
++        "is-property": "^1.0.2"
++      }
++    },
+     "node_modules/gensync": {
+       "version": "1.0.0-beta.2",
+       "resolved": "https://registry.npmjs.org/gensync/-/gensync-1.0.0-beta.2.tgz",
+@@ -5428,7 +5442,6 @@
+       "resolved": "https://registry.npmjs.org/hono/-/hono-4.12.3.tgz",
+       "integrity": "sha512-SFsVSjp8sj5UumXOOFlkZOG6XS9SJDKw0TbwFeV+AJ8xlST8kxK5Z/5EYa111UY8732lK2S/xB653ceuaoGwpg==",
+       "license": "MIT",
+-      "peer": true,
+       "engines": {
+         "node": ">=16.9.0"
+       }
+@@ -5454,9 +5467,9 @@
+       }
+     },
+     "node_modules/iconv-lite": {
+-      "version": "0.7.2",
+-      "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz",
+-      "integrity": "sha512-im9DjEDQ55s9fL4EYzOAv0yMqmMBSZp6G0VvFyTMPKWxiSBHUj9NW/qqLmXUwXrrM7AvqSlTCfvqRb0cM8yYqw==",
++      "version": "0.7.3",
++      "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz",
++      "integrity": "sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==",
+       "license": "MIT",
+       "dependencies": {
+         "safer-buffer": ">= 2.1.2 < 3.0.0"
+@@ -5594,6 +5607,12 @@
+       "integrity": "sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==",
+       "license": "MIT"
+     },
++    "node_modules/is-property": {
++      "version": "1.0.2",
++      "resolved": "https://registry.npmjs.org/is-property/-/is-property-1.0.2.tgz",
++      "integrity": "sha512-Ks/IoX00TtClbGQr4TWXemAnktAQvYB7HzcCxDGqEZU6oCmb2INHuOoKxbtR+HFkmYWBKv/dOZtGRiAjDhj92g==",
++      "license": "MIT"
++    },
+     "node_modules/isexe": {
+       "version": "2.0.0",
+       "resolved": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz",
+@@ -6000,6 +6019,12 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/long": {
++      "version": "5.3.2",
++      "resolved": "https://registry.npmjs.org/long/-/long-5.3.2.tgz",
++      "integrity": "sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==",
++      "license": "Apache-2.0"
++    },
+     "node_modules/lru-cache": {
+       "version": "5.1.1",
+       "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-5.1.1.tgz",
+@@ -6010,6 +6035,21 @@
+         "yallist": "^3.0.2"
+       }
+     },
++    "node_modules/lru.min": {
++      "version": "1.1.5",
++      "resolved": "https://registry.npmjs.org/lru.min/-/lru.min-1.1.5.tgz",
++      "integrity": "sha512-5J9ysMYUpYIg9RF2vJpy9SinEmSviFSe0GyPpCQ4L5QSkLAgeLXlTAOu2ZwWUU5m+0SBl6gUU1R1ZQB3aKypfA==",
++      "license": "MIT",
++      "engines": {
++        "bun": ">=1.0.0",
++        "deno": ">=1.30.0",
++        "node": ">=8.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/wellwelwel"
++      }
++    },
+     "node_modules/lucide-react": {
+       "version": "0.575.0",
+       "resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.575.0.tgz",
+@@ -6130,6 +6170,26 @@
+       "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+       "license": "MIT"
+     },
++    "node_modules/mysql2": {
++      "version": "3.26.0",
++      "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.26.0.tgz",
++      "integrity": "sha512-zM3GPCWL1gHvOr+9IWoYxKLTWGQlY1n+m1lTRClgXp6IN+xcSpoZC+XMJbH3i+0ZRZPxCIxbPjn2uuVpGO90Hg==",
++      "license": "MIT",
++      "dependencies": {
++        "aws-ssl-profiles": "^1.1.2",
++        "generate-function": "^2.3.1",
++        "iconv-lite": "^0.7.3",
++        "long": "^5.3.2",
++        "lru.min": "^1.1.5",
++        "sql-escaper": "^1.10.0"
++      },
++      "engines": {
++        "node": ">= 8.0"
++      },
++      "peerDependencies": {
++        "@types/node": ">= 8"
++      }
++    },
+     "node_modules/nanoid": {
+       "version": "3.3.11",
+       "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz",
+@@ -6358,7 +6418,6 @@
+       "integrity": "sha512-5gTmgEY/sqK6gFXLIsQNH19lWb4ebPDLA4SdLP7dsWkIXHWlG66oPuVvXSGFPppYZz8ZDZq0dYYrbHfBCVUb1Q==",
+       "dev": true,
+       "license": "MIT",
+-      "peer": true,
+       "engines": {
+         "node": ">=12"
+       },
+@@ -6670,7 +6729,6 @@
+       "resolved": "https://registry.npmjs.org/react/-/react-19.2.4.tgz",
+       "integrity": "sha512-9nfp2hYpCwOjAN+8TZFGhtWEwgvWHXqESH8qT89AT/lWklpLON22Lc8pEtnpsZz7VmawabSU0gCjnj8aC0euHQ==",
+       "license": "MIT",
+-      "peer": true,
+       "engines": {
+         "node": ">=0.10.0"
+       }
+@@ -6680,7 +6738,6 @@
+       "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.4.tgz",
+       "integrity": "sha512-AXJdLo8kgMbimY95O2aKQqsz2iWi9jMgKJhRBAxECE4IFxfcazB2LmzloIoibJI3C12IlY20+KFaLv+71bUJeQ==",
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "scheduler": "^0.27.0"
+       },
+@@ -7199,6 +7256,21 @@
+         "node": ">=0.10.0"
+       }
+     },
++    "node_modules/sql-escaper": {
++      "version": "1.10.1",
++      "resolved": "https://registry.npmjs.org/sql-escaper/-/sql-escaper-1.10.1.tgz",
++      "integrity": "sha512-NEyIQEAoIx5y2g5dsNvGdiVGpZce6PlGKusOF4dEYEZhZCLNrrKTBOFdUBLufCiun7mXwgyUd65jwsj1NRHBDg==",
++      "license": "MIT",
++      "engines": {
++        "bun": ">=1.0.0",
++        "deno": ">=2.0.0",
++        "node": ">=12.0.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/mysqljs/sql-escaper?sponsor=1"
++      }
++    },
+     "node_modules/statuses": {
+       "version": "2.0.2",
+       "resolved": "https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz",
+@@ -7387,7 +7459,6 @@
+       "integrity": "sha512-5C1sg4USs1lfG0GFb2RLXsdpXqBSEhAaA/0kPL01wxzpMqLILNxIxIOKiILz+cdg/pLnOUxFYOR5yhHU666wbw==",
+       "dev": true,
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "esbuild": "~0.27.0",
+         "get-tsconfig": "^4.7.5"
+@@ -7447,7 +7518,6 @@
+       "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+       "dev": true,
+       "license": "Apache-2.0",
+-      "peer": true,
+       "bin": {
+         "tsc": "bin/tsc",
+         "tsserver": "bin/tsserver"
+@@ -7484,7 +7554,6 @@
+       "version": "7.16.0",
+       "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz",
+       "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
+-      "dev": true,
+       "license": "MIT"
+     },
+     "node_modules/unpipe": {
+@@ -7610,7 +7679,6 @@
+       "integrity": "sha512-w+N7Hifpc3gRjZ63vYBXA56dvvRlNWRczTdmCBBa+CotUzAPf5b7YMdMR/8CQoeYE5LX3W4wj6RYTgonm1b9DA==",
+       "dev": true,
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "esbuild": "^0.27.0",
+         "fdir": "^6.5.0",
+@@ -7810,7 +7878,6 @@
+       "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+       "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
+       "license": "MIT",
+-      "peer": true,
+       "funding": {
+         "url": "https://github.com/sponsors/colinhacks"
+       }
+diff --git a/package.json b/package.json
+index dc3c8b6..3785c49 100644
+--- a/package.json
++++ b/package.json
+@@ -51,7 +51,8 @@
+     "tailwind-merge": "^3.5.0",
+     "ws": "^8.19.0",
+     "zod": "^3.24.0",
+-    "zustand": "^5.0.11"
++    "zustand": "^5.0.11",
++    "mysql2": "^3.26.0"
+   },
+   "devDependencies": {
+     "@eslint/js": "^9.39.1",
+diff --git a/server/db.ts b/server/db.ts
+index a5baa28..cc6d84b 100644
+--- a/server/db.ts
++++ b/server/db.ts
+@@ -5,14 +5,14 @@ import fs from 'node:fs';
+ import type { HookEvent } from './types.js';
+ 
+ const DB_DIR = path.join(os.homedir(), '.conductor');
+-const DB_PATH = path.join(DB_DIR, 'conductor.db');
++const DB_PATH = process.env.GRUAI_EVENT_SQLITE_PATH || path.join(DB_DIR, 'conductor.db');
+ 
+ let db: Database.Database | null = null;
+ 
+ export function getDb(): Database.Database {
+   if (db) return db;
+ 
+-  fs.mkdirSync(DB_DIR, { recursive: true });
++  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+ 
+   db = new Database(DB_PATH);
+   db.pragma('journal_mode = WAL');
+@@ -61,18 +61,21 @@ export function insertEvent(event: HookEvent): void {
+ 
+ export function getRecentEvents(limit = 100): HookEvent[] {
+   const database = getDb();
+-  const rows = database
+-    .prepare(`SELECT * FROM events ORDER BY timestamp DESC LIMIT ?`)
+-    .all(limit) as Array<{
+-    id: string;
+-    type: string;
+-    session_id: string;
+-    timestamp: string;
+-    message: string;
+-    project: string | null;
+-    metadata_json: string | null;
+-  }>;
++  const rows = database.prepare('SELECT * FROM events ORDER BY timestamp DESC LIMIT ?').all(limit) as EventRow[];
++  return decodeEvents(rows);
++}
++
++interface EventRow {
++  id: string;
++  type: string;
++  session_id: string;
++  timestamp: string;
++  message: string;
++  project: string | null;
++  metadata_json: string | null;
++}
+ 
++function decodeEvents(rows: EventRow[]): HookEvent[] {
+   return rows.map((row) => ({
+     id: row.id,
+     type: row.type,
+@@ -90,3 +93,76 @@ export function closeDb(): void {
+     db = null;
+   }
+ }
++
++let matrixPool: import('mysql2/promise').Pool | undefined;
++let opening: Promise<void> | undefined;
++
++async function openMatrixOne(url: string): Promise<void> {
++  const mysql = await import('mysql2/promise');
++  const pool = mysql.createPool(url);
++  try {
++    await pool.query(`
++      CREATE TABLE IF NOT EXISTS events (
++        id VARCHAR(255) PRIMARY KEY, type VARCHAR(255) NOT NULL, session_id VARCHAR(255) NOT NULL,
++        timestamp VARCHAR(64) NOT NULL, message LONGTEXT NOT NULL, project LONGTEXT, metadata_json LONGTEXT,
++        INDEX idx_events_session (session_id), INDEX idx_events_timestamp (timestamp)
++      )`);
++    async function columnTypes() {
++      const [rows] = await pool.query<import('mysql2/promise').RowDataPacket[]>('SHOW COLUMNS FROM events');
++      return new Map(rows.map(row => [String(row.Field), String(row.Type).toLowerCase()]));
++    }
++    const existing = await columnTypes();
++    for (const [name, definition] of [['message', 'LONGTEXT NOT NULL'], ['project', 'LONGTEXT'], ['metadata_json', 'LONGTEXT']] as const) {
++      if (existing.get(name) === 'longtext') continue;
++      try {
++        await pool.query(`ALTER TABLE events MODIFY COLUMN ${name} ${definition}`);
++      } catch (error) {
++        if ((await columnTypes()).get(name) !== 'longtext') throw error;
++      }
++    }
++    matrixPool = pool;
++  } catch (error) {
++    await pool.end();
++    throw error;
++  }
++}
++
++export async function openEventStore(): Promise<void> {
++  const url = process.env.GRUAI_MATRIXONE_URL;
++  if (!url) {
++    getDb();
++    return;
++  }
++  opening ??= openMatrixOne(url).catch(error => {
++    opening = undefined;
++    throw error;
++  });
++  await opening;
++}
++
++export async function persistEvent(event: HookEvent): Promise<void> {
++  if (!matrixPool) return insertEvent(event);
++  await matrixPool.execute(
++    'INSERT INTO events (id,type,session_id,timestamp,message,project,metadata_json) VALUES (?,?,?,?,?,?,?) ' +
++    'ON DUPLICATE KEY UPDATE type=VALUES(type),session_id=VALUES(session_id),timestamp=VALUES(timestamp),' +
++    'message=VALUES(message),project=VALUES(project),metadata_json=VALUES(metadata_json)',
++    [event.id,event.type,event.sessionId,event.timestamp,event.message,event.project ?? null,
++     event.metadata ? JSON.stringify(event.metadata) : null]
++  );
++}
++
++export async function readRecentEvents(limit = 100): Promise<HookEvent[]> {
++  if (!matrixPool) return getRecentEvents(limit);
++  const [rows] = await matrixPool.query('SELECT * FROM events ORDER BY timestamp DESC LIMIT ?', [limit]);
++  return decodeEvents(rows as EventRow[]);
++}
++
++export async function closeEventStore(): Promise<void> {
++  await opening;
++  if (matrixPool) {
++    const pool = matrixPool;
++    matrixPool = undefined;
++    opening = undefined;
++    await pool.end();
++  } else closeDb();
++}
+diff --git a/server/hooks/event-receiver.ts b/server/hooks/event-receiver.ts
+index 08b10e8..4a47da1 100644
+--- a/server/hooks/event-receiver.ts
++++ b/server/hooks/event-receiver.ts
+@@ -1,5 +1,5 @@
+ import crypto from 'node:crypto';
+-import { insertEvent } from '../db.js';
++import { insertEvent, persistEvent } from '../db.js';
+ import type { HookEvent } from '../types.js';
+ 
+ interface RawEventBody {
+@@ -11,7 +11,7 @@ interface RawEventBody {
+   metadata?: Record<string, unknown>;
+ }
+ 
+-export function processEvent(body: RawEventBody): HookEvent {
++function normalizedEvent(body: RawEventBody): HookEvent {
+   const event: HookEvent = {
+     id: crypto.randomUUID(),
+     type: body.type ?? 'unknown',
+@@ -22,9 +22,18 @@ export function processEvent(body: RawEventBody): HookEvent {
+     metadata: body.metadata,
+   };
+ 
+-  // Persist to SQLite
++  return event;
++}
++
++export function processEvent(body: RawEventBody): HookEvent {
++  const event = normalizedEvent(body);
+   insertEvent(event);
++  return event;
++}
+ 
++export async function processStoredEvent(body: RawEventBody): Promise<HookEvent> {
++  const event = normalizedEvent(body);
++  await persistEvent(event);
+   return event;
+ }
+ 
+diff --git a/server/index.ts b/server/index.ts
+index 98c7149..bd0b4f1 100644
+--- a/server/index.ts
++++ b/server/index.ts
+@@ -3,12 +3,12 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { WebSocketServer, WebSocket } from 'ws';
+ import { loadConfig } from './config.js';
+-import { getDb, closeDb } from './db.js';
++import { openEventStore, closeEventStore, readRecentEvents } from './db.js';
+ import { Aggregator } from './state/aggregator.js';
+ import { ClaudeCodeAdapter } from './platform/claude-code.js';
+ import { DirectiveWatcher } from './watchers/directive-watcher.js';
+ import { StateWatcher } from './watchers/state-watcher.js';
+-import { processEvent } from './hooks/event-receiver.js';
++import { processStoredEvent } from './hooks/event-receiver.js';
+ import { focusPane } from './actions/terminal.js';
+ import { sendInput } from './actions/send-input.js';
+ import { Notifier } from './notifications/notifier.js';
+@@ -20,12 +20,12 @@ const config = loadConfig();
+ const PORT = config.server.port;
+ 
+ // Initialize DB (creates table if needed)
+-getDb();
++await openEventStore();
+ 
+ // Create platform adapter and aggregator
+ const adapter = new ClaudeCodeAdapter(config.claudeHome);
+ const aggregator = new Aggregator(config, adapter);
+-aggregator.initialize();
++aggregator.initialize(await readRecentEvents(200));
+ 
+ // Create and start notifier
+ const notifier = new Notifier(aggregator, config.notifications ?? { macOS: true, browser: true });
+@@ -245,10 +245,10 @@ function handlePostEvent(req: http.IncomingMessage, res: http.ServerResponse): v
+   req.on('data', (chunk) => {
+     body += chunk;
+   });
+-  req.on('end', () => {
++  req.on('end', async () => {
+     try {
+       const parsed = JSON.parse(body);
+-      const event = processEvent(parsed);
++      const event = await processStoredEvent(parsed);
+       aggregator.addEvent(event);
+ 
+       lastEventTimestamp = event.timestamp;
+@@ -621,8 +621,8 @@ function shutdown(): void {
+   }
+ 
+   // Close HTTP server
+-  server.close(() => {
+-    closeDb();
++  server.close(async () => {
++    await closeEventStore();
+     console.log('[shutdown] Server closed');
+     process.exit(0);
+   });
+diff --git a/server/state/aggregator.ts b/server/state/aggregator.ts
+index f3be027..e71ce78 100644
+--- a/server/state/aggregator.ts
++++ b/server/state/aggregator.ts
+@@ -186,11 +186,10 @@ export class Aggregator extends EventEmitter {
+     return this.state.sessions.filter(s => s.status !== 'idle' && s.status !== 'done');
+   }
+ 
+-  initialize(): void {
++  initialize(events = getRecentEvents(200)): void {
+     console.log('[aggregator] Initializing state from filesystem...');
+ 
+     const { bySession: tasksBySession } = parseAllTasks(this.config.claudeHome, new Set());
+-    const events = getRecentEvents(200);
+ 
+     // Bootstrap all session file states (incremental parser) — scoped to this project
+     console.log(`[aggregator] Session scope: ${this.projectFilter}`);

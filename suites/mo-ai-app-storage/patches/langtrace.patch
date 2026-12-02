@@ -1,0 +1,107 @@
+diff --git a/app/api/stats/promptset/route.ts b/app/api/stats/promptset/route.ts
+index e8a9d14..77e2539 100644
+--- a/app/api/stats/promptset/route.ts
++++ b/app/api/stats/promptset/route.ts
+@@ -1,5 +1,6 @@
+ import { authOptions } from "@/lib/auth/options";
+ import prisma from "@/lib/prisma";
++import { promptsetStats } from "@/lib/promptset-stats";
+ import { getServerSession } from "next-auth";
+ import { redirect } from "next/navigation";
+ import { NextRequest, NextResponse } from "next/server";
+@@ -23,27 +24,7 @@ export async function GET(req: NextRequest) {
+     }
+ 
+     // get the promptsets for the project
+-    const promptsets = await prisma.promptset.findMany({
+-      where: {
+-        projectId,
+-      },
+-      orderBy: {
+-        createdAt: "desc",
+-      },
+-    });
+-
+-    const result: any[] = [];
+-    for (const promptset of promptsets) {
+-      const totalPrompts = await prisma.prompt.count({
+-        where: {
+-          promptsetId: promptset.id,
+-        },
+-      });
+-      result.push({
+-        promptset,
+-        totalPrompts,
+-      });
+-    }
++    const result = await promptsetStats(prisma, projectId);
+     return NextResponse.json({
+       result,
+     });
+diff --git a/lib/promptset-stats.ts b/lib/promptset-stats.ts
+new file mode 100644
+index 0000000..944e73d
+--- /dev/null
++++ b/lib/promptset-stats.ts
+@@ -0,0 +1,26 @@
++import type { PrismaClient } from "@prisma/client";
++
++export async function promptsetStats(prisma: PrismaClient, projectId: string) {
++  const promptsets = await prisma.promptset.findMany({
++    where: {
++      projectId,
++    },
++    orderBy: {
++      createdAt: "desc",
++    },
++  });
++
++  const result: any[] = [];
++  for (const promptset of promptsets) {
++    const totalPrompts = await prisma.prompt.count({
++      where: {
++        promptsetId: promptset.id,
++      },
++    });
++    result.push({
++      promptset,
++      totalPrompts,
++    });
++  }
++  return result;
++}
+diff --git a/prisma/matrixone-migrations/001_prompt_text.sql b/prisma/matrixone-migrations/001_prompt_text.sql
+new file mode 100644
+index 0000000..1238dd5
+--- /dev/null
++++ b/prisma/matrixone-migrations/001_prompt_text.sql
+@@ -0,0 +1,4 @@
++ALTER TABLE `Promptset` MODIFY COLUMN `name` LONGTEXT NOT NULL;
++ALTER TABLE `Promptset` MODIFY COLUMN `description` LONGTEXT NULL;
++ALTER TABLE `Prompt` MODIFY COLUMN `value` LONGTEXT NOT NULL;
++ALTER TABLE `Prompt` MODIFY COLUMN `note` LONGTEXT NULL;
+diff --git a/prisma/matrixone-schema.mjs b/prisma/matrixone-schema.mjs
+new file mode 100644
+index 0000000..bfab7e5
+--- /dev/null
++++ b/prisma/matrixone-schema.mjs
+@@ -0,0 +1,19 @@
++import { readFileSync, writeFileSync } from "node:fs";
++import { fileURLToPath } from "node:url";
++
++const source = new URL("./schema.prisma", import.meta.url);
++const target = process.argv[2] || fileURLToPath(new URL("./schema.matrixone.prisma", import.meta.url));
++let schema = readFileSync(source, "utf8").replace(/provider\s*=\s*"postgresql"/, 'provider = "mysql"');
++schema = schema.replace(/env\("POSTGRES_PRISMA_URL"\)/g, 'env("LANGTRACE_MATRIXONE_URL")')
++  .replace(/env\("POSTGRES_URL_NON_POOLING"\)/g, 'env("LANGTRACE_MATRIXONE_URL")')
++  .replace(/String\[\]\s+@default\(\[\]\)/g, 'Json @default("[]")');
++const promptTextFields = {
++  Prompt: new Set(["value", "note"]),
++  Promptset: new Set(["name", "description"]),
++};
++schema = schema.replace(/^model (Prompt|Promptset) \{[\s\S]*?^\}/gm, (model, name) =>
++  model.replace(/^(\s*)(\w+)([ \t]+String\??)[ \t]*$/gm, (line, indent, field, type) =>
++    promptTextFields[name].has(field) ? `${indent}${field}${type} @db.LongText` : line
++  )
++);
++writeFileSync(target, schema);

@@ -1,0 +1,45 @@
+{
+  "project": "PySpur-Dev/pyspur",
+  "key": "pyspur",
+  "app_commit": "97b9856e49f227a52868b73493c23c43fb4de358",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "pyspur",
+  "workload": "使用应用模型创建输出文件记录，通过应用路由读取",
+  "upstream": "https://github.com/PySpur-Dev/pyspur/tree/97b9856e49f227a52868b73493c23c43fb4de358",
+  "adaptation": "patches/pyspur.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "backend/pyspur/models/base_model.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "pyspur-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "pyspur",
+        "sweep_pyspur_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "pyspur-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "pyspur",
+        "sweep_capacity_pyspur_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_pyspur.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "pyspur",
+        "case_pyspur_<unique>"
+      ]
+    }
+  }
+}

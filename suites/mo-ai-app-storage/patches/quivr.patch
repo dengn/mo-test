@@ -1,0 +1,60 @@
+diff --git a/scripts/eval/search_campaign.py b/scripts/eval/search_campaign.py
+index 3ab4211..049a81a 100644
+--- a/scripts/eval/search_campaign.py
++++ b/scripts/eval/search_campaign.py
+@@ -245,29 +245,37 @@ class Loop:
+ 
+ @contextlib.contextmanager
+ def open_study(name, url, seed=42):
+-    """Separate PostgreSQL schema, verified TLS, bounded pool; no live SQLite."""
++    """Open a campaign study in its dedicated PostgreSQL schema or local MatrixOne database."""
+     import optuna
+     from sqlalchemy.engine import make_url
+     from psycopg.conninfo import conninfo_to_dict
+     parsed = make_url(url)
+-    if parsed.drivername not in ('postgresql', 'postgresql+psycopg'):
+-        raise ValueError('campaign study requires PostgreSQL')
+-    dsn = parsed.set(drivername='postgresql').render_as_string(hide_password=False)
+-    validator = control_store.Store(dsn)
+-    info = conninfo_to_dict(dsn)
+-    args = {'options': '-c search_path=eval_optuna', 'connect_timeout': 5}
++    optuna.logging.set_verbosity(optuna.logging.WARNING)
+     with contextlib.ExitStack() as stack:
+-        if validator.ca_pem:
+-            ca = stack.enter_context(tempfile.NamedTemporaryFile(mode='w', encoding='utf-8'))
+-            ca.write(validator.ca_pem)
+-            ca.flush()
+-            args['sslrootcert'] = ca.name
+-        if info.get('sslmode'):
+-            args['sslmode'] = info['sslmode']
+-        optuna.logging.set_verbosity(optuna.logging.WARNING)
+-        storage = optuna.storages.RDBStorage(parsed.set(drivername='postgresql+psycopg').render_as_string(hide_password=False),
+-            engine_kwargs={'pool_pre_ping': True, 'pool_size': 4, 'max_overflow': 0,
+-                           'creator': lambda: network_recovery.connect(dsn, **args)})
++        if parsed.drivername == 'matrixone+pymysql':
++            if parsed.host not in ('127.0.0.1', '::1', 'localhost') or not parsed.database:
++                raise ValueError('local MatrixOne study requires a loopback host and a dedicated database')
++            storage = optuna.storages.RDBStorage(
++                parsed.render_as_string(hide_password=False),
++                engine_kwargs={'pool_pre_ping': True, 'pool_size': 4, 'max_overflow': 0,
++                               'connect_args': {'connect_timeout': 5}})
++        else:
++            if parsed.drivername not in ('postgresql', 'postgresql+psycopg'):
++                raise ValueError('campaign study requires PostgreSQL or a local MatrixOne database')
++            dsn = parsed.set(drivername='postgresql').render_as_string(hide_password=False)
++            validator = control_store.Store(dsn)
++            info = conninfo_to_dict(dsn)
++            args = {'options': '-c search_path=eval_optuna', 'connect_timeout': 5}
++            if validator.ca_pem:
++                ca = stack.enter_context(tempfile.NamedTemporaryFile(mode='w', encoding='utf-8'))
++                ca.write(validator.ca_pem)
++                ca.flush()
++                args['sslrootcert'] = ca.name
++            if info.get('sslmode'):
++                args['sslmode'] = info['sslmode']
++            storage = optuna.storages.RDBStorage(parsed.set(drivername='postgresql+psycopg').render_as_string(hide_password=False),
++                engine_kwargs={'pool_pre_ping': True, 'pool_size': 4, 'max_overflow': 0,
++                               'creator': lambda: network_recovery.connect(dsn, **args)})
+         try:
+             yield optuna.create_study(study_name=name, storage=storage, load_if_exists=True,
+                 sampler=optuna.samplers.NSGAIISampler(seed=seed), directions=['maximize', 'minimize', 'minimize'])

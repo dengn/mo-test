@@ -1,0 +1,43 @@
+{
+  "project": "sirocco-ventures/raggenie",
+  "key": "raggenie",
+  "app_commit": "8a069ccc9cd9b40cfdffa5a8f3044ed0eec2959c",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "raggenie",
+  "workload": "保存和检索聊天回答",
+  "upstream": "https://github.com/sirocco-ventures/raggenie/tree/8a069ccc9cd9b40cfdffa5a8f3044ed0eec2959c",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "raggenie-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "raggenie",
+        "sweep_raggenie_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "raggenie-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "raggenie",
+        "sweep_capacity_raggenie_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_raggenie.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "raggenie",
+        "case_raggenie_<unique>"
+      ]
+    }
+  }
+}

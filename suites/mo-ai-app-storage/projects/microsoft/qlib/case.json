@@ -1,0 +1,44 @@
+{
+  "project": "microsoft/qlib",
+  "key": "qlib",
+  "app_commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "qlib",
+  "workload": "实验记录及其持久化字段",
+  "upstream": "https://github.com/microsoft/qlib/tree/54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "qlib-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "qlib",
+        "sweep_qlib_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "qlib-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "qlib",
+        "sweep_capacity_qlib_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/qlib_trial.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "Qlib"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "project": "langbot-app/LangBot",
+  "key": "langbot",
+  "app_commit": "834cd18c747259969a2bcd615d564172296c0bcb",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "langbot",
+  "workload": "写入和读取 Agent 运行状态",
+  "upstream": "https://github.com/langbot-app/LangBot/tree/834cd18c747259969a2bcd615d564172296c0bcb",
+  "adaptation": "patches/langbot.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/langbot/pkg/agent/runner/persistent_state_store.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langbot-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "langbot",
+        "sweep_langbot_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langbot-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "langbot",
+        "sweep_capacity_langbot_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_langbot.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "langbot",
+        "case_langbot_<unique>"
+      ]
+    }
+  }
+}

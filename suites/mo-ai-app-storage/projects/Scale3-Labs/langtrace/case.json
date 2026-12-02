@@ -1,0 +1,48 @@
+{
+  "project": "Scale3-Labs/langtrace",
+  "key": "langtrace",
+  "app_commit": "8c0a31fc2ff20f8078c53d3b92b07668f74d7247",
+  "matrixone_commit": "85c458ac7b94d7f512087a93ff476e2a9486b49f",
+  "source_checkout": "langtrace",
+  "workload": "创建项目提示词样本，读取项目提示集统计",
+  "upstream": "https://github.com/Scale3-Labs/langtrace/tree/8c0a31fc2ff20f8078c53d3b92b07668f74d7247",
+  "adaptation": "patches/langtrace.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "app/api/stats/promptset/route.ts",
+    "lib/promptset-stats.ts",
+    "prisma/matrixone-migrations/001_prompt_text.sql",
+    "prisma/matrixone-schema.mjs"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langtrace-venv",
+      "overrides": "history/runs/d530a144124d20827026d366ff25a2b72e8451137c85159a001e6342b6c7fb03.json",
+      "arguments": [
+        "langtrace",
+        "sweep_langtrace_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langtrace-venv",
+      "overrides": "history/runs/d530a144124d20827026d366ff25a2b72e8451137c85159a001e6342b6c7fb03.json",
+      "arguments": [
+        "langtrace",
+        "sweep_capacity_langtrace_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_langtrace.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "langtrace",
+        "case_langtrace_<unique>"
+      ]
+    }
+  }
+}

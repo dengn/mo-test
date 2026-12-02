@@ -1,0 +1,127 @@
+diff --git a/deepeval/sqlite_store/matrixone.py b/deepeval/sqlite_store/matrixone.py
+new file mode 100644
+index 0000000..6664e24
+--- /dev/null
++++ b/deepeval/sqlite_store/matrixone.py
+@@ -0,0 +1,70 @@
++"""MatrixOne transport for the local evaluation store's normalized, versioned tables."""
++import re
++from urllib.parse import unquote, urlsplit
++
++def is_matrixone(path):
++    return isinstance(path, str) and path.startswith("matrixone://")
++
++class EvaluationConnection:
++    def __init__(self, url):
++        import pymysql
++        uri=urlsplit(url)
++        self.raw=pymysql.connect(host=uri.hostname, port=uri.port or 6001, user=unquote(uri.username or ""), password=unquote(uri.password or ""), database=unquote(uri.path.lstrip("/")), charset="utf8mb4")
++        self.row_factory=None
++
++    def execute(self, sql, params=()):
++        from pymysql.cursors import DictCursor
++        cursor=self.raw.cursor(DictCursor) if self.row_factory else self.raw.cursor()
++        cursor.execute(sql.replace("?", "%s").replace('"order"', "`order`"), params)
++        return cursor
++
++    def executemany(self, sql, params):
++        cursor=self.raw.cursor()
++        cursor.executemany(sql.replace("?", "%s"), params)
++        return cursor
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, typ, value, trace):
++        if typ is None:
++            self.raw.commit()
++        else:
++            self.raw.rollback()
++
++    def close(self):
++        self.raw.close()
++
++def initialize(url, migrations, version, split):
++    conn=EvaluationConnection(url)
++    try:
++        conn.execute("CREATE TABLE IF NOT EXISTS deepeval_schema_version (slot INT PRIMARY KEY, version INT NOT NULL)")
++        row=conn.execute("SELECT version FROM deepeval_schema_version WHERE slot=1").fetchone()
++        current=row[0] if row else 0
++        if current>version:
++            raise ValueError("DeepEval schema version exceeds supported version")
++        for n in range(current+1,version+1):
++            for ddl in split(migrations[n]):
++                ddl=ddl.replace("INTEGER PRIMARY KEY AUTOINCREMENT","INT PRIMARY KEY AUTO_INCREMENT").replace('"order"',"`order`")
++                refs=[]
++                def foreign(m):
++                    col,table=m.group(1,2)
++                    refs.append(f"FOREIGN KEY ({col}) REFERENCES {table}(id) ON DELETE CASCADE")
++                    return col+" INTEGER NOT NULL"
++                ddl=re.sub(r"(\w+)\s+INTEGER NOT NULL REFERENCES (\w+)\(id\) ON DELETE CASCADE",foreign,ddl)
++                if refs:
++                    ddl=ddl.rsplit(")",1)[0]+", "+", ".join(refs)+")"
++                ddl=re.sub(r"\b(confident_test_run_id|owner_type|parent_uuid|name)\s+TEXT\b",r"\1 VARCHAR(1024)",ddl)
++                if ddl.startswith("CREATE INDEX IF NOT EXISTS "):
++                    index=re.match(r"CREATE INDEX IF NOT EXISTS (\w+) ON (\w+)",ddl)
++                    exists=conn.execute("SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema=DATABASE() AND index_name=%s AND table_name=%s",index.group(1,2)).fetchone()[0]
++                    if exists:
++                        continue
++                    ddl=ddl.replace("CREATE INDEX IF NOT EXISTS","CREATE INDEX",1)
++                conn.execute(ddl)
++            conn.execute("INSERT INTO deepeval_schema_version(slot,version) VALUES (1,%s) ON DUPLICATE KEY UPDATE version=VALUES(version)",(n,))
++            conn.raw.commit()
++        return conn
++    except BaseException:
++        conn.close()
++        raise
+diff --git a/deepeval/sqlite_store/store.py b/deepeval/sqlite_store/store.py
+index 92b1f68..84faf53 100644
+--- a/deepeval/sqlite_store/store.py
++++ b/deepeval/sqlite_store/store.py
+@@ -41,6 +41,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
+ from deepeval.constants import HIDDEN_DIR
+ from deepeval.test_run.test_run import TestRun, TestRunEncoder
+ 
++from . import matrixone
++
+ DB_FILENAME = "deepeval.db"
+ SCHEMA_VERSION = 1
+ 
+@@ -254,6 +256,8 @@ def connect(db_path: "str | Path") -> sqlite3.Connection:
+ 
+     Callers must `close()` the connection; prefer `contextlib.closing`.
+     """
++    if matrixone.is_matrixone(db_path):
++        return matrixone.initialize(db_path, _MIGRATIONS, SCHEMA_VERSION, _split_statements)
+     path = Path(db_path)
+     path.parent.mkdir(parents=True, exist_ok=True)
+     conn = sqlite3.connect(str(path), timeout=_CONNECT_TIMEOUT_S)
+@@ -626,7 +630,7 @@ def list_test_runs(
+     db_path: "str | Path", limit: int = 20
+ ) -> List[Dict[str, Any]]:
+     """Newest-first summaries of stored runs (summary columns only, no payload_json)."""
+-    if not Path(db_path).is_file():
++    if not matrixone.is_matrixone(db_path) and not Path(db_path).is_file():
+         return []
+     conn = connect(db_path)
+     try:
+@@ -648,7 +652,7 @@ def list_test_runs(
+ 
+ 
+ def latest_run_id(db_path: "str | Path") -> Optional[int]:
+-    if not Path(db_path).is_file():
++    if not matrixone.is_matrixone(db_path) and not Path(db_path).is_file():
+         return None
+     conn = connect(db_path)
+     try:
+@@ -668,8 +672,8 @@ def load_test_run_payload(
+     Raises `FileNotFoundError` if the DB is missing, `LookupError` if the
+     run id does not exist (or the DB is empty).
+     """
+-    path = Path(db_path)
+-    if not path.is_file():
++    path = db_path if matrixone.is_matrixone(db_path) else Path(db_path)
++    if not matrixone.is_matrixone(path) and not path.is_file():
+         raise FileNotFoundError(f"SQLite store not found: {path}")
+ 
+     conn = connect(path)

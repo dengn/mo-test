@@ -1,0 +1,33 @@
+{
+  "project": "off-grid-ai/OGAM",
+  "package_manager": "npm",
+  "lockfile": "package-lock.json",
+  "changed_manifest": "package.json",
+  "declared": {
+    "sync-mysql": "^3.0.1"
+  },
+  "missing_from_primary_lock": [
+    "sync-mysql"
+  ],
+  "primary_lock_sha256": "88a9f379337dcb3a67ad5bbf507a6e87a4430d495dc4652c56a7637b85941919",
+  "npm_version": "11.9.0",
+  "application_commit": "25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90",
+  "offline_resolver_exit": 0,
+  "lock_matches_direct_specs": true,
+  "clean_install_dry_run_exit": 0,
+  "dependency_tree_exit": 0,
+  "resolved_dependency_tree": {
+    "version": "0.0.128",
+    "name": "offgrid-mobile",
+    "dependencies": {
+      "sync-mysql": {
+        "version": "3.0.1",
+        "resolved": "https://registry.npmjs.org/sync-mysql/-/sync-mysql-3.0.1.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "result_lock_sha256": "c41bb062a5007068f52d2a01df5ffad5c779aeeb96c12f20481458f649dc3f91",
+  "companion_patch": "ogam-npm-lock.patch",
+  "companion_patch_sha256": "f67bb5b49cc075a5de296bb826679abdab79b3a54368632e15d31d94d15bcb7f"
+}

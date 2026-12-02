@@ -1,0 +1,48 @@
+{
+  "project": "FoundationAgents/MetaGPT",
+  "key": "metagpt",
+  "app_commit": "11cdf466d042aece04fc6cfd13b28e1a70341b1f",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "metagpt",
+  "workload": "保存和检索技能文档，核对正文、元数据、最近邻 ID 和平方 L2 距离",
+  "upstream": "https://github.com/FoundationAgents/MetaGPT/tree/11cdf466d042aece04fc6cfd13b28e1a70341b1f",
+  "adaptation": "patches/metagpt.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "metagpt/document_store/chromadb_store.py",
+    "metagpt/document_store/matrixone_collection.py",
+    "metagpt/management/skill_manager.py",
+    "setup.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "metagpt-venv",
+      "overrides": "history/runs/2aae3b7a2e83464cfafc9461ec9dcb9e819eeb266f5dcf3abfdbd3fbd9638c0b.json",
+      "arguments": [
+        "metagpt",
+        "sweep_metagpt_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "metagpt-venv",
+      "overrides": "history/runs/e3c59aba81381ae5b74ef046f68b5d25bea98f18f78046700cceac6f108ac148.json",
+      "arguments": [
+        "metagpt",
+        "sweep_capacity_metagpt_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_metagpt.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "metagpt",
+        "case_metagpt_<unique>"
+      ]
+    }
+  }
+}

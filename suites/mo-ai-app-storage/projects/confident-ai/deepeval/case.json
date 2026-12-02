@@ -1,0 +1,46 @@
+{
+  "project": "confident-ai/deepeval",
+  "key": "deepeval",
+  "app_commit": "70a5f8dd45b5eadd6be5e3b9da74a60d58fe017b",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "deepeval",
+  "workload": "写入并重载含测试用例的评估运行",
+  "upstream": "https://github.com/confident-ai/deepeval/tree/70a5f8dd45b5eadd6be5e3b9da74a60d58fe017b",
+  "adaptation": "patches/deepeval.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "deepeval/sqlite_store/matrixone.py",
+    "deepeval/sqlite_store/store.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "deepeval-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "deepeval",
+        "sweep_deepeval_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "deepeval-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "deepeval",
+        "sweep_capacity_deepeval_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_deepeval.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "deepeval",
+        "case_deepeval_<unique>"
+      ]
+    }
+  }
+}

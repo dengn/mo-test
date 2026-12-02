@@ -1,0 +1,117 @@
+"""Add one size sweep, when a text-bearing application has completed both primary workloads."""
+import csv
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from component_trial import dump
+from adaptive_queue import FOUNDATION, INTERPRETER
+from project_catalog import names
+from resources import resource_limit
+import campaign as c
+
+def boundary_for(last):
+    if last.get("application_truncated"):return "application caps log messages at 4000 UTF-16 code units, matched SQLite"
+    if last["cold_verified"]:return "64 MiB per-field harness ceiling"
+    error=last.get("error","").lower()
+    if "packet bigger than" in error and "max_allowed_packet" in error:return "server max_allowed_packet limit"
+    if "larger than dest length" in error or "data too long" in error:return "database column length limit"
+    if last["write_ack"]:return "readback failure"
+    return "write, initialization or harness boundary"
+
+def verify_openclaw_migration():
+    out=c.OUT
+    tag=c.sha[:8]
+    with (out/".dispatch-openclaw-field-migration.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        for attempt in range(1,4):
+            case=f"sweep_openclaw_field_migration_{tag}_{attempt}"
+            if (out/case/"verified.json").is_file():return True
+            label="check-"+case
+            if (out/(label+".log")).exists():continue
+            return c.phase(label,c.py("venv","openclaw_field_regression.py",case),300)
+    return False
+
+def retest_source_patch(project,tag):
+    revisions=c.OUT/(project+"-field-compatibility")/"revisions.json"
+    record=json.loads(revisions.read_text())
+    expected=record["after_patch_sha256"]
+    for mode,script in (("shared","app_sweep.py"),("capacity","capacity_sweep.py")):
+        stem=("sweep_" if mode=="shared" else "sweep_capacity_")+project+"_"+tag
+        for attempt in ("_r2","_r3"):
+            stage=stem+attempt
+            folder=c.OUT/stage
+            proof=folder/"readback.json"; workload=folder/"workload.json"
+            if proof.is_file() and workload.is_file() and json.loads(proof.read_text()).get("verified_write_acks",0)>0 and json.loads(workload.read_text()).get("adapter_patch_sha256")==expected:
+                record[mode+"_after"]=f"{stage}/readback.json"
+                dump(revisions,record)
+                break
+            label="adaptive-"+mode+"-"+stage
+            if folder.exists() or (c.OUT/(label+".log")).exists():continue
+            c.phase(label,c.py(project+"-venv",script,project,stage),2400)
+            return True
+        else:return False
+    return False
+
+def main():
+    root,out=c.R,c.OUT
+    from maintain_spill_space import main as maintain
+    maintain()
+    c.sha=json.loads((out/"main-live-verified.json").read_text())["sha"]
+    tag=c.sha[:8]
+    with (root.parent/"results/verified-pressure-dimensions.csv").open() as src:
+        both={r["project"].lower() for r in csv.DictReader(src) if c.sha in r["shared_and_retained_same_build"].split()}
+    c.env.update(PYTHONPATH=str(root.parent/"matrixone-sqlalchemy"),OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",WANDB_MODE="offline",OTEL_SDK_DISABLED="true")
+    missing_rejection_states=(json.loads(p.read_text()) for p in out.glob("sweep_size_*/payload.json") if not p.with_name("after-rejection.json").exists())
+    if any(row.get("error") and not row["write_ack"] for row in missing_rejection_states):
+        subprocess.run(c.py("venv","failed_payload_state.py"),cwd=root,check=True)
+    packet_state=out/f"sweep_size_openclaw_{tag}_wide_67108864/after-rejection.json"
+    if packet_state.exists() and json.loads(packet_state.read_text()).get("rejected_key_state")=="running":
+        case=f"sweep_openclaw_packet_recovery_{tag}_1"
+        if not (out/("check-"+case+".log")).exists():
+            c.phase("check-"+case,c.py("venv","openclaw_packet_recovery.py",case),360)
+    for project in ("documentai","claudemem"):
+        for folder in out.glob("sweep_*"+project+"_"+tag+"*"):
+            label="reconcile-counters-"+folder.name
+            if (folder/"readback.json").is_file() and not (folder/"counter-reconciliation.json").exists() and not (out/(label+".log")).exists():
+                c.phase(label,c.py("venv","counter_recovery.py",project,folder.name),120)
+    chatui_case=f"sweep_chatui_field_recovery_{tag}_1"
+    chatui_label="check-"+chatui_case
+    if (out/"chatui-field-compatibility/rollback.patch").exists() and not (out/(chatui_label+".log")).exists():
+        c.phase(chatui_label,c.py("chatui-venv","chatui_field_regression.py",chatui_case),360)
+    for project in ("openclaw","deplao","clawith","tracely","futureagi","mem0","dspy","weave","crewai","langflow","chatui","vane"):
+        if resource_limit(root):return
+        if names[FOUNDATION.get(project,project)].lower() not in both:continue
+        revised=project in {"openclaw","chatui"} and (out/(project+"-field-compatibility")/"revisions.json").is_file()
+        if revised and project=="openclaw" and not verify_openclaw_migration():continue
+        aggregate=out/(f"payload_{project}_{tag}"+("_r2" if revised else ""))
+        aggregate.mkdir(exist_ok=True)
+        if (aggregate/"boundary.json").exists():
+            prior=json.loads((aggregate/"boundary.json").read_text())
+            extend=prior["boundary"]=="16 MiB per-field harness ceiling" and prior["largest_cold_verified_bytes"]==16777216
+            if extend:
+                if not (aggregate/"boundary-to-16mib.json").exists():dump(aggregate/"boundary-to-16mib.json",prior)
+            else:
+                if revised and prior["largest_cold_verified_bytes"]>=65536 and retest_source_patch(project,tag):return
+                continue
+        rows=[]
+        for size in (64,1024,4096,16384,65536,262144,1048576,4194304,16777216,33554432,67108864):
+            variant=({"openclaw":"_wide","chatui":"_rollback"}[project] if revised else "")
+            db=f"sweep_size_{project}_{tag}"+variant+f"_{size}"
+            label="size-"+db
+            proof=out/db/"payload.json"
+            if not proof.exists() and not (out/(label+".log")).exists():
+                cmd=c.py(INTERPRETER.get(project,project+"-venv"),"payload_probe.py",project,db,str(size))
+                c.phase(label,cmd,240)
+            row=json.loads(proof.read_text()) if proof.exists() else dict(project=project,bytes=size,write_ack=False,cold_verified=False,error="setup error or harness timeout; see stage log")
+            rows.append(dict(**row,folder=db,log=label+".log"))
+            dump(aggregate/"levels.json",rows)
+            if not row["cold_verified"] or row.get("application_truncated"):break
+        last=rows[-1]
+        reason=boundary_for(last)
+        dump(aggregate/"boundary.json",dict(project=project,build=c.sha,largest_cold_verified_bytes=max((r.get("retained_utf8_bytes",r["bytes"]) for r in rows if r["cold_verified"]),default=0),last_tested_bytes=last["bytes"],boundary=reason,levels=len(rows)))
+        break
+
+if __name__=="__main__":main()

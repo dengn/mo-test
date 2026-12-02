@@ -1,0 +1,115 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index f4d1bae..c601911 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -113,6 +113,7 @@ dependencies = [
+ ]
+ 
+ [project.optional-dependencies]
++matrixone = ["asyncmy>=0.2.10"]
+ multimodal = ["everalgo-parser[svg]==0.3.0"]  # [svg] bundles cairosvg → SVG works by default
+ # MemTrace execution-graph tracer (infra/memtrace). Optional — the hooks are
+ # no-ops without it. Install with: uv sync --extra memtrace
+diff --git a/src/everos/infra/persistence/sqlite/_repos/reflection_report.py b/src/everos/infra/persistence/sqlite/_repos/reflection_report.py
+index 9f3d48a..9a175c7 100644
+--- a/src/everos/infra/persistence/sqlite/_repos/reflection_report.py
++++ b/src/everos/infra/persistence/sqlite/_repos/reflection_report.py
+@@ -43,6 +43,10 @@ class ReflectionReportRepo(RepoBase[ReflectionReport]):
+                 .order_by(ReflectionReport.created_at.desc())
+                 .limit(1)
+             )
++            if s.get_bind().dialect.name == "mysql":
++                # Sort IDs first so a large report body is fetched only after choosing the latest report.
++                latest_id = stmt.with_only_columns(ReflectionReport.id).correlate(None).scalar_subquery()
++                stmt = select(ReflectionReport).where(ReflectionReport.id == latest_id)
+             return (await s.execute(stmt)).scalar_one_or_none()
+ 
+     async def list_reflected_cluster_ids(
+diff --git a/src/everos/infra/persistence/sqlite/_tables/reflection_report.py b/src/everos/infra/persistence/sqlite/_tables/reflection_report.py
+index 187e679..21c421c 100644
+--- a/src/everos/infra/persistence/sqlite/_tables/reflection_report.py
++++ b/src/everos/infra/persistence/sqlite/_tables/reflection_report.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++from sqlalchemy import Text
++from sqlalchemy.dialects.mysql import LONGTEXT
+ from sqlmodel import Field
+ 
+ from everos.core.utils.datetime import UtcDatetime, get_utc_now
+@@ -34,7 +36,7 @@ class ReflectionReport(BaseTable, table=True):
+     app_id: str = Field(default="default")
+     project_id: str = Field(default="default")
+     mode: str
+-    source_members: str
++    source_members: str = Field(sa_type=Text().with_variant(LONGTEXT(), "mysql"))
+     source_count: int
+     merged_entry_id: str
+     deprecated_fact_count: int
+diff --git a/src/everos/infra/persistence/sqlite/repositories.py b/src/everos/infra/persistence/sqlite/repositories.py
+index 78af8c3..73dd00d 100644
+--- a/src/everos/infra/persistence/sqlite/repositories.py
++++ b/src/everos/infra/persistence/sqlite/repositories.py
+@@ -54,7 +54,7 @@ class SqliteRepos:
+             memcell=MemcellRepo(factory),
+             memorize_inbox=MemorizeInboxRepo(factory),
+             purge_job=PurgeJobRepo(factory),
+-            reflection_report=ReflectionReportRepo(factory),
++            reflection_report=ReflectionReportRepo(database.reflection_session_factory),
+             sender_name=SenderNameRepo(factory),
+             scope_purge=ScopePurgeRepo(factory),
+             session_cut=SessionCutRepo(factory),
+diff --git a/src/everos/infra/persistence/sqlite/sqlite_manager.py b/src/everos/infra/persistence/sqlite/sqlite_manager.py
+index 484b176..ea112dc 100644
+--- a/src/everos/infra/persistence/sqlite/sqlite_manager.py
++++ b/src/everos/infra/persistence/sqlite/sqlite_manager.py
+@@ -10,7 +10,10 @@ from __future__ import annotations
+ 
+ __all__ = ["SqliteDatabase"]
+ 
+-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
++import os
++
++from sqlalchemy.exc import SQLAlchemyError
++from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
+ 
+ from everos.config import SqliteSettings
+ from everos.core.observability.logging import get_logger
+@@ -34,6 +37,11 @@ class SqliteDatabase:
+         self._root = root
+         self._engine = create_system_engine(root.system_db, settings)
+         self._session_factory = create_session_factory(self._engine)
++        reflection_url = os.environ.get("EVEROS_REFLECTION_MATRIXONE_URL")
++        self._reflection_engine = create_async_engine(reflection_url, pool_pre_ping=True) if reflection_url else None
++        self.reflection_session_factory = (
++            create_session_factory(self._reflection_engine) if self._reflection_engine else self._session_factory
++        )
+ 
+     @property
+     def engine(self) -> AsyncEngine:
+@@ -51,9 +59,23 @@ class SqliteDatabase:
+         Returns:
+             The number of registered tables.
+         """
+-        return await create_schema(self._engine)
++        count = await create_schema(self._engine)
++        if self._reflection_engine is not None:
++            from ._tables import ReflectionReport
++            async with self._reflection_engine.begin() as connection:
++                await connection.run_sync(lambda db: ReflectionReport.__table__.create(db, checkfirst=True))
++                info = "SELECT data_type FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='reflection_report' AND column_name='source_members'"
++                if (await connection.exec_driver_sql(info)).scalar_one().lower() == "text":
++                    try:
++                        await connection.exec_driver_sql("ALTER TABLE reflection_report MODIFY COLUMN source_members LONGTEXT NOT NULL")
++                    except SQLAlchemyError:
++                        if (await connection.exec_driver_sql(info)).scalar_one().lower() != "longtext":
++                            raise
++        return count
+ 
+     async def dispose(self) -> None:
+         """Close every pooled connection. Idempotent; the engine stays usable."""
++        if self._reflection_engine is not None:
++            await self._reflection_engine.dispose()
+         await self._engine.dispose()
+         logger.info("sqlite_engine_disposed", db_path=str(self._root.system_db))

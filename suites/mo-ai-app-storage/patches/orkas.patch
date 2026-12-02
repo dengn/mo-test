@@ -1,0 +1,297 @@
+diff --git a/package.json b/package.json
+index 42970d2..4ec50a7 100644
+--- a/package.json
++++ b/package.json
+@@ -106,6 +106,8 @@
+     "quickjs-emscripten": "0.32.0",
+     "sharp": "^0.35.5",
+     "socks-proxy-agent": "^8.0.5",
++    "mysql2": "^3.15.0",
++    "sync-mysql": "^3.0.1",
+     "sqlite-vec": "^0.1.9",
+     "tsx": "^4.21.0",
+     "undici": "^7.30.1",
+diff --git a/src/main/features/kb_vector.ts b/src/main/features/kb_vector.ts
+index 04776fa..5f3fd3e 100644
+--- a/src/main/features/kb_vector.ts
++++ b/src/main/features/kb_vector.ts
+@@ -44,7 +44,7 @@ function storeForUid(uid: string): vs.VecStore {
+  *  an empty account did exactly that. Writes stay unguarded; creating the
+  *  store is what they are for. */
+ function hasStore(uid: string): boolean {
+-  return fs.existsSync(userKbVectorDbPath(uid));
++  return fs.existsSync(process.env.ORKAS_VECTOR_MATRIXONE_URL ? path.join(kbDbDir(uid),'vector.matrixone') : userKbVectorDbPath(uid));
+ }
+ 
+ // ── File-level CRUD ─────────────────────────────────────────────────────
+diff --git a/src/main/features/library_corpus.ts b/src/main/features/library_corpus.ts
+index 2ae2d3d..153667c 100644
+--- a/src/main/features/library_corpus.ts
++++ b/src/main/features/library_corpus.ts
+@@ -272,7 +272,7 @@ function createCorpus(spec: CorpusSpec): LibraryCorpus {
+   const queue: Queue = { jobs: [], running: false, scheduled: false, activePaths: new Map(), queuedKeys: new Set() };
+   const epochOf = (): number => (spec.epoch ? spec.epoch() : 0);
+   const discarded = (): boolean => lifetime.signal.aborted || spec.discarded?.() === true;
+-  const storeExists = (): boolean => fs.existsSync(path.join(spec.dbDir, 'vector.db'));
++  const storeExists = (): boolean => fs.existsSync(path.join(spec.dbDir, process.env.ORKAS_VECTOR_MATRIXONE_URL ? 'vector.matrixone' : 'vector.db'));
+   const store = (): vs.VecStore => {
+     if (discarded()) throw new Error('library corpus closed');
+     return vs.openVecStore(spec.dbDir);
+diff --git a/src/main/features/matrixone_vec_store.ts b/src/main/features/matrixone_vec_store.ts
+new file mode 100644
+index 0000000..ff11b92
+--- /dev/null
++++ b/src/main/features/matrixone_vec_store.ts
+@@ -0,0 +1,124 @@
++import {createHash} from 'node:crypto';
++import path from 'node:path';
++import fs from 'node:fs';
++import {createPool, type PoolConnection, type ResultSetHeader, type RowDataPacket} from 'mysql2/promise';
++import type {VecStore,VecStatus,VecFileRow,VecSearchOpts} from './vec_store';
++
++type DataStore = Omit<VecStore,'vectorize'|'searchByQuery'>;
++const active=new Map<string,DataStore>();
++
++function vector(v:number[]|Float32Array) {
++  if(v.length!==512||!Array.from(v).every(Number.isFinite)) throw new Error('expected a finite 512-dimensional embedding');
++  return JSON.stringify(Array.from(v));
++}
++
++export function openMatrixVecStore(dbDir:string,target:string):DataStore {
++  const key=path.resolve(dbDir);
++  const cached=active.get(key);
++  if(cached)return cached;
++  const scope=createHash('sha256').update(key).digest('hex');
++  const endpoint=new URL(target);
++  const opts={host:endpoint.hostname,port:Number(endpoint.port||6001),user:decodeURIComponent(endpoint.username),password:decodeURIComponent(endpoint.password),
++    database:decodeURIComponent(endpoint.pathname.slice(1)),charset:'UTF8MB4'};
++  const SyncMysql=require('sync-mysql');
++  const reader=new SyncMysql(opts);
++  try {
++    reader.query(`CREATE TABLE IF NOT EXISTS kb_files (id BIGINT PRIMARY KEY AUTO_INCREMENT,scope CHAR(64) NOT NULL,
++    rel_path VARCHAR(2048) NOT NULL,kind VARCHAR(64) NOT NULL,bytes BIGINT NOT NULL,mtime DOUBLE NOT NULL,sha1 VARCHAR(64) NOT NULL,
++    status VARCHAR(32) NOT NULL,error TEXT,chunks INT NOT NULL,created_at DOUBLE NOT NULL,updated_at DOUBLE NOT NULL,UNIQUE(scope,rel_path))`);
++    reader.query(`CREATE TABLE IF NOT EXISTS kb_chunks (id BIGINT PRIMARY KEY AUTO_INCREMENT,file_id BIGINT NOT NULL,chunk_idx INT NOT NULL,
++      title TEXT,content LONGTEXT NOT NULL,bytes BIGINT NOT NULL,embedding VECF32(512) NOT NULL,UNIQUE(file_id,chunk_idx))`);
++    const contentType=()=>reader.query('SHOW COLUMNS FROM kb_chunks')
++      .find((row:{Field:string})=>row.Field==='content')?.Type.toLowerCase();
++    if(contentType()!=='longtext'){
++      try {reader.query('ALTER TABLE kb_chunks MODIFY COLUMN content LONGTEXT NOT NULL');}
++      catch(error){if(contentType()!=='longtext')throw error;}
++    }
++  } catch(error) {
++    reader.dispose();
++    throw error;
++  }
++  const pool=createPool(opts);
++  fs.mkdirSync(key,{recursive:true});
++  fs.writeFileSync(path.join(key,'vector.matrixone'),scope,{mode:0o600});
++  const columns='id,rel_path,kind,bytes,mtime,sha1,status,error,chunks,created_at,updated_at';
++  async function transaction<T>(operation:(c:PoolConnection)=>Promise<T>) {
++    const c=await pool.getConnection();
++    try{
++      await c.beginTransaction();
++      const result=await operation(c);
++      await c.commit();
++      c.release();
++      return result;
++    } catch(error){
++      try{await c.rollback();c.release();}catch{c.destroy();}
++      throw error;
++    }
++  }
++  async function locked(c:PoolConnection,id:string) {
++    const [rows]=await c.execute<RowDataPacket[]>('SELECT id FROM kb_files WHERE scope=? AND rel_path=? FOR UPDATE',[scope,id]);
++    return rows.length?Number(rows[0].id):undefined;
++  }
++  const store:DataStore={
++    dbDir:key,dbPath:path.join(key,'vector.matrixone'),
++    async upsertFile(input){
++      const values=input.chunks.map(c=>vector(c.embedding));
++      return transaction(async c=>{
++        const now=Date.now()/1000;
++        let fileId=await locked(c,input.id);
++        if(fileId===undefined){
++          const [result]=await c.execute<ResultSetHeader>("INSERT INTO kb_files(scope,rel_path,kind,bytes,mtime,sha1,status,chunks,created_at,updated_at) VALUES(?,?,?,?,?,?,'ready',?,?,?)",
++            [scope,input.id,input.kind,input.bytes,input.mtime,input.sha1,input.chunks.length,now,now]);fileId=Number(result.insertId);
++        }else{
++          await c.execute("UPDATE kb_files SET kind=?,bytes=?,mtime=?,sha1=?,status='ready',error=NULL,chunks=?,updated_at=? WHERE id=?",[input.kind,input.bytes,input.mtime,input.sha1,input.chunks.length,now,fileId]);
++          await c.execute('DELETE FROM kb_chunks WHERE file_id=?',[fileId]);
++        }
++        const chunkIds:number[]=[];
++        for(const [i,chunk] of input.chunks.entries()){
++          const [result]=await c.execute<ResultSetHeader>('INSERT INTO kb_chunks(file_id,chunk_idx,title,content,bytes,embedding) VALUES(?,?,?,?,?,CAST(? AS VECF32(512)))',[fileId,i+1,chunk.title,chunk.content,Buffer.byteLength(chunk.content),values[i]]);
++          chunkIds.push(Number(result.insertId));
++        }
++        return {fileId,chunkIds};
++      });
++    },
++    async setFileStatus(id,status,opts={}){
++      await transaction(async c=>{
++        const found=await locked(c,id),now=Date.now()/1000;
++        if(found!==undefined) {
++          await c.execute('UPDATE kb_files SET status=?,error=?,kind=COALESCE(?,kind),bytes=COALESCE(?,bytes),mtime=COALESCE(?,mtime),sha1=COALESCE(?,sha1),updated_at=? WHERE id=?',
++            [status,opts.error??null,opts.kind??null,opts.bytes??null,opts.mtime??null,opts.sha1??null,now,found]);
++          return;
++        }
++        if(opts.kind==null||opts.bytes==null||opts.mtime==null||opts.sha1==null)throw new Error('setFileStatus for new id requires kind/bytes/mtime/sha1: '+id);
++        await c.execute('INSERT INTO kb_files(scope,rel_path,kind,bytes,mtime,sha1,status,error,chunks,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,0,?,?)',[scope,id,opts.kind,opts.bytes,opts.mtime,opts.sha1,status,opts.error??null,now,now]);
++      });
++    },
++    async deleteFile(id){return transaction(async c=>{
++      const found=await locked(c,id);if(found===undefined)return false;
++      await c.execute('DELETE FROM kb_chunks WHERE file_id=?',[found]);await c.execute('DELETE FROM kb_files WHERE id=?',[found]);return true;
++    });},
++    getFile:id=>reader.query('SELECT '+columns+' FROM kb_files WHERE scope=? AND rel_path=?',[scope,id])[0]??null,
++    findBySha1:sha=>reader.query('SELECT '+columns+' FROM kb_files WHERE scope=? AND sha1=? ORDER BY id LIMIT 1',[scope,sha])[0]??null,
++    listFiles:()=>reader.query('SELECT '+columns+' FROM kb_files WHERE scope=? ORDER BY rel_path',[scope]),
++    readFileChunks:id=>reader.query('SELECT c.chunk_idx,c.title,c.content FROM kb_chunks c JOIN kb_files f ON f.id=c.file_id WHERE f.scope=? AND f.rel_path=? ORDER BY c.chunk_idx',[scope,id]),
++    statusSummary(){
++      const result={total:0,ready:0,processing:0,pending:0,failed:0};
++      for(const r of reader.query('SELECT status,COUNT(*) AS n FROM kb_files WHERE scope=? GROUP BY status',[scope])){result.total+=Number(r.n);result[r.status as VecStatus]=Number(r.n);}
++      return result;
++    },
++    search(query,opts:VecSearchOpts={}){
++      let sql="SELECT f.id AS file_id,f.rel_path,f.kind,c.chunk_idx,c.title,c.content,L2_DISTANCE(c.embedding,CAST(? AS VECF32(512))) AS distance FROM kb_chunks c JOIN kb_files f ON c.file_id=f.id WHERE f.scope=? AND f.status='ready'";
++      const params:(string|number)[]=[vector(query),scope];
++      if(opts.dir){const dir=opts.dir.replace(/\/+$/,'');sql+=" AND (f.rel_path=? OR LEFT(f.rel_path,CHAR_LENGTH(?))=?)";params.push(dir,dir+'/',dir+'/');}
++      if(opts.path){sql+=' AND f.rel_path=?';params.push(opts.path.replace(/^\/+/,''));}
++      if(opts.kind){sql+=' AND f.kind=?';params.push(opts.kind);}
++      const rows=reader.query(sql+' ORDER BY distance,c.id LIMIT ?',[...params,Math.min(Math.max(1,opts.k??8),50)]);
++      return rows.map((r:any)=>({...r,score:Math.max(-1,Math.min(1,1-r.distance*r.distance/2))}));
++    },
++    flushPendingVacuum:async()=>{},
++    close(){active.delete(key);reader.dispose();void pool.end();},
++  };
++  active.set(key,store);return store;
++}
++export function closeMatrixVecStore(dir:string){active.get(path.resolve(dir))?.close();}
++export function closeAllMatrixVecStores(){for(const store of [...active.values()])store.close();}
+diff --git a/src/main/features/vec_store.ts b/src/main/features/vec_store.ts
+index e39c3dc..c12c956 100644
+--- a/src/main/features/vec_store.ts
++++ b/src/main/features/vec_store.ts
+@@ -37,11 +37,11 @@ import Database from 'better-sqlite3';
+ import * as sqliteVec from 'sqlite-vec';
+ import { Mutex } from 'async-mutex';
+ 
+-import { createLogger } from '../logger';
+-import { fileToChunks, ChunkableKind, ExtractedChunk } from '../util/file_to_chunks';
+-import * as embed from './kb_embed';
++import { openMatrixVecStore, closeMatrixVecStore, closeAllMatrixVecStores } from './matrixone_vec_store';
++import type { ChunkableKind, ExtractedChunk } from '../util/file_to_chunks';
+ 
+-const log = createLogger('vec_store');
++
++const log = process.versions.electron ? require('../logger').createLogger('vec_store') : console;
+ 
+ export const VS_EMBEDDER = 'bge-small-zh-v1.5';
+ export const VS_DIM = 512;
+@@ -315,7 +315,44 @@ function dbSize(p: string): number {
+  * same dbDir return the same instance — safe to call freely; the backing
+  * DB + mutex are deduped.
+  */
++function withEmbedding(store: Omit<VecStore,'vectorize'|'searchByQuery'>): VecStore {
++  const {upsertFile,search}=store;
++  async function vectorize(id: string, input: VectorizeInput): Promise<number> {
++    const crypto = await import('node:crypto');
++    const {fileToChunks}=await import('../util/file_to_chunks');
++    const embed=await import('./kb_embed');
++    const bytes = input.bytes ?? input.buf.length;
++    const mtime = input.mtime ?? Date.now() / 1000;
++    const sha1 = input.sha1 ?? crypto.createHash('sha1').update(input.buf).digest('hex');
++
++    const chunks: ExtractedChunk[] = await fileToChunks({
++      kind: input.kind,
++      buf: input.buf,
++      imageDescriber: input.imageDescriber,
++      imageTitle: input.imageTitle,
++    });
++    if (!chunks.length) throw new Error('fileToChunks returned zero chunks');
++
++    const vectors = await embed.embedTexts(chunks.map((c) => c.content));
++    await upsertFile({
++      id, kind: input.kind, bytes, mtime, sha1,
++      chunks: chunks.map((c, i) => ({ title: c.title, content: c.content, embedding: vectors[i] })),
++    });
++    return chunks.length;
++  }
++
++  async function searchByQuery(query: string, opts?: VecSearchOpts): Promise<VecSearchHit[]> {
++    const embed=await import('./kb_embed');
++    const vec = await embed.embedQuery(query);
++    return search(vec, opts);
++  }
++
++  return {...store, vectorize, searchByQuery};
++}
++
+ export function openVecStore(dbDir: string): VecStore {
++  const target=process.env.ORKAS_VECTOR_MATRIXONE_URL;
++  if(target) return withEmbedding(openMatrixVecStore(dbDir,target));
+   const h = handleFor(dbDir);
+ 
+   async function upsertFile(input: {
+@@ -506,33 +543,6 @@ export function openVecStore(dbDir: string): VecStore {
+     }));
+   }
+ 
+-  async function vectorize(id: string, input: VectorizeInput): Promise<number> {
+-    const crypto = await import('node:crypto');
+-    const bytes = input.bytes ?? input.buf.length;
+-    const mtime = input.mtime ?? Date.now() / 1000;
+-    const sha1 = input.sha1 ?? crypto.createHash('sha1').update(input.buf).digest('hex');
+-
+-    const chunks: ExtractedChunk[] = await fileToChunks({
+-      kind: input.kind,
+-      buf: input.buf,
+-      imageDescriber: input.imageDescriber,
+-      imageTitle: input.imageTitle,
+-    });
+-    if (!chunks.length) throw new Error('fileToChunks returned zero chunks');
+-
+-    const vectors = await embed.embedTexts(chunks.map((c) => c.content));
+-    await upsertFile({
+-      id, kind: input.kind, bytes, mtime, sha1,
+-      chunks: chunks.map((c, i) => ({ title: c.title, content: c.content, embedding: vectors[i] })),
+-    });
+-    return chunks.length;
+-  }
+-
+-  async function searchByQuery(query: string, opts?: VecSearchOpts): Promise<VecSearchHit[]> {
+-    const vec = await embed.embedQuery(query);
+-    return search(vec, opts);
+-  }
+-
+   async function flushPendingVacuum(): Promise<void> {
+     const t = _vacuumTimers.get(h.dbDir);
+     if (t) {
+@@ -546,17 +556,17 @@ export function openVecStore(dbDir: string): VecStore {
+     closeVecStore(dbDir);
+   }
+ 
+-  return {
++  return withEmbedding({
+     dbDir, dbPath: h.dbPath,
+-    vectorize, searchByQuery,
+     upsertFile, setFileStatus, deleteFile,
+     getFile, findBySha1, listFiles, readFileChunks, statusSummary, search,
+     close, flushPendingVacuum,
+-  };
++  });
+ }
+ 
+ /** Close and evict a specific store. Fires any pending VACUUM first. */
+ export function closeVecStore(dbDir: string): void {
++  closeMatrixVecStore(dbDir);
+   const h = _cache.get(dbDir);
+   if (!h) return;
+   const pending = _vacuumTimers.get(dbDir);
+@@ -573,6 +583,7 @@ export function closeVecStore(dbDir: string): void {
+ 
+ /** Close all cached stores (used on app shutdown). */
+ export function closeAllVecStores(): void {
++  closeAllMatrixVecStores();
+   for (const dbDir of [..._cache.keys()]) closeVecStore(dbDir);
+ }
+ 

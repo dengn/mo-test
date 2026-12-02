@@ -1,0 +1,47 @@
+{
+  "project": "the-open-agent/openagent",
+  "key": "openagent",
+  "app_commit": "f2338321f65ad7dd65d0749ad0bd95efa7c2c881",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "openagent",
+  "workload": "通过 Agent 应用的收藏仓库保存并读取收藏条目",
+  "upstream": "https://github.com/the-open-agent/openagent/tree/f2338321f65ad7dd65d0749ad0bd95efa7c2c881",
+  "adaptation": "patches/openagent.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "object/adapter.go",
+    "object/store_favorite.go",
+    "object/storefavorite/repository.go"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "openagent-venv",
+      "overrides": "history/runs/60d02b305a01679467a0b44216fa55c70b826ea9f354f58aa5e3e38d6db88621.json",
+      "arguments": [
+        "openagent",
+        "sweep_openagent_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "openagent-venv",
+      "overrides": "history/runs/351104a878275a92cec707f38ad3dc8fc576364cd166d491c37ecdb80879623d.json",
+      "arguments": [
+        "openagent",
+        "sweep_capacity_openagent_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_openagent.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "openagent",
+        "case_openagent_<unique>"
+      ]
+    }
+  }
+}

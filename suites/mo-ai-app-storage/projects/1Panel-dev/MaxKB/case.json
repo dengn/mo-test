@@ -1,0 +1,50 @@
+{
+  "project": "1Panel-dev/MaxKB",
+  "key": "maxkb",
+  "app_commit": "649c9b9957c497eabf2b1c85a98fd7733f4b1c50",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "maxkb",
+  "workload": "保存并查询应用长期记忆",
+  "upstream": "https://github.com/1Panel-dev/MaxKB/tree/649c9b9957c497eabf2b1c85a98fd7733f4b1c50",
+  "adaptation": "patches/maxkb.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "apps/application/long_term_memory/__init__.py",
+    "apps/application/long_term_memory_store.py",
+    "apps/application/matrixone_memory.py",
+    "apps/maxkb/const.py",
+    "apps/maxkb/settings/base/model.py",
+    "apps/maxkb/settings/base/web.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "maxkb-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "maxkb",
+        "sweep_maxkb_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "maxkb-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "maxkb",
+        "sweep_capacity_maxkb_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_maxkb.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "maxkb",
+        "case_maxkb_<unique>"
+      ]
+    }
+  }
+}

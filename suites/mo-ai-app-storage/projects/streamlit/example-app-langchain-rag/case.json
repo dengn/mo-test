@@ -1,0 +1,45 @@
+{
+  "project": "streamlit/example-app-langchain-rag",
+  "key": "streamlitrag",
+  "app_commit": "83d150474fd50d8dae19df2ecf2b57c061bfa497",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "streamlitrag",
+  "workload": "切分并索引文档，经应用入口查询相似片段",
+  "upstream": "https://github.com/streamlit/example-app-langchain-rag/tree/83d150474fd50d8dae19df2ecf2b57c061bfa497",
+  "adaptation": "patches/streamlitrag.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "vector_store.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "streamlitrag-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "streamlitrag",
+        "sweep_streamlitrag_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "streamlitrag-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "streamlitrag",
+        "sweep_capacity_streamlitrag_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_streamlitrag.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "streamlitrag",
+        "case_streamlitrag_<unique>"
+      ]
+    }
+  }
+}

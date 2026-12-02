@@ -1,0 +1,42 @@
+{
+  "project": "LibreChat-AI/LibreChat",
+  "package_manager": "npm",
+  "lockfile": "package-lock.json",
+  "changed_manifest": "packages/data-schemas/package.json",
+  "declared": {
+    "mysql2": "^3.15.0"
+  },
+  "missing_from_primary_lock": [
+    "mysql2"
+  ],
+  "primary_lock_sha256": "ead955144f16f7385a544bce30b9b56eddfa2c112292819e38c9b801c307fee0",
+  "npm_version": "11.9.0",
+  "application_commit": "b59574c6a65270b08475bd3abaa23d1dcabb312d",
+  "offline_resolver_exit": 1,
+  "offline_resolver_error": "npm warn Unknown project config \"allow-remote\". This will stop working in the next major version of npm.\nnpm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/@testing-library%2freact failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: /workspace/mo-ai-dec/cache/npm/_logs/2026-12-01T15_36_54_918Z-debug-0.log\n",
+  "registry_resolver_exit": 0,
+  "lock_matches_direct_specs": true,
+  "clean_install_dry_run_exit": 0,
+  "dependency_tree_exit": 0,
+  "resolved_dependency_tree": {
+    "version": "v0.8.9",
+    "name": "LibreChat",
+    "dependencies": {
+      "@librechat/data-schemas": {
+        "version": "0.0.78",
+        "resolved": "file:../../packages/data-schemas",
+        "overridden": false,
+        "dependencies": {
+          "mysql2": {
+            "version": "3.26.0",
+            "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.26.0.tgz",
+            "overridden": false
+          }
+        }
+      }
+    }
+  },
+  "result_lock_sha256": "079b6239eca0165f099461fe624f2a7e93cd88eadfb3a33761066a2dfd641095",
+  "companion_patch": "librechat-npm-lock.patch",
+  "companion_patch_sha256": "b405699e78bfed73bb475f9f8f0d63c99a749f320eac7abe6c30197149613055"
+}

@@ -1,0 +1,46 @@
+{
+  "project": "crewAIInc/crewAI",
+  "key": "crewai",
+  "app_commit": "02b55fea7471c8f6f1efd3e9696ca29ddfab2313",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "crewai",
+  "workload": "写入和重载 Flow 状态",
+  "upstream": "https://github.com/crewAIInc/crewAI/tree/02b55fea7471c8f6f1efd3e9696ca29ddfab2313",
+  "adaptation": "patches/crewai.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "lib/crewai-core/src/crewai_core/token_manager.py",
+    "lib/crewai/src/crewai/flow/persistence/matrixone.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "crewai-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "crewai",
+        "sweep_crewai_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "crewai-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "crewai",
+        "sweep_capacity_crewai_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_crewai.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "crewai",
+        "case_crewai_<unique>"
+      ]
+    }
+  }
+}

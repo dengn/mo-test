@@ -1,0 +1,46 @@
+{
+  "project": "songquanpeng/one-api",
+  "key": "oneapi",
+  "app_commit": "3915ce9814b8261a1ab13ed93adec58b463cd75c",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "one-api-0.6.10",
+  "workload": "通过 HTTP 网关创建并搜索令牌",
+  "upstream": "https://github.com/songquanpeng/one-api/tree/3915ce9814b8261a1ab13ed93adec58b463cd75c",
+  "adaptation": "patches/one-api.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "main.go"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "venv",
+      "overrides": "history/runs/1de3a37323f2233434a2fb691f3974e3a388a3efba40a8bbe950da3012d21222.json",
+      "arguments": [
+        "oneapi",
+        "sweep_oneapi_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "venv",
+      "overrides": "history/runs/19f57b48e43d4cea3a4cdfad26fdf60d28b2e623697530539a3c8d51a26da55a.json",
+      "arguments": [
+        "oneapi",
+        "sweep_capacity_oneapi_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/oneapi_trial.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "One-API"
+      ]
+    }
+  }
+}

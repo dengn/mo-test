@@ -1,0 +1,124 @@
+diff --git a/agent_runtime/product/gateway/portal_helpers.py b/agent_runtime/product/gateway/portal_helpers.py
+index 280be56..c1d0bdc 100644
+--- a/agent_runtime/product/gateway/portal_helpers.py
++++ b/agent_runtime/product/gateway/portal_helpers.py
+@@ -26,7 +26,7 @@ from agent_runtime.product.auth_models import MeResponse
+ from agent_runtime.product.auth_store import SQLiteAuthStore
+ from agent_runtime.product.auth_tokens import decode_access_token
+ from agent_runtime.product.conversation_store import RedisConversationStore
+-from agent_runtime.product.usage_store import SQLiteUsageStore
++from agent_runtime.product.usage_store import open_usage_store
+ from agent_memory_framework.demo_agent import DemoAgent, DemoRuntime
+ from agent_memory_framework.tools import ToolRegistry
+ from agent_runtime.product.observability import (
+@@ -58,7 +58,7 @@ except Exception:  # pragma: no cover
+     from agent_runtime.product.auth_store import InMemoryAuthStore
+ 
+     _auth_store = InMemoryAuthStore()
+-_usage_store = SQLiteUsageStore(db_path=_USAGE_DB)
++_usage_store = open_usage_store(_USAGE_DB)
+ def _make_observability_store():
+     if os.getenv("AGENT_OBSERVABILITY_REDIS_ENABLED", "0").strip().lower() not in {
+         "1",
+diff --git a/agent_runtime/product/matrixone_usage.py b/agent_runtime/product/matrixone_usage.py
+new file mode 100644
+index 0000000..de0d9ab
+--- /dev/null
++++ b/agent_runtime/product/matrixone_usage.py
+@@ -0,0 +1,52 @@
++"""MatrixOne storage for the gateway's usage events and monthly quotas."""
++from contextlib import contextmanager
++
++import pymysql
++from pymysql.cursors import DictCursor
++from sqlalchemy.engine import make_url
++
++from .usage_store import SQLiteUsageStore
++
++class _UsageConnection:
++    def __init__(self, cursor):
++        self.cursor = cursor
++
++    def execute(self, sql, args=()):
++        # All statements here originate from SQLiteUsageStore. User input is bound separately.
++        self.cursor.execute(sql.replace("?", "%s"), args)
++        return self.cursor
++
++class MatrixOneUsageStore(SQLiteUsageStore):
++    quota_conflict = """ON DUPLICATE KEY UPDATE
++        monthly_token_quota=VALUES(monthly_token_quota), enabled=VALUES(enabled),
++        updated_at=VALUES(updated_at)"""
++
++    def __init__(self, url):
++        self.url = make_url(url)
++        self._init_db()
++
++    @contextmanager
++    def _connect(self):
++        with pymysql.connect(host=self.url.host, port=self.url.port or 6001, user=self.url.username,
++                             password=self.url.password, database=self.url.database,
++                             cursorclass=DictCursor, charset="utf8mb4") as conn:
++            with conn.cursor() as cursor:
++                yield _UsageConnection(cursor)
++            conn.commit()
++
++    def _init_db(self):
++        with self._connect() as conn:
++            response=conn.execute("SELECT VERSION() AS version").fetchone()
++            if "matrixone" not in response["version"].lower():
++                raise ValueError("Expected MatrixOne for usage storage")
++            conn.execute("""CREATE TABLE IF NOT EXISTS usage_events (
++                id CHAR(32) PRIMARY KEY, ts_s DOUBLE NOT NULL, month CHAR(7) NOT NULL,
++                tenant_id VARCHAR(255) NOT NULL, workspace_id VARCHAR(255) NOT NULL, user_id VARCHAR(255) NOT NULL,
++                agent_id VARCHAR(255) NOT NULL, model TEXT NOT NULL, input_tokens BIGINT NOT NULL,
++                output_tokens BIGINT NOT NULL, total_tokens BIGINT NOT NULL, status VARCHAR(64) NOT NULL, trace_id TEXT,
++                INDEX idx_scope_month(tenant_id,workspace_id,user_id,month),
++                INDEX idx_tenant_month(tenant_id,month,workspace_id,user_id))""")
++            conn.execute("""CREATE TABLE IF NOT EXISTS usage_quotas (
++                tenant_id VARCHAR(255), workspace_id VARCHAR(255), user_id VARCHAR(255),
++                monthly_token_quota BIGINT NOT NULL, enabled INT NOT NULL,updated_at BIGINT NOT NULL,
++                PRIMARY KEY(tenant_id,workspace_id,user_id))""")
+diff --git a/agent_runtime/product/usage_store.py b/agent_runtime/product/usage_store.py
+index 4dd9580..c81e56c 100644
+--- a/agent_runtime/product/usage_store.py
++++ b/agent_runtime/product/usage_store.py
+@@ -122,6 +122,12 @@ class UsageSummary:
+ 
+ 
+ class SQLiteUsageStore:
++    quota_conflict = """ON CONFLICT(tenant_id, workspace_id, user_id)
++                DO UPDATE SET
++                  monthly_token_quota=excluded.monthly_token_quota,
++                  enabled=excluded.enabled,
++                  updated_at=excluded.updated_at"""
++
+     def __init__(self, *, db_path: str) -> None:
+         self._db_path = str(db_path)
+         self._init_db()
+@@ -264,12 +270,7 @@ class SQLiteUsageStore:
+                 INSERT INTO usage_quotas(
+                   tenant_id, workspace_id, user_id, monthly_token_quota, enabled, updated_at
+                 ) VALUES (?,?,?,?,?,?)
+-                ON CONFLICT(tenant_id, workspace_id, user_id)
+-                DO UPDATE SET
+-                  monthly_token_quota=excluded.monthly_token_quota,
+-                  enabled=excluded.enabled,
+-                  updated_at=excluded.updated_at
+-                """,
++                """ + self.quota_conflict,
+                 (
+                     quota.tenant_id,
+                     quota.workspace_id,
+@@ -494,3 +495,12 @@ class SQLiteUsageStore:
+             enabled=bool(int(row["enabled"])),
+             updated_at=int(row["updated_at"]),
+         )
++
++
++def open_usage_store(db_path):
++    """Open the gateway's configured usage and quota store."""
++    import os
++    if url := os.getenv("AGENT_MEMORY_MATRIXONE_USAGE_URL"):
++        from .matrixone_usage import MatrixOneUsageStore
++        return MatrixOneUsageStore(url)
++    return SQLiteUsageStore(db_path=db_path)

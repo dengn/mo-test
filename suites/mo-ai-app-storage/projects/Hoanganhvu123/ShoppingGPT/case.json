@@ -1,0 +1,47 @@
+{
+  "project": "Hoanganhvu123/ShoppingGPT",
+  "key": "shoppinggpt",
+  "app_commit": "bc059c5cec6f5fd09b322041bf93bf0b4bb399c2",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "shoppinggpt",
+  "workload": "通过适配中新增的商品目录导入接口提交写入，使用上游商品搜索数据加载器查询并核对",
+  "upstream": "https://github.com/Hoanganhvu123/ShoppingGPT/tree/bc059c5cec6f5fd09b322041bf93bf0b4bb399c2",
+  "adaptation": "patches/shoppinggpt.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "shoppinggpt/catalog.py",
+    "shoppinggpt/config.py",
+    "shoppinggpt/tool/product_search.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "shoppinggpt-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "shoppinggpt",
+        "sweep_shoppinggpt_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "shoppinggpt-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "shoppinggpt",
+        "sweep_capacity_shoppinggpt_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_shoppinggpt.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "shoppinggpt",
+        "case_shoppinggpt_<unique>"
+      ]
+    }
+  }
+}

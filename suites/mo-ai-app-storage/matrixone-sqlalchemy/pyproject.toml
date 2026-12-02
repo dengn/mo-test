@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrixone-app-sqlalchemy"
+version = "0.1.0"
+description = "MatrixOne SQLAlchemy compatibility for application trials"
+requires-python = ">=3.10"
+dependencies = ["SQLAlchemy>=2.0,<2.2", "PyMySQL>=1.1,<2"]
+
+[project.entry-points."sqlalchemy.dialects"]
+"matrixone.pymysql" = "matrixone_app_dialect:MatrixOneDialect"
+"matrixone.asyncmy" = "matrixone_async_dialect:MatrixOneAsyncDialect"
+
+[tool.setuptools]
+py-modules = ["matrixone_app_dialect", "matrixone_async_dialect"]

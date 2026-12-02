@@ -1,0 +1,43 @@
+{
+  "project": "run-llama/llama_index",
+  "key": "llama",
+  "app_commit": "cc0d8ed3aceb05055ccdf406e5e0756019923e2b",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "llama-index",
+  "workload": "写入和检索聊天记录",
+  "upstream": "https://github.com/run-llama/llama_index/tree/cc0d8ed3aceb05055ccdf406e5e0756019923e2b",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "llama-venv",
+      "overrides": "history/runs/15ab1b1092c5ec2d82b0fa261335c2afa08ee01abab7d3a6588a711402593a03.json",
+      "arguments": [
+        "llama",
+        "sweep_llama_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "llama-venv",
+      "overrides": "history/runs/c662e804768bb2f844e3b9d536ef21513775d8c0c449ea1b5683c532258d7120.json",
+      "arguments": [
+        "llama",
+        "sweep_capacity_llama_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_llama.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "llama",
+        "case_llama_<unique>"
+      ]
+    }
+  }
+}

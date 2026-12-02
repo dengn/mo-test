@@ -1,0 +1,48 @@
+{
+  "project": "zylon-ai/private-gpt",
+  "key": "privategpt",
+  "app_commit": "16d907133081fb23f377c52b91a87862806d16ce",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "privategpt",
+  "workload": "写入并检索技能仓库",
+  "upstream": "https://github.com/zylon-ai/private-gpt/tree/16d907133081fb23f377c52b91a87862806d16ce",
+  "adaptation": "patches/privategpt.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "private_gpt/components/persistence/matrixone_client.py",
+    "private_gpt/components/persistence/persistence_component.py",
+    "private_gpt/components/skills/migrations.py",
+    "private_gpt/settings/settings.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "privategpt-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "privategpt",
+        "sweep_privategpt_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "privategpt-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "privategpt",
+        "sweep_capacity_privategpt_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_privategpt.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "privategpt",
+        "case_privategpt_<unique>"
+      ]
+    }
+  }
+}

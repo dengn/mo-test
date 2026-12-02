@@ -1,0 +1,46 @@
+{
+  "project": "wandb/weave",
+  "key": "weave",
+  "app_commit": "30f07a1c8297c75676f770f174349a09294f824c",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "weave",
+  "workload": "通过追踪缓存工厂写入和读取响应，内存缓存容量设为零",
+  "upstream": "https://github.com/wandb/weave/tree/30f07a1c8297c75676f770f174349a09294f824c",
+  "adaptation": "patches/weave.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "weave/trace_server_bindings/caching_middleware_trace_server.py",
+    "weave/trace_server_bindings/matrixone_cache.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "weave-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "weave",
+        "sweep_weave_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "weave-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "weave",
+        "sweep_capacity_weave_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_weave.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "weave",
+        "case_weave_<unique>"
+      ]
+    }
+  }
+}

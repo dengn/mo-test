@@ -1,0 +1,43 @@
+{
+  "project": "HolmesGPT/holmesgpt",
+  "key": "holmesgpt",
+  "app_commit": "9b3654e2c05f10637bf9bb7cee6883762ed59b8d",
+  "matrixone_commit": "15fb4995fa6884f8706fe8cb95beee60c5091377",
+  "source_checkout": "holmesgpt",
+  "workload": "保存并重新加载离线测试凭据",
+  "upstream": "https://github.com/HolmesGPT/holmesgpt/tree/9b3654e2c05f10637bf9bb7cee6883762ed59b8d",
+  "adaptation": "patches/holmesgpt.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "holmes/core/matrixone_token_dal.py",
+    "holmes/plugins/toolsets/mcp/oauth_token_manager.py",
+    "holmes/plugins/toolsets/mcp/oauth_token_store.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "holmesgpt",
+        "sweep_holmesgpt_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "holmesgpt",
+        "sweep_capacity_holmesgpt_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_holmesgpt.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "holmesgpt",
+        "case_holmesgpt_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+diff --git a/cvat/apps/engine/models.py b/cvat/apps/engine/models.py
+index 4334abd..a58ca91 100644
+--- a/cvat/apps/engine/models.py
++++ b/cvat/apps/engine/models.py
+@@ -32,6 +32,7 @@ from rest_framework.exceptions import ValidationError as DRFValidationError
+ 
+ from cvat.apps.engine.exceptions import CloudStorageMissingError
+ from cvat.apps.engine.lazy_list import LazyList
++from cvat.apps.engine.timestamped import TimestampedModel
+ from cvat.apps.engine.utils import parse_specific_attributes, take_by
+ from cvat.apps.events.utils import cache_deleted
+ from cvat.utils import django_database as db_utils
+@@ -253,17 +254,6 @@ class IntArrayField(AbstractArrayField):
+     converter = int
+ 
+ 
+-class TimestampedModel(models.Model):
+-    created_date = models.DateTimeField(auto_now_add=True)
+-    updated_date = models.DateTimeField(auto_now=True)
+-
+-    class Meta:
+-        abstract = True
+-
+-    def touch(self) -> None:
+-        self.save(update_fields=["updated_date"])
+-
+-
+ class CloudProviderChoice(TextChoices):
+     AMAZON_S3 = "AWS_S3_BUCKET", "Amazon S3"
+     AZURE_BLOB_STORAGE = "AZURE_CONTAINER", "Azure Blob Storage"
+diff --git a/cvat/apps/engine/timestamped.py b/cvat/apps/engine/timestamped.py
+new file mode 100644
+index 0000000..5b03ea7
+--- /dev/null
++++ b/cvat/apps/engine/timestamped.py
+@@ -0,0 +1,13 @@
++# SPDX-License-Identifier: MIT
++from django.db import models
++
++
++class TimestampedModel(models.Model):
++    created_date = models.DateTimeField(auto_now_add=True)
++    updated_date = models.DateTimeField(auto_now=True)
++
++    class Meta:
++        abstract = True
++
++    def touch(self) -> None:
++        self.save(update_fields=["updated_date"])
+diff --git a/cvat/apps/organizations/models.py b/cvat/apps/organizations/models.py
+index e593a91..c9a05a8 100644
+--- a/cvat/apps/organizations/models.py
++++ b/cvat/apps/organizations/models.py
+@@ -14,7 +14,7 @@ from django.utils import timezone
+ from drf_spectacular.types import OpenApiTypes
+ from drf_spectacular.utils import extend_schema_field
+ 
+-from cvat.apps.engine.models import TimestampedModel
++from cvat.apps.engine.timestamped import TimestampedModel
+ 
+ 
+ class Organization(TimestampedModel):
+diff --git a/cvat/settings/base.py b/cvat/settings/base.py
+index 9fb161b..160550f 100644
+--- a/cvat/settings/base.py
++++ b/cvat/settings/base.py
+@@ -825,6 +825,10 @@ DATABASES = {
+     }
+ }
+ 
++if os.environ.get("CVAT_MATRIXONE_URL"):
++    from cvat.settings.matrixone import database_config
++    DATABASES["default"] = database_config(os.environ["CVAT_MATRIXONE_URL"])
++
+ BUCKET_CONTENT_MAX_PAGE_SIZE = 500
+ 
+ IMPORT_CACHE_FAILED_TTL = timedelta(days=30)
+diff --git a/cvat/settings/matrixone.py b/cvat/settings/matrixone.py
+new file mode 100644
+index 0000000..b181c32
+--- /dev/null
++++ b/cvat/settings/matrixone.py
+@@ -0,0 +1,12 @@
++# SPDX-License-Identifier: MIT
++from urllib.parse import unquote, urlsplit
++
++def database_config(url: str) -> dict:
++    import pymysql
++    pymysql.install_as_MySQLdb()
++    parsed=urlsplit(url)
++    if parsed.scheme not in {"matrixone","mysql"} or not parsed.path.strip("/"):
++        raise ValueError("CVAT_MATRIXONE_URL requires a MatrixOne database")
++    return {"ENGINE":"django.db.backends.mysql","NAME":unquote(parsed.path[1:]),
++            "HOST":parsed.hostname,"PORT":parsed.port or 6001,"USER":unquote(parsed.username or ""),
++            "PASSWORD":unquote(parsed.password or ""),"OPTIONS":{"charset":"utf8mb4"}}

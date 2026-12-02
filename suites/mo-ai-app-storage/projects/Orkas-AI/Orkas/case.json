@@ -1,0 +1,51 @@
+{
+  "project": "Orkas-AI/Orkas",
+  "key": "orkas",
+  "app_commit": "ac61f618013532fd265f91a105448effa702a269",
+  "matrixone_commit": "85c458ac7b94d7f512087a93ff476e2a9486b49f",
+  "source_checkout": "orkas",
+  "workload": "写入 512 维文件片段，按路径回读并核对近邻",
+  "upstream": "https://github.com/Orkas-AI/Orkas/tree/ac61f618013532fd265f91a105448effa702a269",
+  "adaptation": "patches/orkas.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/orkas-npm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package-lock.json",
+    "package.json",
+    "src/main/features/kb_vector.ts",
+    "src/main/features/library_corpus.ts",
+    "src/main/features/matrixone_vec_store.ts",
+    "src/main/features/vec_store.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "orkas-venv",
+      "overrides": "history/runs/d530a144124d20827026d366ff25a2b72e8451137c85159a001e6342b6c7fb03.json",
+      "arguments": [
+        "orkas",
+        "sweep_orkas_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "orkas-venv",
+      "arguments": [
+        "orkas",
+        "sweep_capacity_orkas_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_orkas.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "orkas",
+        "case_orkas_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "project": "pathwaycom/serviette",
+  "key": "serviette",
+  "app_commit": "53c6382ba8587b232cd9f3be5f316141b136b700",
+  "matrixone_commit": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+  "source_checkout": "serviette",
+  "workload": "通过索引器回调写入 32 维文档分块，按余弦相似度检索，重连逐文档核对正文、元数据和完整向量",
+  "upstream": "https://github.com/pathwaycom/serviette/tree/53c6382ba8587b232cd9f3be5f316141b136b700",
+  "adaptation": "patches/serviette.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "pyproject.toml",
+    "serviette/config/schema.py",
+    "serviette/indexer/graph.py",
+    "serviette/server/accessors/__init__.py",
+    "serviette/server/accessors/matrixone.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "serviette-venv",
+      "overrides": "history/runs/e76a1edb0dd17054834ad20d000c373d736249ef8422f56b7b1caf35adb8ff3e.json",
+      "arguments": [
+        "serviette",
+        "sweep_serviette_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "serviette-venv",
+      "overrides": "history/runs/e76a1edb0dd17054834ad20d000c373d736249ef8422f56b7b1caf35adb8ff3e.json",
+      "arguments": [
+        "serviette",
+        "sweep_capacity_serviette_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_serviette.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "serviette",
+        "case_serviette_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "project": "promptfoo/promptfoo",
+  "package_manager": "npm",
+  "lockfile": "package-lock.json",
+  "changed_manifest": "package.json",
+  "declared": {
+    "mysql2": "^3.15.0"
+  },
+  "missing_from_primary_lock": [
+    "mysql2"
+  ],
+  "primary_lock_sha256": "dbbb3f3a83c1c11703418c21768fa2ac8c2df13c2e87b6d5047f1f19da9f6682",
+  "npm_version": "11.9.0",
+  "application_commit": "4993336bbd6ebc2c79201e82b92b7fd6645a4984",
+  "offline_resolver_exit": 0,
+  "lock_matches_direct_specs": true,
+  "clean_install_dry_run_exit": 0,
+  "dependency_tree_exit": 0,
+  "resolved_dependency_tree": {
+    "version": "0.126.0",
+    "name": "promptfoo",
+    "dependencies": {
+      "drizzle-orm": {
+        "version": "0.45.4",
+        "resolved": "https://registry.npmjs.org/drizzle-orm/-/drizzle-orm-0.45.4.tgz",
+        "overridden": false,
+        "dependencies": {
+          "mysql2": {
+            "version": "3.26.0"
+          }
+        }
+      },
+      "mysql2": {
+        "version": "3.26.0",
+        "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.26.0.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "result_lock_sha256": "c6d3335e017ce65dd7d76b90f37acad04273e3e63598478ba14b1c2252d76ec2",
+  "companion_patch": "promptfoo-npm-lock.patch",
+  "companion_patch_sha256": "6df783e6f0af4257ff092186ae30f297b4ffcfbe22564d0927cee79eb7293537"
+}

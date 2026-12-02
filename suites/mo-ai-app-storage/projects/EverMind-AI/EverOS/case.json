@@ -1,0 +1,49 @@
+{
+  "project": "EverMind-AI/EverOS",
+  "key": "everos",
+  "app_commit": "7f4598eb57b8d788b3e892ea321e8b1f4d4a82db",
+  "matrixone_commit": "85c458ac7b94d7f512087a93ff476e2a9486b49f",
+  "source_checkout": "everos",
+  "workload": "持久化和检索记忆反思报告",
+  "upstream": "https://github.com/EverMind-AI/EverOS/tree/7f4598eb57b8d788b3e892ea321e8b1f4d4a82db",
+  "adaptation": "patches/everos.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "pyproject.toml",
+    "src/everos/infra/persistence/sqlite/_repos/reflection_report.py",
+    "src/everos/infra/persistence/sqlite/_tables/reflection_report.py",
+    "src/everos/infra/persistence/sqlite/repositories.py",
+    "src/everos/infra/persistence/sqlite/sqlite_manager.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "everos-venv",
+      "overrides": "history/runs/4295635fd5ae5ca9ad494a5d21844cafa095ca5d20b8e777bd1197cdf48e6e6e.json",
+      "arguments": [
+        "everos",
+        "sweep_everos_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "everos-venv",
+      "overrides": "history/runs/4295635fd5ae5ca9ad494a5d21844cafa095ca5d20b8e777bd1197cdf48e6e6e.json",
+      "arguments": [
+        "everos",
+        "sweep_capacity_everos_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_everos.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "everos",
+        "case_everos_<unique>"
+      ]
+    }
+  }
+}

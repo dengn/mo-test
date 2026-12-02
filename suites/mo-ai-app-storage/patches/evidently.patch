@@ -1,0 +1,53 @@
+diff --git a/src/evidently/ui/service/storage/sql/models.py b/src/evidently/ui/service/storage/sql/models.py
+index 4edc234..a4b38ba 100644
+--- a/src/evidently/ui/service/storage/sql/models.py
++++ b/src/evidently/ui/service/storage/sql/models.py
+@@ -12,6 +12,9 @@ from sqlalchemy import ForeignKey
+ from sqlalchemy import Index
+ from sqlalchemy import LargeBinary
+ from sqlalchemy import Uuid
++from sqlalchemy import String
++from sqlalchemy.exc import SQLAlchemyError
++from sqlalchemy.dialects.mysql import LONGTEXT
+ from sqlalchemy.orm import DeclarativeBase
+ from sqlalchemy.orm import Mapped
+ from sqlalchemy.orm import mapped_column
+@@ -46,7 +49,18 @@ class Base(DeclarativeBase):
+     def create_all(cls, engine):
+         """Create all tables for this base."""
+         with create_db_lock:
++            if engine.url.drivername.startswith("matrixone+"):
++                engine = engine.execution_options(isolation_level="AUTOCOMMIT")
+             cls.metadata.create_all(engine)
++            if engine.url.drivername.startswith("matrixone+"):
++                with engine.begin() as connection:
++                    info = "SELECT data_type FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='projects' AND column_name='description'"
++                    if connection.exec_driver_sql(info).scalar_one().lower() in ("varchar", "text"):
++                        try:
++                            connection.exec_driver_sql("ALTER TABLE projects MODIFY COLUMN description LONGTEXT NULL")
++                        except SQLAlchemyError:
++                            if connection.exec_driver_sql(info).scalar_one().lower() != "longtext":
++                                raise
+ 
+ 
+ class UserSQLModel(Base):
+@@ -69,7 +83,7 @@ class ProjectSQLModel(Base):
+ 
+     id: Mapped[ProjectID] = mapped_column(primary_key=True, default=new_id)
+     name: Mapped[str]
+-    description: Mapped[Optional[str]]
++    description: Mapped[Optional[str]] = mapped_column(String().with_variant(LONGTEXT(), "mysql"))
+     dashboard_json: Mapped[JSON_FIELD]
+     date_from: Mapped[Optional[datetime.datetime]] = None
+     date_to: Mapped[Optional[datetime.datetime]] = None
+@@ -295,10 +309,6 @@ class SnapshotDatasetsSQLModel(Base):
+     dataset_type: Mapped[str]  # input/output etc
+     dataset_subtype: Mapped[str]  # current/reference/ etc
+ 
+-    __table_args__ = (
+-        Index("ix_snapshot_datasets_snapshot_id", "snapshot_id"),
+-        Index("ix_snapshot_datasets_dataset_id", "dataset_id"),
+-    )
+ 
+ 
+ # Import artifact models to register them with Base

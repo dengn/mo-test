@@ -1,0 +1,46 @@
+{
+  "project": "XSafeAI/XSafeClaw",
+  "key": "xsafeclaw",
+  "app_commit": "4ed287764160324ef0a2e2df77cc5b0ca48b80b2",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "xsafeclaw",
+  "workload": "通过同步服务导入合成消息，通过消息接口读取",
+  "upstream": "https://github.com/XSafeAI/XSafeClaw/tree/4ed287764160324ef0a2e2df77cc5b0ca48b80b2",
+  "adaptation": "patches/xsafeclaw.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/xsafeclaw/config.py",
+    "src/xsafeclaw/database.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "xsafeclaw-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "xsafeclaw",
+        "sweep_xsafeclaw_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "xsafeclaw-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "xsafeclaw",
+        "sweep_capacity_xsafeclaw_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_xsafeclaw.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "xsafeclaw",
+        "case_xsafeclaw_<unique>"
+      ]
+    }
+  }
+}

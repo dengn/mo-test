@@ -1,0 +1,24 @@
+diff --git a/src/langbot/pkg/agent/runner/persistent_state_store.py b/src/langbot/pkg/agent/runner/persistent_state_store.py
+index 3ebcb5d..f712a88 100644
+--- a/src/langbot/pkg/agent/runner/persistent_state_store.py
++++ b/src/langbot/pkg/agent/runner/persistent_state_store.py
+@@ -13,6 +13,7 @@ from datetime import datetime
+ import sqlalchemy
+ from sqlalchemy.ext.asyncio import AsyncEngine
+ from sqlalchemy import select, delete, update
++from sqlalchemy.dialects.mysql import insert as mysql_insert
+ from sqlalchemy.dialects.postgresql import insert as postgresql_insert
+ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+ from sqlalchemy.exc import IntegrityError
+@@ -104,6 +105,11 @@ class PersistentStateStore:
+         constraint_columns = ['scope_key', 'state_key']
+         dialect_name = self._db_engine.dialect.name
+ 
++        if getattr(self._db_engine.dialect, 'is_matrixone', False):
++            stmt = mysql_insert(RunnerState).values(**values)
++            await conn.execute(stmt.on_duplicate_key_update(**update_values))
++            return
++
+         if dialect_name == 'sqlite':
+             stmt = sqlite_insert(RunnerState).values(**values)
+             await conn.execute(

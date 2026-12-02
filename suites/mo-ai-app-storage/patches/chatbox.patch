@@ -1,0 +1,129 @@
+diff --git a/package.json b/package.json
+index f58ebd0..e2961a3 100644
+--- a/package.json
++++ b/package.json
+@@ -327,6 +327,7 @@
+     "@anthropic-ai/sandbox-runtime": "^0.0.54"
+   },
+   "dependencies": {
++    "mysql2": "^3.15.0",
+     "@libsql/client": "^0.15.6",
+     "@mastra/core": "^0.13.2",
+     "@mastra/libsql": "^0.13.2",
+diff --git a/src/renderer/storage/SQLiteImageGenerationStorage.ts b/src/renderer/storage/SQLiteImageGenerationStorage.ts
+index 955da34..61cd161 100644
+--- a/src/renderer/storage/SQLiteImageGenerationStorage.ts
++++ b/src/renderer/storage/SQLiteImageGenerationStorage.ts
+@@ -1,19 +1,17 @@
+-import { CapacitorSQLite, SQLiteConnection, type SQLiteDBConnection } from '@capacitor-community/sqlite'
+-import { CAPACITOR_IMAGE_GENERATION_SCHEMA_SQL } from '@chatbox/core'
++import type { SQLiteDBConnection } from '@capacitor-community/sqlite'
+ import type { ImageGeneration, ImageGenerationPage } from '@shared/types'
+ import type { ImageGenerationStorage } from './ImageGenerationStorage'
+ 
+ const PAGE_SIZE = 20
+ const DB_NAME = 'chatbox-image-generation'
+ 
++export type ImageHistoryConnection = Pick<SQLiteDBConnection, 'run' | 'query' | 'execute'>
++
+ export class SQLiteImageGenerationStorage implements ImageGenerationStorage {
+-  private sqlite: SQLiteConnection
+-  private database!: SQLiteDBConnection
++  private database!: ImageHistoryConnection
+   private initPromise: Promise<void> | null = null
+ 
+-  constructor() {
+-    this.sqlite = new SQLiteConnection(CapacitorSQLite)
+-  }
++  constructor(private readonly openConnection?: () => Promise<ImageHistoryConnection>) {}
+ 
+   initialize(): Promise<void> {
+     if (this.initPromise) {
+@@ -24,15 +22,23 @@ export class SQLiteImageGenerationStorage implements ImageGenerationStorage {
+   }
+ 
+   private async openDatabase(): Promise<void> {
++    if (this.openConnection) {
++      this.database = await this.openConnection()
++      return
++    }
++    const { CapacitorSQLite, SQLiteConnection } = await import('@capacitor-community/sqlite')
++    const { CAPACITOR_IMAGE_GENERATION_SCHEMA_SQL } = await import('@chatbox/core')
++    const sqlite = new SQLiteConnection(CapacitorSQLite)
+     try {
+-      this.sqlite.closeConnection(DB_NAME, false)
++      sqlite.closeConnection(DB_NAME, false)
+     } catch {
+       // ignore - connection may not exist
+     }
+ 
+     // Bump version to 2 for new columns
+-    this.database = await this.sqlite.createConnection(DB_NAME, false, 'no-encryption', 2, false)
+-    await this.database.open()
++    const database = await sqlite.createConnection(DB_NAME, false, 'no-encryption', 2, false)
++    await database.open()
++    this.database = database
+ 
+     await this.database.execute(CAPACITOR_IMAGE_GENERATION_SCHEMA_SQL)
+ 
+diff --git a/src/renderer/storage/image-history.node.ts b/src/renderer/storage/image-history.node.ts
+new file mode 100644
+index 0000000..90b50d4
+--- /dev/null
++++ b/src/renderer/storage/image-history.node.ts
+@@ -0,0 +1,55 @@
++import { DatabaseSync } from 'node:sqlite'
++import { fileURLToPath } from 'node:url'
++import { createPool, type RowDataPacket } from 'mysql2/promise'
++import { SQLiteImageGenerationStorage, type ImageHistoryConnection } from './SQLiteImageGenerationStorage'
++import { CAPACITOR_IMAGE_GENERATION_SCHEMA_SQL } from '../../../packages/chatbox-core/src/persistence/capacitor-compatible-schema'
++
++export function openImageHistory(url: URL): SQLiteImageGenerationStorage {
++  return new SQLiteImageGenerationStorage(async () => {
++    if (url.protocol === 'file:') {
++      const db = new DatabaseSync(fileURLToPath(url))
++      db.exec(CAPACITOR_IMAGE_GENERATION_SCHEMA_SQL)
++      return {
++        query: async (sql, args = []) => ({ values: db.prepare(sql).all(...args) }),
++        run: async (sql, args = []) => { db.prepare(sql).run(...args); return {} },
++        execute: async (sql) => { db.exec(sql); return {} },
++      } as ImageHistoryConnection
++    }
++    if (url.protocol !== 'matrixone:') throw new Error('Expected SQLite file or MatrixOne endpoint')
++    const db = createPool({host:url.hostname,port:Number(url.port || 6001),user:decodeURIComponent(url.username),
++      password:decodeURIComponent(url.password),database:decodeURIComponent(url.pathname.slice(1))})
++    try {
++      await db.query(`CREATE TABLE IF NOT EXISTS image_generation (
++        id VARCHAR(255) PRIMARY KEY, prompt LONGTEXT NOT NULL, reference_images LONGTEXT NOT NULL,
++        generated_images LONGTEXT NOT NULL,generated_image_thumbnails LONGTEXT,created_at BIGINT NOT NULL,
++        model_provider VARCHAR(255) NOT NULL,model_id VARCHAR(255) NOT NULL,dalle_style VARCHAR(32),
++        image_generate_num INT,status VARCHAR(32) NOT NULL,parent_id LONGTEXT,error LONGTEXT,error_code LONGTEXT,
++        error_item_uuid VARCHAR(128),task_id VARCHAR(255),aspect_ratio VARCHAR(32),source LONGTEXT,
++        INDEX idx_image_generation_created_at(created_at))`)
++      const columns = async () => {
++        const [rows] = await db.query<RowDataPacket[]>('SHOW COLUMNS FROM image_generation')
++        return new Map(rows.map(row => [String(row.Field), String(row.Type).toLowerCase()]))
++      }
++      const current = await columns()
++      const required = ['prompt', 'reference_images', 'generated_images']
++      const optional = ['generated_image_thumbnails', 'parent_id', 'error', 'error_code', 'source']
++      for (const name of [...required, ...optional]) {
++        if (current.get(name) !== 'text') continue
++        const nullable = required.includes(name) ? 'NOT NULL' : 'NULL'
++        try {
++          await db.query(`ALTER TABLE image_generation MODIFY COLUMN ${name} LONGTEXT ${nullable}`)
++        } catch (error) {
++          if ((await columns()).get(name) !== 'longtext') throw error
++        }
++      }
++    } catch (error) {
++      await db.end()
++      throw error
++    }
++    return {
++      query: async (sql, args = []) => { const [rows]=await db.query(sql,args); return {values:rows} },
++      run: async (sql, args = []) => { await db.query(sql,args); return {} },
++      execute: async (sql) => { await db.query(sql); return {} },
++    } as ImageHistoryConnection
++  })
++}

@@ -1,0 +1,47 @@
+{
+  "project": "eosphoros-ai/DB-GPT",
+  "key": "dbgpt",
+  "app_commit": "a9caaccc670c018edd6649aa55570ec32f229cc3",
+  "matrixone_commit": "409d8c483f5d87436f689ce39e4c296b69e0f09b",
+  "source_checkout": "dbgpt",
+  "workload": "写入会话历史并查询",
+  "upstream": "https://github.com/eosphoros-ai/DB-GPT/tree/a9caaccc670c018edd6649aa55570ec32f229cc3",
+  "adaptation": "patches/dbgpt.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "packages/dbgpt-app/src/dbgpt_app/base.py",
+    "packages/dbgpt-core/src/dbgpt/storage/chat_history/chat_history_db.py",
+    "packages/dbgpt-core/src/dbgpt/storage/chat_history/migrations/matrixone_history_text.sql",
+    "packages/dbgpt-ext/src/dbgpt_ext/datasource/rdbms/conn_matrixone.py",
+    "packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connector_manager.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "dbgpt-venv",
+      "arguments": [
+        "dbgpt",
+        "sweep_dbgpt_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "dbgpt-venv",
+      "arguments": [
+        "dbgpt",
+        "sweep_capacity_dbgpt_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_dbgpt.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "dbgpt",
+        "case_dbgpt_<unique>"
+      ]
+    }
+  }
+}

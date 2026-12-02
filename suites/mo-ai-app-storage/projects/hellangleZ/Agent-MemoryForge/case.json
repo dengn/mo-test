@@ -1,0 +1,47 @@
+{
+  "project": "hellangleZ/Agent-MemoryForge",
+  "key": "memoryforge",
+  "app_commit": "a582a70394138acc4a19e642ed8c070faf1bfb2e",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "memoryforge",
+  "workload": "记录令牌用量并查询月度统计",
+  "upstream": "https://github.com/hellangleZ/Agent-MemoryForge/tree/a582a70394138acc4a19e642ed8c070faf1bfb2e",
+  "adaptation": "patches/memoryforge.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "agent_runtime/product/gateway/portal_helpers.py",
+    "agent_runtime/product/matrixone_usage.py",
+    "agent_runtime/product/usage_store.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "memoryforge-venv",
+      "overrides": "history/runs/59f16e8fd4fdca959b4fd391709aed3fd0fdf1def9cbb20bffdd35178f9f232b.json",
+      "arguments": [
+        "memoryforge",
+        "sweep_memoryforge_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "memoryforge-venv",
+      "overrides": "history/runs/7251415a1228acac852eda85bc77fb5c2dce7688b081a2e697065d55f4766bd4.json",
+      "arguments": [
+        "memoryforge",
+        "sweep_capacity_memoryforge_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_memoryforge.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "memoryforge",
+        "case_memoryforge_<unique>"
+      ]
+    }
+  }
+}

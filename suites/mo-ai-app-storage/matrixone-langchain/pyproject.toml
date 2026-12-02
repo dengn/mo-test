@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrixone-campaign-langchain"
+version = "0.1.0"
+dependencies = ["langchain-core", "SQLAlchemy>=2", "pymysql"]
+
+[tool.setuptools]
+py-modules = ["matrixone_langchain_store"]

@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superduper_sql"
+readme = "README.md"
+description = """
+`superduper_sql` is a plugin for SQL databases that allows you to use these databases as databackends for Superduper.
+
+Superduper supports SQL databases via the ibis-project and SQLAlchemy. With superduper, queries may be built in a similar way to the ibis API, with additional support for complex data-types and vector-searches.
+"""
+license = {file = "LICENSE"}
+maintainers = [{name = "superduper.io, Inc.", email = "opensource@superduper.io"}]
+keywords = [
+    "databases",
+    "mongodb",
+    "data-science",
+    "machine-learning",
+    "mlops",
+    "vector-database",
+    "ai",
+]
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+  "ibis-framework[sqlite]==10.4.0",
+  "click",
+  'pandas',
+  "sqlalchemy>=1.4.0",
+]
+
+[project.optional-dependencies]
+matrixone = ["ibis-framework[mysql]==10.4.0", "PyMySQL>=1.1"]
+test = [
+    # Annotation plugin dependencies will be installed in CI
+]
+
+[project.urls]
+homepage = "https://superduper.io"
+documentation = "https://docs.superduper.io/docs/intro"
+source = "https://github.com/superduper-io/superduper"
+
+[tool.setuptools.packages.find]
+include = ["superduper_sql*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "superduper_sql.__version__"}
+
+[tool.black]
+skip-string-normalization = true
+target-version = ["py38"]
+
+[tool.mypy]
+ignore_missing_imports = true
+no_implicit_optional = true
+warn_unused_ignores = true
+disable_error_code = ["has-type", "attr-defined", "assignment", "misc", "override", "call-arg"]
+
+[tool.pytest.ini_options]
+addopts = "-W ignore"
+
+[tool.ruff.lint]
+extend-select = [
+    "I", # Missing required import (auto-fixable)
+    "F", # PyFlakes
+    #"W", # PyCode Warning
+    "E", # PyCode Error
+    #"N", # pep8-naming
+    "D", # pydocstyle
+]
+ignore = [
+  "D100", # Missing docstring in public module
+  "D104", # Missing docstring in public package
+  "D107", # Missing docstring in __init__
+  "D105", # Missing docstring in magic method
+  "D203", # 1 blank line required before class docstring
+  "D212", # Multi-line docstring summary should start at the first line
+  "D213", # Multi-line docstring summary should start at the second line
+  "D401",
+  "E402",
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"test/**" = ["D"]
+"plugin_test/**" = ["D"]

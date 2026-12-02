@@ -1,0 +1,10 @@
+[package]
+name = "matrixone-openfang-trial"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+
+[dependencies]
+openfang-memory = { path = "../sources/openfang/crates/openfang-memory", default-features = false, features = ["matrixone-kv"] }
+openfang-types = { path = "../sources/openfang/crates/openfang-types" }
+serde_json = "1"

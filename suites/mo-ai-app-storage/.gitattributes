@@ -1,0 +1,11 @@
+# Preserve original bytes for artifact and workload source checksums.
+* -text
+bench/** -whitespace
+campaign-tools/** -whitespace
+history/files/** -whitespace
+projects/**/source/** -whitespace
+projects/**/licenses/** -whitespace
+patches/** -whitespace
+results/** -whitespace
+matrixone-sqlalchemy/** -whitespace
+matrixone-langchain/** -whitespace

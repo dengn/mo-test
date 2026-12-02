@@ -1,0 +1,44 @@
+{
+  "project": "agno-agi/agno",
+  "key": "agno",
+  "app_commit": "d49502244838dae5c80ab367e4649b0c798cad2e",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "agno",
+  "workload": "写入和检索 Agent 会话",
+  "upstream": "https://github.com/agno-agi/agno/tree/d49502244838dae5c80ab367e4649b0c798cad2e",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "agno-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "agno",
+        "sweep_agno_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "agno-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "agno",
+        "sweep_capacity_agno_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/agno_trial.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "Agno"
+      ]
+    }
+  }
+}

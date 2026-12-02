@@ -1,0 +1,45 @@
+{
+  "project": "The-Vibe-Company/quivr",
+  "key": "quivr",
+  "app_commit": "1a728ccea47fc138774e1afd70081d0978c5d727",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "quivr",
+  "workload": "检索配置搜索试验",
+  "upstream": "https://github.com/The-Vibe-Company/quivr/tree/1a728ccea47fc138774e1afd70081d0978c5d727",
+  "adaptation": "patches/quivr.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "scripts/eval/search_campaign.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "quivr-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "quivr",
+        "sweep_quivr_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "quivr-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "quivr",
+        "sweep_capacity_quivr_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_quivr.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "quivr",
+        "case_quivr_<unique>"
+      ]
+    }
+  }
+}
