@@ -1,0 +1,27 @@
+{
+  "project": "LibreChat-AI/LibreChat",
+  "application_commit": "b59574c6a65270b08475bd3abaa23d1dcabb312d",
+  "package_manager": "bun",
+  "lockfile": "bun.lock",
+  "changed_manifest": "packages/data-schemas/package.json",
+  "primary_lock_sha256": "d6c89cdd66e4be77da09a359715213ce3662d247dad1054a8e35eeb14e2e09f7",
+  "managed_files": 10,
+  "version": "1.4.5",
+  "declared": {
+    "mysql2": "^3.15.0"
+  },
+  "original_frozen_exit": 1,
+  "original_frozen_message": "bun install v1.4.5 (a7733435c)\nerror: lockfile had changes, but lockfile is frozen\nnote: dependencies in package.json changed since bun.lock was saved: mysql2 was added in packages/data-schemas\nnote: try re-running without --frozen-lockfile and commit the updated lockfile\n",
+  "resolve_exit": 0,
+  "resolve_message": "bun install v1.4.5 (a7733435c)\n\nSaved bun.lock (2796 packages) [60.00ms]\nSaved lockfile\n",
+  "frozen_workspace_lock_exit": 0,
+  "frozen_message": "bun install v1.4.5 (a7733435c)\n",
+  "resolved_database_dependency": [
+    "mysql2@3.26.0"
+  ],
+  "check_scope": "Native package manager resolved complete workspace metadata and checked its lock with frozen offline flags and lifecycle scripts disabled.",
+  "result_lock_sha256": "d3b67d79d547796f098547690ac097841c42c20834cb0f761737159c9b9a1808",
+  "companion_patch": "librechat-bun-lock.patch",
+  "companion_patch_sha256": "635a9d87b76adc4a612cc50ec25b2d251fc3e0f8fee9bc5fb4c88e779bdf59b1",
+  "patch_replay_matches": true
+}

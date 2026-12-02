@@ -1,0 +1,49 @@
+{
+  "project": "RightNow-AI/openfang",
+  "key": "openfang",
+  "app_commit": "acf2587e46be174c10200489c9a2d23a39a98aeb",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "openfang",
+  "workload": "Agent 内存键值接口",
+  "upstream": "https://github.com/RightNow-AI/openfang/tree/acf2587e46be174c10200489c9a2d23a39a98aeb",
+  "adaptation": "patches/openfang.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "crates/openfang-memory/Cargo.toml",
+    "crates/openfang-memory/src/lib.rs",
+    "crates/openfang-memory/src/matrixone_kv.rs",
+    "crates/openfang-memory/src/structured.rs",
+    "crates/openfang-memory/src/substrate.rs"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "openfang-venv",
+      "overrides": "history/runs/d5fb1e4ca8d42b22eb1009322686e158a1765f5bdfe0a166bd14759852ff99ce.json",
+      "arguments": [
+        "openfang",
+        "sweep_openfang_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "openfang-venv",
+      "overrides": "history/runs/3e79b6dd3a1a8f38a77dc0fdf505a09f1fb19d696a7fb76042ffdb3f96f8aeb9.json",
+      "arguments": [
+        "openfang",
+        "sweep_capacity_openfang_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_openfang.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "openfang",
+        "case_openfang_<unique>"
+      ]
+    }
+  }
+}

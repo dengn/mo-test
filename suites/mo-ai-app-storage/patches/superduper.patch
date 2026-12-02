@@ -1,0 +1,73 @@
+diff --git a/plugins/sql/pyproject.toml b/plugins/sql/pyproject.toml
+index 0e040e1..fb3f7d8 100644
+--- a/plugins/sql/pyproject.toml
++++ b/plugins/sql/pyproject.toml
+@@ -31,6 +31,7 @@ dependencies = [
+ ]
+ 
+ [project.optional-dependencies]
++matrixone = ["ibis-framework[mysql]==10.4.0", "PyMySQL>=1.1"]
+ test = [
+     # Annotation plugin dependencies will be installed in CI
+ ]
+diff --git a/plugins/sql/superduper_sql/data_backend.py b/plugins/sql/superduper_sql/data_backend.py
+index 794612f..94cbe56 100644
+--- a/plugins/sql/superduper_sql/data_backend.py
++++ b/plugins/sql/superduper_sql/data_backend.py
+@@ -46,7 +46,8 @@ class ThreadLocalConnectionManager:
+         """Create a new connection specifically for this thread."""
+         name = self.uri.split("//")[0]
+         in_memory = False
+-        ibis_conn = ibis.connect(self.uri)
++        uri = self.uri.replace("matrixone://", "mysql://", 1) if self.flavour == "matrixone" else self.uri
++        ibis_conn = ibis.connect(uri)
+         return ibis_conn, name, in_memory
+ 
+     @contextmanager
+@@ -171,7 +172,10 @@ class IbisDataBackend(BaseDataBackend):
+             t = conn.create_table(table_name, schema=schema)
+ 
+             all_tables = conn.list_tables()
+-            if table_name in all_tables:
++            if table_name in all_tables or (
++                self.connection_manager.flavour == "matrixone"
++                and table_name.lower() in {name.lower() for name in all_tables}
++            ):
+                 return t
+             else:
+                 logging.warn(
+@@ -423,6 +427,9 @@ class SQLDatabackend(IbisDataBackend):
+             raise exceptions.NotFound("Table", table)
+ 
+     def _create_sqlalchemy_engine(self):
++        if self.connection_manager.flavour == "matrixone":
++            self.alchemy_engine = create_engine(self.uri.replace("matrixone://", "mysql+pymysql://", 1), pool_pre_ping=True)
++            return
+         with self.connection_manager.get_connection() as conn:
+             self.alchemy_engine = create_engine(self.uri, creator=lambda: conn.con)
+             if not self._test_engine():
+diff --git a/superduper/base/build.py b/superduper/base/build.py
+index e744e4a..c6acfc6 100644
+--- a/superduper/base/build.py
++++ b/superduper/base/build.py
+@@ -61,6 +61,7 @@ class _DataBackendLoader(_Loader):
+         r'^duckdb://': ('sql', 'base'),
+         r'^mssql://': ('sql', 'base'),
+         r'^mysql://': ('sql', 'base'),
++        r'^matrixone://': ('sql', 'matrixone'),
+         r'^redis://': ('redis', 'base'),
+         r'^inmemory://': ('inmemory', 'base'),
+     }
+diff --git a/superduper/misc/schema.py b/superduper/misc/schema.py
+index 8e83177..927dfb7 100644
+--- a/superduper/misc/schema.py
++++ b/superduper/misc/schema.py
+@@ -407,7 +407,7 @@ def gather_mro_globals(cls):
+ 
+ def _evaluate_forward_ref(ref: ForwardRef, globalns: dict, localns: dict = None):
+     # Call ref._evaluate(...) with the correct signature depending on Python version.
+-    return ref._evaluate(globalns, localns or {}, set())  # type: ignore[arg-type]
++    return ref._evaluate(globalns, localns or {}, recursive_guard=set())  # type: ignore[arg-type]
+ 
+ 
+ def _safe_resolve_annotation(raw_annotation: Any, globalns: dict) -> Any:

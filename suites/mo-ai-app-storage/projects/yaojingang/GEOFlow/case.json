@@ -1,0 +1,43 @@
+{
+  "project": "yaojingang/GEOFlow",
+  "key": "geoflow",
+  "app_commit": "6976eec849cc8be7829f15723c600b111552d99c",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "geoflow",
+  "workload": "Laravel AI 对话仓库",
+  "upstream": "https://github.com/yaojingang/GEOFlow/tree/6976eec849cc8be7829f15723c600b111552d99c",
+  "adaptation": "patches/geoflow.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    ".env.matrixone.example"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/6e0d1231a7f86d4aacb9e2376fa9513f3822e2729388866c1d02eba317b98a4f.json",
+      "arguments": [
+        "geoflow",
+        "sweep_geoflow_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/b91c2a40c8db49c9c4aacb06b9cb4be98f776a5342b164f6fd37cf171a1463f4.json",
+      "arguments": [
+        "geoflow",
+        "sweep_capacity_geoflow_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_geoflow.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "geoflow",
+        "case_geoflow_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "project": "OpenSPG/KAG",
+  "key": "kag",
+  "app_commit": "e162ce1884ae9f5d7357091f18be9d2d722c5834",
+  "matrixone_commit": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+  "source_checkout": "kag",
+  "workload": "写入和恢复图任务检查点",
+  "upstream": "https://github.com/OpenSPG/KAG/tree/e162ce1884ae9f5d7357091f18be9d2d722c5834",
+  "adaptation": "patches/kag.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "kag/common/checkpointer/__init__.py",
+    "kag/common/checkpointer/matrixone_checkpointer.py",
+    "setup.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "kag-venv",
+      "overrides": "history/runs/4f76bbb8a253841c8cd61312e5fd22a61902cd9cc7a1103c5c2d1e7533d9e36c.json",
+      "arguments": [
+        "kag",
+        "sweep_kag_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "kag-venv",
+      "overrides": "history/runs/4f76bbb8a253841c8cd61312e5fd22a61902cd9cc7a1103c5c2d1e7533d9e36c.json",
+      "arguments": [
+        "kag",
+        "sweep_capacity_kag_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_kag.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "kag",
+        "case_kag_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "project": "HKUDS/LightRAG",
+  "key": "lightrag",
+  "app_commit": "ad60c1fe12a2cbb7a3e1a812d3194901600b066d",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "lightrag",
+  "workload": "写入向量，按 ID 查询并核对种子向量的近邻",
+  "upstream": "https://github.com/HKUDS/LightRAG/tree/ad60c1fe12a2cbb7a3e1a812d3194901600b066d",
+  "adaptation": "patches/LightRAG.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "lightrag/kg/__init__.py",
+    "lightrag/kg/matrixone_vector_impl.py",
+    "pyproject.toml"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "rag-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "lightrag",
+        "sweep_lightrag_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "rag-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "lightrag",
+        "sweep_capacity_lightrag_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/lightrag_vectors.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "LightRAG"
+      ]
+    }
+  }
+}

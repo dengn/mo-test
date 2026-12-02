@@ -1,0 +1,46 @@
+{
+  "project": "Bino5150/lumina",
+  "key": "lumina",
+  "app_commit": "ee1d95394e6151efa8293a8dbede0f19dc050a64",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "lumina",
+  "workload": "写入和查询幂等记录",
+  "upstream": "https://github.com/Bino5150/lumina/tree/ee1d95394e6151efa8293a8dbede0f19dc050a64",
+  "adaptation": "patches/lumina.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "core/idempotency.py",
+    "core/matrixone_idempotency.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "lumina-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "lumina",
+        "sweep_lumina_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "lumina-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "lumina",
+        "sweep_capacity_lumina_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_lumina.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "lumina",
+        "case_lumina_<unique>"
+      ]
+    }
+  }
+}

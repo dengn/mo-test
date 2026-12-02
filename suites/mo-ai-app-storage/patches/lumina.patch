@@ -1,0 +1,86 @@
+diff --git a/core/idempotency.py b/core/idempotency.py
+index 81c7f70..f2ea9ad 100644
+--- a/core/idempotency.py
++++ b/core/idempotency.py
+@@ -40,6 +40,9 @@ def check(request_id: str, ttl_hours: float = 24):
+     text (e.g. a daily notification) forever after the first success. A
+     stale row isn't deleted here — record() on the next successful call
+     REPLACEs it and refreshes created_at naturally."""
++    if url := os.getenv("LUMINA_MATRIXONE_LEDGER_URL"):
++        from core import matrixone_idempotency
++        return matrixone_idempotency.check(url, request_id, ttl_hours)
+     from core.db import connect
+     from datetime import datetime, timedelta, timezone
+     _init_db()
+@@ -64,6 +67,9 @@ def check(request_id: str, ttl_hours: float = 24):
+ 
+ def record(request_id: str, result: str):
+     """Store a successful result so a retry short-circuits instead of re-sending."""
++    if url := os.getenv("LUMINA_MATRIXONE_LEDGER_URL"):
++        from core import matrixone_idempotency
++        return matrixone_idempotency.record(url, request_id, result)
+     from core.db import connect
+     _init_db()
+     conn = connect(path=LEDGER_PATH, row_factory=False, foreign_keys=False)
+@@ -89,6 +95,9 @@ def claim(request_id: str, ttl_hours: float = 24) -> bool:
+     A stale row from a previous claim() call under a shorter ttl_hours is
+     pruned first, so it can never block a legitimate new claim under a
+     longer one."""
++    if url := os.getenv("LUMINA_MATRIXONE_LEDGER_URL"):
++        from core import matrixone_idempotency
++        return matrixone_idempotency.claim(url, request_id, ttl_hours)
+     from core.db import connect
+     from datetime import datetime, timedelta, timezone
+     _init_db()
+@@ -116,6 +125,9 @@ def release(request_id: str) -> None:
+     effect, so request_id's authority survives for a genuinely later,
+     distinct attempt instead of being permanently and wrongly spent. Safe
+     to call whether or not request_id was ever actually claimed."""
++    if url := os.getenv("LUMINA_MATRIXONE_LEDGER_URL"):
++        from core import matrixone_idempotency
++        return matrixone_idempotency.release(url, request_id)
+     from core.db import connect
+     _init_db()
+     conn = connect(path=LEDGER_PATH, row_factory=False, foreign_keys=False)
+diff --git a/core/matrixone_idempotency.py b/core/matrixone_idempotency.py
+new file mode 100644
+index 0000000..899871b
+--- /dev/null
++++ b/core/matrixone_idempotency.py
+@@ -0,0 +1,36 @@
++"""MatrixOne backend for the idempotency ledger used by Lumina's local tools."""
++from datetime import datetime,timedelta,timezone
++from functools import lru_cache
++
++from sqlalchemy import create_engine
++
++@lru_cache(maxsize=4)
++def engine(url):
++    db=create_engine(url,pool_pre_ping=True)
++    with db.begin() as conn:
++        if "matrixone" not in conn.exec_driver_sql("SELECT VERSION()").scalar_one().lower():
++            raise ValueError("Expected a MatrixOne ledger")
++        conn.exec_driver_sql("CREATE TABLE IF NOT EXISTS ledger (request_id VARCHAR(255) PRIMARY KEY,result LONGTEXT NOT NULL,created_at DATETIME(6) NOT NULL)")
++    return db
++
++def now():
++    return datetime.now(timezone.utc).replace(tzinfo=None)
++
++def check(url,key,ttl_hours):
++    with engine(url).connect() as conn:
++        return conn.exec_driver_sql("SELECT result FROM ledger WHERE request_id=%s AND created_at>=%s",(key,now()-timedelta(hours=ttl_hours))).scalar_one_or_none()
++
++def record(url,key,result):
++    with engine(url).begin() as conn:
++        conn.exec_driver_sql("INSERT INTO ledger VALUES(%s,%s,%s) ON DUPLICATE KEY UPDATE result=VALUES(result),created_at=VALUES(created_at)",(key,result,now()))
++
++def claim(url,key,ttl_hours):
++    with engine(url).begin() as conn:
++        timestamp=now()
++        conn.exec_driver_sql("DELETE FROM ledger WHERE request_id=%s AND created_at<=%s",(key,timestamp-timedelta(hours=ttl_hours)))
++        inserted=conn.exec_driver_sql("INSERT IGNORE INTO ledger VALUES(%s,%s,%s)",(key,"claimed",timestamp))
++        return inserted.rowcount==1
++
++def release(url,key):
++    with engine(url).begin() as conn:
++        conn.exec_driver_sql("DELETE FROM ledger WHERE request_id=%s",(key,))

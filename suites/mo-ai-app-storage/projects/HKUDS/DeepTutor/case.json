@@ -1,0 +1,42 @@
+{
+  "project": "HKUDS/DeepTutor",
+  "key": "deeptutor",
+  "app_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "matrixone_commit": "15fb4995fa6884f8706fe8cb95beee60c5091377",
+  "source_checkout": "deeptutor",
+  "workload": "记录章节学习奖励并查询",
+  "upstream": "https://github.com/HKUDS/DeepTutor/tree/122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "adaptation": "patches/deeptutor.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "deeptutor/services/session/matrixone_rewards.py",
+    "deeptutor/services/session/sqlite_store.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "deeptutor",
+        "sweep_deeptutor_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "deeptutor",
+        "sweep_capacity_deeptutor_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_deeptutor.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "deeptutor",
+        "case_deeptutor_<unique>"
+      ]
+    }
+  }
+}

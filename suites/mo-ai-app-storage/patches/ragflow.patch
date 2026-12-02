@@ -1,0 +1,31 @@
+diff --git a/internal/dao/chat_session_test.go b/internal/dao/chat_session_test.go
+index 553557b..3ceeab3 100644
+--- a/internal/dao/chat_session_test.go
++++ b/internal/dao/chat_session_test.go
+@@ -17,8 +17,11 @@
+ package dao
+ 
+ import (
++	"crypto/sha256"
+ 	"encoding/json"
+ 	"errors"
++	"fmt"
++	"os"
+ 	"testing"
+ 	"time"
+ 
+@@ -31,7 +34,13 @@ import (
+ func setupChatSessionDAOTestDB(t *testing.T) *gorm.DB {
+ 	t.Helper()
+ 
+-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{
++	var dialect gorm.Dialector = sqlite.Open(":memory:")
++	if prefix := os.Getenv("RAGFLOW_MATRIXONE_TEST_PREFIX"); prefix != "" {
++		digest := sha256.Sum256([]byte(t.Name()))
++		name := fmt.Sprintf("%s_%x", prefix, digest[:6])
++		dialect = newMigrationAwareDialector("root:111@tcp(127.0.0.1:16001)/" + name + "?parseTime=true&charset=utf8mb4")
++	}
++	db, err := gorm.Open(dialect, &gorm.Config{
+ 		TranslateError: true,
+ 	})
+ 	if err != nil {

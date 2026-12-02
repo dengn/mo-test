@@ -1,0 +1,39 @@
+{
+  "project": "alfredfrancis/ai-chatbot-framework",
+  "key": "aichat",
+  "app_commit": "29ee8ce275a2d277a78a7dac7d7cb92c7ccecc8f",
+  "matrixone_commit": "15fb4995fa6884f8706fe8cb95beee60c5091377",
+  "source_checkout": "ai-chatbot",
+  "workload": "应用配置和项目记录",
+  "upstream": "https://github.com/alfredfrancis/ai-chatbot-framework/tree/29ee8ce275a2d277a78a7dac7d7cb92c7ccecc8f",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "aichat",
+        "sweep_aichat_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "aichat",
+        "sweep_capacity_aichat_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_aichat.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "aichat",
+        "case_aichat_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,276 @@
+diff --git a/backend/requirements.txt b/backend/requirements.txt
+index fade7e3..960038c 100644
+--- a/backend/requirements.txt
++++ b/backend/requirements.txt
+@@ -65,3 +65,5 @@ chardet==7.6.0
+ python-multipart==0.0.32
+ requests==2.34.2
+ PyJWT[crypto]==2.15.1
++SQLAlchemy>=2.0,<3
++PyMySQL>=1.1,<2
+diff --git a/backend/src/QA_integration.py b/backend/src/QA_integration.py
+index 2ba178d..efcfe73 100644
+--- a/backend/src/QA_integration.py
++++ b/backend/src/QA_integration.py
+@@ -1,4 +1,4 @@
+-import hashlib
++from src.chat_history import get_chat_history, clear_chat_history, get_user_session_id, create_neo4j_chat_message_history
+ import json
+ import time
+ import logging
+@@ -8,7 +8,7 @@ from datetime import datetime
+ from typing import Any
+ from dotenv import load_dotenv
+ 
+-from langchain_neo4j import Neo4jVector, Neo4jChatMessageHistory, GraphCypherQAChain
++from langchain_neo4j import Neo4jVector, GraphCypherQAChain
+ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+ from langchain_core.output_parsers import StrOutputParser
+ from langchain_core.runnables import RunnableBranch
+@@ -80,52 +80,7 @@ def get_total_tokens(ai_response, llm):
+ 
+     return total_tokens
+ 
+-def get_chat_history(graph, email, uri):
+-    """
+-    Retrieves the persisted chat history for the requesting user's fixed session.
+-    """
+-    try:
+-        session_id = get_user_session_id(email, uri)
+-        print(f"session Id {session_id} to get chat history")
+-        history = create_neo4j_chat_message_history(graph, session_id, email, uri)
+-        messages = [
+-            {"role": message.type, "content": message.content}
+-            for message in history.messages
+-        ]
+-        return {
+-            "session_id": session_id,
+-            "messages": messages,
+-            "user": "chatbot"
+-        }
+-
+-    except Exception as e:
+-        logging.error(f"Error retrieving chat history: {e}")
+-        return {
+-            "session_id": "",
+-            "messages": [],
+-            "user": "chatbot"
+-        }
+ 
+-def clear_chat_history(graph, email, uri):
+-    session_id = get_user_session_id(email, uri)
+-    print(f"session Id from DB {session_id}")
+-    try:
+-        history = create_neo4j_chat_message_history(graph, session_id, email, uri)
+-        history.clear()
+-
+-        return {
+-            "session_id": session_id,
+-            "message": "The chat history has been cleared.",
+-            "user": "chatbot"
+-        }
+-
+-    except Exception as e:
+-        logging.error(f"Error clearing chat history for session {session_id}: {e}")
+-        return {
+-            "session_id": session_id,
+-            "message": "Failed to clear chat history.",
+-            "user": "chatbot"
+-        }
+ 
+ def get_sources_and_chunks(sources_used, docs):
+     chunkdetails_list = []
+@@ -656,43 +611,7 @@ def process_graph_response(model, graph, question, messages, history, session_id
+             "user": "chatbot"
+         }
+ 
+-def get_user_session_id(email, uri):
+-    """
+-    Returns a chat session ID that is fixed for a given user, identified by
+-    email (when available) or db_url, so each user has exactly one session.
+-    """
+-    normalized_email = (email or "").strip().lower() or None
+-    normalized_db_url = (uri or "").strip() or None
+-    identity = normalized_email or normalized_db_url
+-    if not identity:
+-        raise ValueError("Either email or db_url must be provided to determine a session ID.")
+-    return hashlib.md5(identity.encode()).hexdigest()
+-
+-def create_neo4j_chat_message_history(graph, session_id, email=None, uri=None):
+-    """
+-    Creates and returns a Neo4jChatMessageHistory instance backed by the
+-    user's own graph database, associated with the requesting user.
+-    """
+-    try:
+-        history = Neo4jChatMessageHistory(graph=graph, session_id=session_id)
+-
+-        normalized_email = (email or "").strip().lower() or None
+-        normalized_db_url = (uri or "").strip() or None
+-        match_label, match_value = ("email", normalized_email) if normalized_email else ("db_url", normalized_db_url)
+-        graph.query(
+-            f"""
+-            MATCH (s:Session {{id: $session_id}})
+-            MERGE (u:User {{{match_label}: $match_value}})
+-            MERGE (u)-[:HAS_SESSION]->(s)
+-            """,
+-            {"session_id": session_id, "match_value": match_value}
+-        )
+-
+-        return history
+ 
+-    except Exception as e:
+-        logging.error(f"Error creating Neo4jChatMessageHistory: {e}")
+-        raise
+ 
+ def get_chat_mode_settings(mode,settings_map=CHAT_MODE_CONFIG_MAP):
+     default_settings = settings_map[CHAT_DEFAULT_MODE]
+diff --git a/backend/src/chat_history.py b/backend/src/chat_history.py
+new file mode 100644
+index 0000000..016c213
+--- /dev/null
++++ b/backend/src/chat_history.py
+@@ -0,0 +1,95 @@
++import hashlib
++import logging
++import os
++from langchain_neo4j import Neo4jChatMessageHistory
++
++def get_chat_history(graph, email, uri):
++    """
++    Retrieves the persisted chat history for the requesting user's fixed session.
++    """
++    try:
++        session_id = get_user_session_id(email, uri)
++        print(f"session Id {session_id} to get chat history")
++        history = create_neo4j_chat_message_history(graph, session_id, email, uri)
++        messages = [
++            {"role": message.type, "content": message.content}
++            for message in history.messages
++        ]
++        return {
++            "session_id": session_id,
++            "messages": messages,
++            "user": "chatbot"
++        }
++
++    except Exception as e:
++        logging.error(f"Error retrieving chat history: {e}")
++        return {
++            "session_id": "",
++            "messages": [],
++            "user": "chatbot"
++        }
++
++
++def clear_chat_history(graph, email, uri):
++    session_id = get_user_session_id(email, uri)
++    print(f"session Id from DB {session_id}")
++    try:
++        history = create_neo4j_chat_message_history(graph, session_id, email, uri)
++        history.clear()
++
++        return {
++            "session_id": session_id,
++            "message": "The chat history has been cleared.",
++            "user": "chatbot"
++        }
++
++    except Exception as e:
++        logging.error(f"Error clearing chat history for session {session_id}: {e}")
++        return {
++            "session_id": session_id,
++            "message": "Failed to clear chat history.",
++            "user": "chatbot"
++        }
++
++
++def get_user_session_id(email, uri):
++    """
++    Returns a chat session ID that is fixed for a given user, identified by
++    email (when available) or db_url, so each user has exactly one session.
++    """
++    normalized_email = (email or "").strip().lower() or None
++    normalized_db_url = (uri or "").strip() or None
++    identity = normalized_email or normalized_db_url
++    if not identity:
++        raise ValueError("Either email or db_url must be provided to determine a session ID.")
++    return hashlib.md5(identity.encode()).hexdigest()
++
++
++def create_neo4j_chat_message_history(graph, session_id, email=None, uri=None):
++    """
++    Creates and returns a Neo4jChatMessageHistory instance backed by the
++    user's own graph database, associated with the requesting user.
++    """
++    try:
++        if url := os.environ.get("GRAPH_BUILDER_MATRIXONE_HISTORY_URL"):
++            from src.matrixone_chat_history import MatrixOneChatHistory
++            return MatrixOneChatHistory(url, (uri or "").strip(), getattr(graph, "_database", "neo4j"), session_id)
++        history = Neo4jChatMessageHistory(graph=graph, session_id=session_id)
++
++        normalized_email = (email or "").strip().lower() or None
++        normalized_db_url = (uri or "").strip() or None
++        match_label, match_value = ("email", normalized_email) if normalized_email else ("db_url", normalized_db_url)
++        graph.query(
++            f"""
++            MATCH (s:Session {{id: $session_id}})
++            MERGE (u:User {{{match_label}: $match_value}})
++            MERGE (u)-[:HAS_SESSION]->(s)
++            """,
++            {"session_id": session_id, "match_value": match_value}
++        )
++
++        return history
++
++    except Exception as e:
++        logging.error(f"Error creating Neo4jChatMessageHistory: {e}")
++        raise
+diff --git a/backend/src/matrixone_chat_history.py b/backend/src/matrixone_chat_history.py
+new file mode 100644
+index 0000000..5da8693
+--- /dev/null
++++ b/backend/src/matrixone_chat_history.py
+@@ -0,0 +1,43 @@
++"""Relational storage for the chat window returned by the graph builder's QA API."""
++import hashlib
++import json
++from functools import lru_cache
++
++from langchain_core.chat_history import BaseChatMessageHistory
++from langchain_core.messages import messages_from_dict
++from sqlalchemy import create_engine, text
++
++@lru_cache(maxsize=4)
++def history_engine(url):
++    engine = create_engine(url, pool_pre_ping=True)
++    with engine.begin() as db:
++        db.exec_driver_sql("""CREATE TABLE IF NOT EXISTS graph_builder_chat_messages (
++            sequence_id BIGINT AUTO_INCREMENT PRIMARY KEY, scope_id CHAR(64) NOT NULL,
++            session_id VARCHAR(64) NOT NULL, role VARCHAR(32) NOT NULL, content LONGTEXT NOT NULL,
++            INDEX chat_tail(scope_id,session_id,sequence_id))""")
++    return engine
++
++class MatrixOneChatHistory(BaseChatMessageHistory):
++    def __init__(self, url, graph_uri, database, session_id):
++        self.engine = history_engine(url)
++        self.scope = hashlib.sha256(json.dumps([graph_uri, database]).encode()).hexdigest()
++        self.params = {"scope": self.scope, "session": session_id}
++
++    @property
++    def messages(self):
++        # Neo4jChatMessageHistory's default window traverses up to six NEXT edges.
++        with self.engine.connect() as db:
++            rows = db.execute(text("""SELECT role,content FROM graph_builder_chat_messages
++                WHERE scope_id=:scope AND session_id=:session ORDER BY sequence_id DESC LIMIT 7"""), self.params).all()
++        return messages_from_dict([{"type": role, "data": {"content": json.loads(content)}}
++                                   for role, content in reversed(rows)])
++
++    def add_message(self, message):
++        with self.engine.begin() as db:
++            db.execute(text("""INSERT INTO graph_builder_chat_messages(scope_id,session_id,role,content)
++                VALUES(:scope,:session,:role,:content)"""), {**self.params,"role":message.type,
++                "content":json.dumps(message.content, ensure_ascii=False)})
++
++    def clear(self):
++        with self.engine.begin() as db:
++            db.execute(text("DELETE FROM graph_builder_chat_messages WHERE scope_id=:scope AND session_id=:session"), self.params)

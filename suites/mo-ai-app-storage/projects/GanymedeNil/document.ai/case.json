@@ -1,0 +1,45 @@
+{
+  "project": "GanymedeNil/document.ai",
+  "key": "documentai",
+  "app_commit": "265cb9f82eacfc30f31dfbb0aaa009805846fa35",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "documentai",
+  "workload": "首次查询并再次检查限流，重复查询也更新计数",
+  "upstream": "https://github.com/GanymedeNil/document.ai/tree/265cb9f82eacfc30f31dfbb0aaa009805846fa35",
+  "adaptation": "patches/documentai.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "eaer/api/matrixone_counter.py",
+    "eaer/api/ratelimit.py",
+    "pyproject.toml"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/2254332e3a61c24f8d420b7393ee937d81c4fd6988c94b70c9b110d798bef7c7.json",
+      "arguments": [
+        "documentai",
+        "sweep_documentai_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/8565b2a139c40718505ddc87c6e8f8b65b65c77199a57647583fa3f9d736955e.json",
+      "arguments": [
+        "documentai",
+        "sweep_capacity_documentai_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_documentai.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "documentai",
+        "case_documentai_<unique>"
+      ]
+    }
+  }
+}

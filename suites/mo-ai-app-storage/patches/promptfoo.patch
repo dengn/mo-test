@@ -1,0 +1,475 @@
+diff --git a/package.json b/package.json
+index f678fc5..35a9a58 100644
+--- a/package.json
++++ b/package.json
+@@ -332,6 +332,7 @@
+     "text-extensions": "^3.1.0",
+     "tsx": "^4.23.11",
+     "undici": ">=7.30.2 <8",
++    "mysql2": "^3.15.0",
+     "winston": "^3.19.0",
+     "ws": "^8.23.0",
+     "zod": "^4.6.7"
+diff --git a/site/docs/tracing.md b/site/docs/tracing.md
+index 5d70793..9ce68a2 100644
+--- a/site/docs/tracing.md
++++ b/site/docs/tracing.md
+@@ -41,6 +41,12 @@ When tracing is enabled, Promptfoo creates a separate trace for each test-case e
+ 
+ Instrumented model and agent providers add more detailed spans following [GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/). HTTP targets receive their automatic target span, and the application behind that target can add its own child spans using the propagated `traceparent`. Agent providers can distinguish an overall `invoke_agent` run from the individual model calls it contains.
+ 
++### MatrixOne trace storage
++
++Set `PROMPTFOO_TRACE_MATRIXONE_URL` to a MySQL-protocol connection URL for a dedicated MatrixOne database. Trace headers and span payloads are stored there. With Promptfoo's usual SQLite eval storage, a local journal records committed eval ID changes. The trace store applies those changes before each operation, including deletions made while the application was stopped.
++
++If eval IDs already live in the same MatrixOne database, set `PROMPTFOO_TRACE_EVALUATION_BACKEND=matrixone` and provide the parent table `evals(id VARCHAR(512) PRIMARY KEY)`. The trace store checks ownership with a foreign key. To upgrade an earlier standalone trace database, first ensure every recorded eval ID has a corresponding real parent. Use a separate trace database for each independent source of eval IDs.
++
+ ### Supported Providers
+ 
+ The following providers support automatic tracing. Model and agent providers can also include GenAI spans for the work they perform; HTTP targets record the target request and any spans emitted by the application.
+diff --git a/src/database/tables.ts b/src/database/tables.ts
+index 691b234..3f0b7b9 100644
+--- a/src/database/tables.ts
++++ b/src/database/tables.ts
+@@ -1,3 +1,4 @@
++import { ResultFailureReason } from '../types/results';
+ import { relations, sql } from 'drizzle-orm';
+ import {
+   index,
+@@ -17,7 +18,6 @@ import {
+   type Prompt,
+   type ProviderOptions,
+   type ProviderResponse,
+-  ResultFailureReason,
+   type UnifiedConfig,
+ } from '../types/index';
+ import type { Attributes } from '@opentelemetry/api';
+diff --git a/src/tracing/matrixone.ts b/src/tracing/matrixone.ts
+new file mode 100644
+index 0000000..b2dea4f
+--- /dev/null
++++ b/src/tracing/matrixone.ts
+@@ -0,0 +1,187 @@
++import { createPool, type RowDataPacket } from 'mysql2/promise';
++import { TraceEvaluationIds } from './matrixoneEvaluationIds';
++import type { SpanData } from './store';
++import type { spansTable } from '../database/tables';
++
++type TraceInput = {
++  traceId: string;
++  evaluationId: string;
++  testCaseId: string;
++  metadata?: Record<string, unknown>;
++};
++const decode = (value: unknown) => (typeof value === 'string' ? JSON.parse(value) : value);
++
++export class MatrixOneTraceRows {
++  private pool;
++  private ready: Promise<void> | undefined;
++  private readonly nativeEvaluations =
++    process.env.PROMPTFOO_TRACE_EVALUATION_BACKEND === 'matrixone';
++  private readonly evaluations = this.nativeEvaluations ? undefined : new TraceEvaluationIds();
++  constructor(url: string) {
++    this.pool = createPool(url);
++  }
++
++  private async configure() {
++    const parent = this.nativeEvaluations ? 'evals' : 'promptfoo_trace_evaluations';
++    await this.pool.query(
++      'CREATE TABLE IF NOT EXISTS promptfoo_trace_schema (id INT PRIMARY KEY, parent_table VARCHAR(64) NOT NULL)',
++    );
++    const [installed] = await this.pool.query<RowDataPacket[]>(
++      'SELECT parent_table FROM promptfoo_trace_schema WHERE id=1',
++    );
++    if (installed.length && installed[0].parent_table !== parent)
++      throw new Error('This trace schema already has a different evaluation owner');
++    if (this.evaluations) {
++      await this.pool.query(
++        'CREATE TABLE IF NOT EXISTS promptfoo_trace_evaluations (id VARCHAR(512) PRIMARY KEY)',
++      );
++    }
++    if (!installed.length) {
++      const [prior] = await this.pool.query<RowDataPacket[]>("SHOW TABLES LIKE 'traces'");
++      await this.pool.query(`CREATE TABLE IF NOT EXISTS traces (
++        trace_id VARCHAR(256) PRIMARY KEY,evaluation_id VARCHAR(512) NOT NULL,
++        test_case_id LONGTEXT NOT NULL,created_at BIGINT NOT NULL,metadata JSON,
++        INDEX trace_eval(evaluation_id),CONSTRAINT trace_evaluation_fk FOREIGN KEY(evaluation_id) REFERENCES ${parent}(id))`);
++      await this.pool.query(`CREATE TABLE IF NOT EXISTS spans (
++        trace_id VARCHAR(256) NOT NULL,span_id VARCHAR(256) NOT NULL,parent_span_id VARCHAR(256),
++        name LONGTEXT NOT NULL,start_time BIGINT NOT NULL,end_time BIGINT,attributes JSON,status_code INT,status_message LONGTEXT,
++        PRIMARY KEY(trace_id,span_id),FOREIGN KEY(trace_id) REFERENCES traces(trace_id))`);
++      if (this.evaluations) {
++        await this.evaluations.open(this.pool);
++        await this.evaluations.synchronize(this.pool);
++      }
++      if (prior.length) {
++        // An existing orphan must be resolved by supplying its actual parent before enforcing ownership.
++        const constraint = async () => {
++          const [rows] = await this.pool.query<RowDataPacket[]>('SHOW CREATE TABLE traces');
++          const ddl = String(rows[0]['Create Table']).replaceAll('`', '').toLowerCase();
++          const match = ddl.match(
++            /constraint\s+trace_evaluation_fk\s+foreign key\s*\(evaluation_id\)\s+references\s+(\w+)/,
++          );
++          if (match && match[1] !== parent)
++            throw new Error('Trace table already references a different evaluation owner');
++          return !!match;
++        };
++        if (!(await constraint())) {
++          try {
++            await this.pool.query(
++              `ALTER TABLE traces ADD CONSTRAINT trace_evaluation_fk FOREIGN KEY(evaluation_id) REFERENCES ${parent}(id)`,
++            );
++          } catch (error) {
++            if (!(await constraint())) throw error;
++          }
++        }
++        await this.pool.query('ALTER TABLE spans MODIFY COLUMN name LONGTEXT NOT NULL');
++        await this.pool.query('ALTER TABLE spans MODIFY COLUMN status_message LONGTEXT');
++        await this.pool.query('ALTER TABLE traces MODIFY COLUMN test_case_id LONGTEXT NOT NULL');
++      }
++      await this.pool.execute(
++        'INSERT INTO promptfoo_trace_schema VALUES(1,?) ON DUPLICATE KEY UPDATE id=VALUES(id)',
++        [parent],
++      );
++      const [binding] = await this.pool.query<RowDataPacket[]>(
++        'SELECT parent_table FROM promptfoo_trace_schema WHERE id=1',
++      );
++      if (binding[0].parent_table !== parent)
++        throw new Error('Concurrent trace initialization selected a different evaluation owner');
++    } else if (this.evaluations) {
++      await this.evaluations.open(this.pool);
++    }
++  }
++
++  async initialize() {
++    this.ready ??= this.configure().catch((error) => {
++      this.ready = undefined;
++      throw error;
++    });
++    await this.ready;
++    await this.evaluations?.synchronize(this.pool);
++  }
++
++  async create(trace: TraceInput) {
++    await this.initialize();
++    await this.pool.execute(
++      'INSERT INTO traces(trace_id,evaluation_id,test_case_id,created_at,metadata) VALUES(?,?,?,?,?) ON DUPLICATE KEY UPDATE trace_id=VALUES(trace_id)',
++      [
++        trace.traceId,
++        trace.evaluationId,
++        trace.testCaseId,
++        Date.now(),
++        trace.metadata ? JSON.stringify(trace.metadata) : null,
++      ],
++    );
++  }
++
++  async traces(field: 'trace_id' | 'evaluation_id', value: string) {
++    await this.initialize();
++    const [rows] = await this.pool.execute<RowDataPacket[]>(
++      'SELECT trace_id AS traceId,evaluation_id AS evaluationId,test_case_id AS testCaseId,metadata FROM traces WHERE ' +
++        field +
++        '=?',
++      [value],
++    );
++    return rows.map((r) => ({
++      traceId: String(r.traceId),
++      evaluationId: String(r.evaluationId),
++      testCaseId: String(r.testCaseId),
++      metadata: decode(r.metadata),
++    }));
++  }
++
++  async add(traceId: string, spans: SpanData[], skip: boolean) {
++    await this.initialize();
++    if (!skip && !(await this.traces('trace_id', traceId)).length)
++      return { stored: false, reason: `Trace ${traceId} not found` };
++    if (spans.length) {
++      const rows = spans.map((s) => [
++        traceId,
++        s.spanId,
++        s.parentSpanId ?? null,
++        s.name,
++        s.startTime,
++        s.endTime ?? null,
++        s.attributes ? JSON.stringify(s.attributes) : null,
++        s.statusCode ?? null,
++        s.statusMessage ?? null,
++      ]);
++      await this.pool.query(
++        'INSERT INTO spans(trace_id,span_id,parent_span_id,name,start_time,end_time,attributes,status_code,status_message) VALUES ? ON DUPLICATE KEY UPDATE span_id=VALUES(span_id)',
++        [rows],
++      );
++    }
++    return { stored: true };
++  }
++
++  async spans(traceId: string): Promise<(typeof spansTable.$inferSelect)[]> {
++    await this.initialize();
++    const [rows] = await this.pool.execute<RowDataPacket[]>(
++      'SELECT trace_id AS traceId,span_id AS spanId,parent_span_id AS parentSpanId,name,start_time AS startTime,end_time AS endTime,attributes,status_code AS statusCode,status_message AS statusMessage FROM spans WHERE trace_id=? ORDER BY start_time,span_id',
++      [traceId],
++    );
++    return rows.map((r) => ({
++      ...r,
++      id: r.spanId,
++      attributes: decode(r.attributes),
++    })) as (typeof spansTable.$inferSelect)[];
++  }
++
++  async deleteOld(retentionDays: number) {
++    await this.initialize();
++    const cutoff = Date.now() - retentionDays * 86400000;
++    const client = await this.pool.getConnection();
++    try {
++      await client.beginTransaction();
++      await client.execute(
++        'DELETE FROM spans WHERE trace_id IN (SELECT trace_id FROM traces WHERE created_at<?)',
++        [cutoff],
++      );
++      await client.execute('DELETE FROM traces WHERE created_at<?', [cutoff]);
++      await client.commit();
++    } catch (e) {
++      await client.rollback();
++      throw e;
++    } finally {
++      client.release();
++    }
++  }
++}
+diff --git a/src/tracing/matrixoneEvaluationIds.ts b/src/tracing/matrixoneEvaluationIds.ts
+new file mode 100644
+index 0000000..9fef3f2
+--- /dev/null
++++ b/src/tracing/matrixoneEvaluationIds.ts
+@@ -0,0 +1,145 @@
++import { pathToFileURL } from 'node:url';
++import type { Client } from '@libsql/client';
++import type { Pool, RowDataPacket } from 'mysql2/promise';
++import { getDbPath } from '../database/index';
++import { getEnvBool } from '../envars';
++
++const events = 'promptfoo_trace_eval_events';
++const identity = 'promptfoo_trace_eval_identity';
++
++/** Mirror only committed evaluation identities when the application's evaluation database is SQLite. */
++export class TraceEvaluationIds {
++  private local?: Client;
++  private stream = '';
++  private applied = -1;
++  private pending?: Promise<void>;
++
++  async open(pool: Pool) {
++    const { createClient } = await import('@libsql/client/node');
++    this.local ??= createClient({
++      url: getEnvBool('IS_TESTING')
++        ? 'file::memory:?cache=shared'
++        : pathToFileURL(getDbPath()).href,
++      concurrency: 1,
++    });
++    await this.local.execute('PRAGMA busy_timeout=5000');
++    const tx = await this.local.transaction('write');
++    try {
++      await tx.execute(
++        `CREATE TABLE IF NOT EXISTS ${identity}(singleton INTEGER PRIMARY KEY, stream TEXT NOT NULL)`,
++      );
++      await tx.execute(
++        `CREATE TABLE IF NOT EXISTS ${events}(seq INTEGER PRIMARY KEY AUTOINCREMENT, action TEXT NOT NULL, eval_id TEXT NOT NULL)`,
++      );
++      await tx.execute(`CREATE TRIGGER IF NOT EXISTS promptfoo_trace_eval_insert AFTER INSERT ON evals
++        BEGIN INSERT INTO ${events}(action,eval_id) VALUES('put',NEW.id); END`);
++      await tx.execute(`CREATE TRIGGER IF NOT EXISTS promptfoo_trace_eval_delete AFTER DELETE ON evals
++        BEGIN INSERT INTO ${events}(action,eval_id) VALUES('delete',OLD.id); END`);
++      await tx.execute(`CREATE TRIGGER IF NOT EXISTS promptfoo_trace_eval_update AFTER UPDATE OF id ON evals
++        WHEN OLD.id <> NEW.id BEGIN INSERT INTO ${events}(action,eval_id) VALUES('delete',OLD.id),('put',NEW.id); END`);
++      const found = await tx.execute(`SELECT stream FROM ${identity} WHERE singleton=1`);
++      if (!found.rows.length) {
++        await tx.execute(`INSERT INTO ${events}(action,eval_id) SELECT 'put',id FROM evals`);
++        await tx.execute(`INSERT INTO ${identity} VALUES(1,lower(hex(randomblob(16))))`);
++      }
++      this.stream = String(
++        (await tx.execute(`SELECT stream FROM ${identity} WHERE singleton=1`)).rows[0].stream,
++      );
++      await tx.commit();
++    } finally {
++      tx.close();
++    }
++    await pool.query(
++      'CREATE TABLE IF NOT EXISTS promptfoo_trace_eval_cursor (id INT PRIMARY KEY, source_id CHAR(32) NOT NULL, seq BIGINT NOT NULL)',
++    );
++    await pool.execute(
++      'INSERT INTO promptfoo_trace_eval_cursor VALUES(1,?,0) ON DUPLICATE KEY UPDATE id=VALUES(id)',
++      [this.stream],
++    );
++    const [rows] = await pool.query<RowDataPacket[]>(
++      'SELECT source_id,seq FROM promptfoo_trace_eval_cursor WHERE id=1',
++    );
++    if (rows[0].source_id !== this.stream)
++      throw new Error('This trace database belongs to a different Promptfoo evaluation database');
++    this.applied = Number(rows[0].seq);
++    const latest = await this.local.execute(`SELECT COALESCE(MAX(seq),0) AS seq FROM ${events}`);
++    if (Number(latest.rows[0].seq) < this.applied)
++      throw new Error('Evaluation journal predates the native trace cursor');
++  }
++
++  private async replay(pool: Pool, end: number) {
++    const connection = await pool.getConnection();
++    try {
++      while (this.applied < end) {
++        await connection.beginTransaction();
++        const [cursor] = await connection.query<RowDataPacket[]>(
++          'SELECT seq FROM promptfoo_trace_eval_cursor WHERE id=1 FOR UPDATE',
++        );
++        let seq = Number(cursor[0].seq);
++        if (seq < end) {
++          const page = await this.local!.execute({
++            sql: `SELECT seq,action,eval_id FROM ${events} WHERE seq>? AND seq<=? ORDER BY seq LIMIT 256`,
++            args: [seq, end],
++          });
++          if (!page.rows.length)
++            throw new Error('Evaluation identity journal is missing committed entries');
++          let index = 0;
++          while (index < page.rows.length) {
++            const action = page.rows[index].action;
++            const ids = new Set<string>();
++            do {
++              const event = page.rows[index++];
++              ids.add(String(event.eval_id));
++              seq = Number(event.seq);
++            } while (index < page.rows.length && page.rows[index].action === action);
++            const values = Array.from(ids);
++            if (action === 'put') {
++              const rows = values.map(() => '(?)').join(',');
++              await connection.execute(
++                `INSERT INTO promptfoo_trace_evaluations(id) VALUES ${rows} ON DUPLICATE KEY UPDATE id=VALUES(id)`,
++                values,
++              );
++            } else if (action === 'delete') {
++              const params = values.map(() => '?').join(',');
++              await connection.execute(
++                `DELETE FROM spans WHERE trace_id IN (SELECT trace_id FROM traces WHERE evaluation_id IN (${params}))`,
++                values,
++              );
++              await connection.execute(
++                `DELETE FROM traces WHERE evaluation_id IN (${params})`,
++                values,
++              );
++              await connection.execute(
++                `DELETE FROM promptfoo_trace_evaluations WHERE id IN (${params})`,
++                values,
++              );
++            } else {
++              throw new Error('Unknown evaluation identity change');
++            }
++          }
++          await connection.execute('UPDATE promptfoo_trace_eval_cursor SET seq=? WHERE id=1', [
++            seq,
++          ]);
++        }
++        await connection.commit();
++        this.applied = seq;
++      }
++    } catch (error) {
++      await connection.rollback();
++      throw error;
++    } finally {
++      connection.release();
++    }
++  }
++
++  async synchronize(pool: Pool) {
++    const latest = await this.local!.execute(`SELECT COALESCE(MAX(seq),0) AS seq FROM ${events}`);
++    const end = Number(latest.rows[0].seq);
++    while (this.applied < end) {
++      this.pending ??= this.replay(pool, end).finally(() => {
++        this.pending = undefined;
++      });
++      await this.pending;
++    }
++  }
++}
+diff --git a/src/tracing/store.ts b/src/tracing/store.ts
+index b2dd135..5e8d65d 100644
+--- a/src/tracing/store.ts
++++ b/src/tracing/store.ts
+@@ -1,3 +1,4 @@
++import { MatrixOneTraceRows } from './matrixone';
+ import { asc, eq, sql } from 'drizzle-orm';
+ import { getDb, getDbIfExists } from '../database/index';
+ import { spansTable, tracesTable } from '../database/tables';
+@@ -89,6 +90,15 @@ function computeDepth(
+ }
+ 
+ export class TraceStore {
++  private native = process.env.PROMPTFOO_TRACE_MATRIXONE_URL ? new MatrixOneTraceRows(process.env.PROMPTFOO_TRACE_MATRIXONE_URL) : undefined;
++
++  private async nativeTraces(field: 'trace_id' | 'evaluation_id', value: string, sanitize: boolean) {
++    const traces = await this.native!.traces(field,value);
++    return Promise.all(traces.map(async t => ({
++      ...t, metadata: t.metadata ?? undefined,
++      spans: (await this.native!.spans(t.traceId)).map(s=>serializeSpan(s,sanitize)),
++    })));
++  }
+   private db: Awaited<ReturnType<typeof getDb>> | null = null;
+ 
+   private async getDatabase() {
+@@ -100,6 +110,7 @@ export class TraceStore {
+   }
+ 
+   async createTrace(trace: StoreTraceData): Promise<void> {
++    if (this.native) return this.native.create(trace);
+     try {
+       logger.debug(
+         `[TraceStore] Creating trace ${trace.traceId} for evaluation ${trace.evaluationId}`,
+@@ -128,6 +139,7 @@ export class TraceStore {
+     spans: SpanData[],
+     options?: AddSpansOptions,
+   ): Promise<{ stored: boolean; reason?: string }> {
++    if (this.native) return this.native.add(traceId,spans,options?.skipTraceCheck ?? false);
+     try {
+       logger.debug(`[TraceStore] Adding ${spans.length} spans to trace ${traceId}`);
+       const db = await this.getDatabase();
+@@ -198,6 +210,7 @@ export class TraceStore {
+   ): Promise<TraceData[]> {
+     const { sanitizeAttributes: shouldSanitize = true } = options;
+ 
++    if (this.native) return this.nativeTraces('evaluation_id',evaluationId,shouldSanitize);
+     try {
+       logger.debug(`[TraceStore] Fetching traces for evaluation ${evaluationId}`);
+       const db = (this.db ??= await getDbIfExists());
+@@ -246,6 +259,7 @@ export class TraceStore {
+   ): Promise<TraceData | null> {
+     const { sanitizeAttributes: shouldSanitize = true } = options;
+ 
++    if (this.native) return (await this.nativeTraces('trace_id',traceId,shouldSanitize))[0] ?? null;
+     try {
+       logger.debug(`[TraceStore] Fetching trace ${traceId}`);
+       const db = await this.getDatabase();
+@@ -280,6 +294,10 @@ export class TraceStore {
+   }
+ 
+   async getTraceMetadata(traceId: string): Promise<Record<string, any> | undefined> {
++    if (this.native) {
++      const [row] = await this.native.traces('trace_id',traceId);
++      return row ? (row.metadata ?? {}) : undefined;
++    }
+     try {
+       logger.debug(`[TraceStore] Fetching metadata for trace ${traceId}`);
+       const traces = await (await this.getDatabase())
+@@ -296,6 +314,7 @@ export class TraceStore {
+   }
+ 
+   async deleteOldTraces(retentionDays: number): Promise<void> {
++    if (this.native) return this.native.deleteOld(retentionDays);
+     try {
+       logger.debug(`[TraceStore] Deleting traces older than ${retentionDays} days`);
+       const db = await this.getDatabase();
+@@ -352,7 +371,7 @@ export class TraceStore {
+ 
+     try {
+       logger.debug(`[TraceStore] Fetching spans for trace ${traceId}`);
+-      const rows = await (await this.getDatabase())
++      const rows = this.native ? await this.native.spans(traceId) : await (await this.getDatabase())
+         .select()
+         .from(spansTable)
+         .where(eq(spansTable.traceId, traceId))

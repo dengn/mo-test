@@ -1,0 +1,48 @@
+{
+  "project": "Tracer-Cloud/opensre",
+  "key": "opensre",
+  "app_commit": "804081b3dd58c423b07299e0cf43d6f6096f53fb",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "opensre",
+  "workload": "处理并查询合成事件 ID",
+  "upstream": "https://github.com/Tracer-Cloud/opensre/tree/804081b3dd58c423b07299e0cf43d6f6096f53fb",
+  "adaptation": "patches/opensre.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "config/constants/gateway.py",
+    "gateway/core/storage/events/matrixone.py",
+    "gateway/core/storage/events/repository.py",
+    "pyproject.toml"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "opensre-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "opensre",
+        "sweep_opensre_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "opensre-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "opensre",
+        "sweep_capacity_opensre_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_opensre.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "opensre",
+        "case_opensre_<unique>"
+      ]
+    }
+  }
+}

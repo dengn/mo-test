@@ -1,0 +1,44 @@
+{
+  "project": "AstrBotDevs/AstrBot",
+  "key": "astrbot",
+  "app_commit": "cf02aeee32c4baba6f9e3aa323b826ea0d929e1a",
+  "matrixone_commit": "15fb4995fa6884f8706fe8cb95beee60c5091377",
+  "source_checkout": "astrbot",
+  "workload": "写入和读取用户偏好",
+  "upstream": "https://github.com/AstrBotDevs/AstrBot/tree/cf02aeee32c4baba6f9e3aa323b826ea0d929e1a",
+  "adaptation": "patches/astrbot.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "astrbot/core/__init__.py",
+    "astrbot/core/db/matrixone_preferences.py",
+    "astrbot/core/db/preference_queries.py",
+    "astrbot/core/db/sqlite.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "astrbot",
+        "sweep_astrbot_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "astrbot",
+        "sweep_capacity_astrbot_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_astrbot.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "astrbot",
+        "case_astrbot_<unique>"
+      ]
+    }
+  }
+}

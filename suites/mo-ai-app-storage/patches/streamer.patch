@@ -1,0 +1,91 @@
+diff --git a/server/base/database/init_db.py b/server/base/database/init_db.py
+index 1756e1c..632eae3 100644
+--- a/server/base/database/init_db.py
++++ b/server/base/database/init_db.py
+@@ -10,7 +10,9 @@
+ """
+ 
+ from loguru import logger
+-from pydantic import PostgresDsn
++import os
++
++from sqlalchemy.engine import make_url
+ from pydantic_core import MultiHostUrl
+ from sqlmodel import SQLModel, create_engine
+ 
+@@ -19,23 +21,25 @@ from ...web_configs import WEB_CONFIGS
+ ECHO_DB_MESG = True  # 数据库执行中是否回显，for debug
+ 
+ 
+-def sqlalchemy_db_url() -> PostgresDsn:
++def sqlalchemy_db_url() -> str:
+     """生成数据库 URL
+ 
+     Returns:
+         PostgresDsn: 数据库地址
+     """
+-    return MultiHostUrl.build(
++    if configured := os.getenv("STREAMER_DATABASE_URL"):
++        return configured
++    return str(MultiHostUrl.build(
+         scheme="postgresql+psycopg",
+         username=WEB_CONFIGS.POSTGRES_USER,
+         password=WEB_CONFIGS.POSTGRES_PASSWORD,
+         host=WEB_CONFIGS.POSTGRES_SERVER,
+         port=WEB_CONFIGS.POSTGRES_PORT,
+         path=WEB_CONFIGS.POSTGRES_DB,
+-    )
++    ))
+ 
+ 
+-logger.info(f"connecting to db: {str(sqlalchemy_db_url())}")
++logger.info("connecting to db: {}", make_url(sqlalchemy_db_url()).render_as_string(hide_password=True))
+ DB_ENGINE = create_engine(str(sqlalchemy_db_url()), echo=ECHO_DB_MESG)
+ 
+ 
+diff --git a/server/base/database/migrations/matrixone_product_name.sql b/server/base/database/migrations/matrixone_product_name.sql
+new file mode 100644
+index 0000000..6fd428e
+--- /dev/null
++++ b/server/base/database/migrations/matrixone_product_name.sql
+@@ -0,0 +1 @@
++ALTER TABLE product_info MODIFY COLUMN product_name VARCHAR(16383) NOT NULL;
+diff --git a/server/base/models/product_model.py b/server/base/models/product_model.py
+index e98bdaa..ffa3bcb 100644
+--- a/server/base/models/product_model.py
++++ b/server/base/models/product_model.py
+@@ -12,6 +12,8 @@
+ from datetime import datetime
+ from typing import List
+ from pydantic import BaseModel
++from sqlalchemy import String
++from sqlmodel.sql.sqltypes import AutoString
+ from sqlmodel import Field, Relationship, SQLModel
+ 
+ 
+@@ -20,13 +22,24 @@ from sqlmodel import Field, Relationship, SQLModel
+ # =======================================================
+ 
+ 
++class ProductName(AutoString):
++    """Keep full-name uniqueness on MatrixOne up to its indexed VARCHAR width."""
++
++    cache_ok = True
++
++    def load_dialect_impl(self, dialect):
++        if getattr(dialect, "is_matrixone", False):
++            return dialect.type_descriptor(String(16383))
++        return super().load_dialect_impl(dialect)
++
++
+ class ProductInfo(SQLModel, table=True):
+     """商品信息"""
+ 
+     __tablename__ = "product_info"
+ 
+     product_id: int | None = Field(default=None, primary_key=True, unique=True)
+-    product_name: str = Field(index=True, unique=True)
++    product_name: str = Field(index=True, unique=True, sa_type=ProductName)
+     product_class: str
+     heighlights: str
+     image_path: str

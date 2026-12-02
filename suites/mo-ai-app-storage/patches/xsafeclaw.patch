@@ -1,0 +1,53 @@
+diff --git a/src/xsafeclaw/config.py b/src/xsafeclaw/config.py
+index 7bb3378..be61557 100644
+--- a/src/xsafeclaw/config.py
++++ b/src/xsafeclaw/config.py
+@@ -233,7 +233,7 @@ class Settings(BaseSettings):
+     @property
+     def is_sqlite(self) -> bool:
+         """Check if using SQLite database."""
+-        return "sqlite" in self.database_url.lower()
++        return self.database_url.lower().split(":", 1)[0].split("+", 1)[0] == "sqlite"
+ 
+     @property
+     def is_postgres(self) -> bool:
+diff --git a/src/xsafeclaw/database.py b/src/xsafeclaw/database.py
+index e108303..f6a5ec8 100644
+--- a/src/xsafeclaw/database.py
++++ b/src/xsafeclaw/database.py
+@@ -228,27 +228,11 @@ def _run_schema_migrations(conn) -> None:
+         )
+     )
+ 
+-    conn.execute(
+-        text(
+-            "CREATE INDEX IF NOT EXISTS ix_sessions_platform_instance "
+-            "ON sessions (platform, instance_id)"
+-        )
+-    )
+-    conn.execute(
+-        text(
+-            "CREATE INDEX IF NOT EXISTS ix_messages_platform_instance "
+-            "ON messages (platform, instance_id)"
+-        )
+-    )
+-    conn.execute(
+-        text(
+-            "CREATE INDEX IF NOT EXISTS ix_tool_calls_platform_instance "
+-            "ON tool_calls (platform, instance_id)"
+-        )
+-    )
+-    conn.execute(
+-        text(
+-            "CREATE INDEX IF NOT EXISTS ix_events_platform_instance "
+-            "ON events (platform, instance_id)"
+-        )
+-    )
++    for table in ("sessions", "messages", "tool_calls", "events"):
++        index = f"ix_{table}_platform_instance"
++        if conn.engine.url.get_backend_name() == "matrixone":
++            if any(row["name"] == index for row in inspector.get_indexes(table)):
++                continue
++            conn.execute(text(f"CREATE INDEX {index} ON {table} (platform, instance_id)"))
++        else:
++            conn.execute(text(f"CREATE INDEX IF NOT EXISTS {index} ON {table} (platform, instance_id)"))

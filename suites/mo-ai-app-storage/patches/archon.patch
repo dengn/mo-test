@@ -1,0 +1,129 @@
+diff --git a/packages/core/package.json b/packages/core/package.json
+index f1599c4..a6c41f5 100644
+--- a/packages/core/package.json
++++ b/packages/core/package.json
+@@ -52,6 +52,7 @@
+     "@octokit/auth-app": "^8.0.0",
+     "@octokit/rest": "^22.0.0",
+     "pg": "^8.11.0",
++    "mysql2": "^3.15.0",
+     "yaml": "^2.9.0",
+     "zod": "^4.4.3",
+     "@archon/chat-contract": "workspace:*"
+diff --git a/packages/core/src/db/matrixone-node-sessions.ts b/packages/core/src/db/matrixone-node-sessions.ts
+new file mode 100644
+index 0000000..8a01f0f
+--- /dev/null
++++ b/packages/core/src/db/matrixone-node-sessions.ts
+@@ -0,0 +1,39 @@
++import { createPool, type Pool, type ResultSetHeader, type RowDataPacket } from 'mysql2/promise';
++import type { QueryResult } from './adapters/types';
++
++let connection: Promise<Pool> | undefined;
++async function open(): Promise<Pool> {
++  const endpoint=process.env.ARCHON_NODE_SESSIONS_MATRIXONE_URL;
++  if (!endpoint) throw new Error('Missing MatrixOne node session URL');
++  const pool=createPool({ uri:endpoint, timezone:'Z' });
++  try {
++    await pool.query(`CREATE TABLE IF NOT EXISTS remote_agent_workflow_node_sessions (
++      workflow_name VARCHAR(255),node_id VARCHAR(255),scope_key VARCHAR(255),provider VARCHAR(128),
++      model TEXT, provider_session_id LONGTEXT NOT NULL, last_run_id VARCHAR(128),
++      created_at DATETIME(6) NOT NULL, updated_at DATETIME(6) NOT NULL,
++      PRIMARY KEY(workflow_name,node_id,scope_key,provider))`);
++    const sessionType = async () => {
++      const [columns] = await pool.query<RowDataPacket[]>('SHOW COLUMNS FROM remote_agent_workflow_node_sessions');
++      return columns.find(column => column.Field === 'provider_session_id')?.Type.toLowerCase();
++    };
++    if (await sessionType() === 'text') {
++      try {
++        await pool.query('ALTER TABLE remote_agent_workflow_node_sessions MODIFY COLUMN provider_session_id LONGTEXT NOT NULL');
++      } catch (error) {
++        // A concurrent opener may have completed the same migration.
++        if (await sessionType() !== 'longtext') throw error;
++      }
++    }
++    return pool;
++  } catch (e) { await pool.end(); throw e; }
++}
++
++export async function matrixOneSessionQuery<T>(sql:string,params:unknown[]):Promise<QueryResult<T>> {
++  connection ??= open().catch(err => { connection=undefined; throw err; });
++  const pool=await connection;
++  const bind:unknown[]=[];
++  const statement=sql.replace(/\$(\d+)/g, (_, n) => {bind.push(params[Number(n)-1]); return '?';});
++  const [result]=await pool.query(statement,bind);
++  if (Array.isArray(result)) return {rows:result as T[],rowCount:result.length};
++  return {rows:[],rowCount:(result as ResultSetHeader).affectedRows};
++}
+diff --git a/packages/core/src/db/workflow-node-sessions.ts b/packages/core/src/db/workflow-node-sessions.ts
+index 5eba761..bfe938f 100644
+--- a/packages/core/src/db/workflow-node-sessions.ts
++++ b/packages/core/src/db/workflow-node-sessions.ts
+@@ -14,6 +14,7 @@
+  * polymorphic TEXT, so the DB will not cascade on its own).
+  */
+ import { pool, getDialect } from './connection';
++import { matrixOneSessionQuery } from './matrixone-node-sessions';
+ import { createLogger } from '@archon/paths';
+ import type { WorkflowNodeSession } from '@archon/workflows/schemas/workflow-node-session';
+ import type { IWorkflowStore, WorkflowNodeSessionKey } from '@archon/workflows/store';
+@@ -25,6 +26,12 @@ type SessionRow = Omit<WorkflowNodeSession, 'created_at' | 'updated_at'> & {
+   updated_at: string | Date;
+ };
+ 
++function sessionQuery<T>(sql: string, params: unknown[]) {
++  return process.env.ARCHON_NODE_SESSIONS_MATRIXONE_URL
++    ? matrixOneSessionQuery<T>(sql, params)
++    : pool.query<T>(sql, params);
++}
++
+ let cachedLog: ReturnType<typeof createLogger> | undefined;
+ function getLog(): ReturnType<typeof createLogger> {
+   if (!cachedLog) cachedLog = createLogger('db.workflow-node-sessions');
+@@ -35,7 +42,7 @@ export async function listWorkflowNodeSessions(scope: {
+   workflow_name: string;
+   scope_key: string;
+ }): Promise<readonly WorkflowNodeSession[]> {
+-  const result = await pool.query<SessionRow>(
++  const result = await sessionQuery<SessionRow>(
+     `SELECT * FROM remote_agent_workflow_node_sessions
+      WHERE workflow_name = $1 AND scope_key = $2`,
+     [scope.workflow_name, scope.scope_key]
+@@ -54,18 +61,20 @@ export async function upsertWorkflowNodeSession(
+     last_run_id: string | null;
+   }
+ ): Promise<void> {
+-  const dialect = getDialect();
+-  const now = dialect.now();
++  const native = Boolean(process.env.ARCHON_NODE_SESSIONS_MATRIXONE_URL);
++  const now = native ? 'UTC_TIMESTAMP(6)' : getDialect().now();
++  const update = native
++    ? 'ON DUPLICATE KEY UPDATE provider_session_id=VALUES(provider_session_id), model=VALUES(model), last_run_id=VALUES(last_run_id), updated_at=UTC_TIMESTAMP(6)'
++    : `ON CONFLICT (workflow_name, node_id, scope_key, provider)
++       DO UPDATE SET provider_session_id = EXCLUDED.provider_session_id,
++                     model = EXCLUDED.model, last_run_id = EXCLUDED.last_run_id,
++                     updated_at = ${now}`;
+   try {
+-    await pool.query(
++    await sessionQuery(
+       `INSERT INTO remote_agent_workflow_node_sessions
+          (workflow_name, node_id, scope_key, provider, model, provider_session_id, last_run_id, created_at, updated_at)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, ${now}, ${now})
+-       ON CONFLICT (workflow_name, node_id, scope_key, provider)
+-       DO UPDATE SET provider_session_id = EXCLUDED.provider_session_id,
+-                     model = EXCLUDED.model,
+-                     last_run_id = EXCLUDED.last_run_id,
+-                     updated_at = ${now}`,
++       ${update}`,
+       [
+         params.workflow_name,
+         params.node_id,
+@@ -113,7 +122,7 @@ export async function deleteWorkflowNodeSessions(
+     params.push(filter.node_id);
+     sql += ` AND node_id = $${params.length}`;
+   }
+-  const result = await pool.query(sql, params);
++  const result = await sessionQuery(sql, params);
+   const deleted = result.rowCount ?? 0;
+   getLog().info(
+     {

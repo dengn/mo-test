@@ -1,0 +1,44 @@
+{
+  "project": "optuna/optuna-dashboard",
+  "key": "dashboard",
+  "app_commit": "d40a4e0820033fb44d4c061db36031717a799677",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "optuna-dashboard",
+  "workload": "通过 Dashboard HTTP 接口创建和读取研究",
+  "upstream": "https://github.com/optuna/optuna-dashboard/tree/d40a4e0820033fb44d4c061db36031717a799677",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "optuna-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "dashboard",
+        "sweep_dashboard_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "optuna-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "dashboard",
+        "sweep_capacity_dashboard_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/optuna_dashboard_trial.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "Optuna-Dashboard"
+      ]
+    }
+  }
+}

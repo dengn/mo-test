@@ -1,0 +1,43 @@
+{
+  "project": "BESSER-PEARL/BESSER",
+  "key": "besser",
+  "app_commit": "9deaedacfb38e3cfd6636eadc91e219414bc241e",
+  "matrixone_commit": "15fb4995fa6884f8706fe8cb95beee60c5091377",
+  "source_checkout": "besser",
+  "workload": "创建生成任务、追加 SSE 并恢复结果",
+  "upstream": "https://github.com/BESSER-PEARL/BESSER/tree/9deaedacfb38e3cfd6636eadc91e219414bc241e",
+  "adaptation": "patches/besser.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "besser/utilities/web_modeling_editor/backend/services/spec_driven/matrixone_run_store.py",
+    "besser/utilities/web_modeling_editor/backend/services/spec_driven/run_manager.py",
+    "besser/utilities/web_modeling_editor/backend/services/spec_driven/runtime.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "besser",
+        "sweep_besser_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "batch",
+      "arguments": [
+        "besser",
+        "sweep_capacity_besser_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_besser.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "besser",
+        "case_besser_<unique>"
+      ]
+    }
+  }
+}

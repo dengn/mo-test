@@ -1,0 +1,173 @@
+diff --git a/crates/openfang-memory/Cargo.toml b/crates/openfang-memory/Cargo.toml
+index 2ad9ee6..2cd1d23 100644
+--- a/crates/openfang-memory/Cargo.toml
++++ b/crates/openfang-memory/Cargo.toml
+@@ -8,8 +8,10 @@ description = "Memory substrate for the OpenFang Agent OS"
+ [features]
+ default = ["http-memory"]
+ http-memory = ["reqwest"]
++matrixone-kv = ["dep:mysql"]
+ 
+ [dependencies]
++mysql = { version = "25", optional = true, default-features = false, features = ["minimal-rust"] }
+ openfang-types = { path = "../openfang-types" }
+ tokio = { workspace = true }
+ serde = { workspace = true }
+diff --git a/crates/openfang-memory/src/lib.rs b/crates/openfang-memory/src/lib.rs
+index bf16737..a34ea42 100644
+--- a/crates/openfang-memory/src/lib.rs
++++ b/crates/openfang-memory/src/lib.rs
+@@ -11,6 +11,8 @@ pub mod consolidation;
+ #[cfg(feature = "http-memory")]
+ pub mod http_client;
+ pub mod knowledge;
++#[cfg(feature = "matrixone-kv")]
++mod matrixone_kv;
+ pub mod migration;
+ pub mod semantic;
+ pub mod session;
+diff --git a/crates/openfang-memory/src/matrixone_kv.rs b/crates/openfang-memory/src/matrixone_kv.rs
+new file mode 100644
+index 0000000..14b7ce7
+--- /dev/null
++++ b/crates/openfang-memory/src/matrixone_kv.rs
+@@ -0,0 +1,52 @@
++//! MatrixOne persistence for the per-agent structured key-value API.
++use mysql::{prelude::Queryable, Pool};
++use openfang_types::agent::AgentId;
++use openfang_types::error::{OpenFangError, OpenFangResult};
++use serde_json::Value;
++
++#[derive(Clone)]
++pub(crate) struct MatrixOneKv(Pool);
++
++fn storage(e: impl std::fmt::Display) -> OpenFangError {
++    OpenFangError::Memory(e.to_string())
++}
++
++impl MatrixOneKv {
++    pub fn open(url: &str) -> OpenFangResult<Self> {
++        let pool = Pool::new(url).map_err(storage)?;
++        pool.get_conn().map_err(storage)?.query_drop(
++            "CREATE TABLE IF NOT EXISTS openfang_kv (agent_id CHAR(36), record_key VARBINARY(2048), payload LONGBLOB NOT NULL, version BIGINT NOT NULL, PRIMARY KEY(agent_id,record_key))"
++        ).map_err(storage)?;
++        Ok(Self(pool))
++    }
++
++    pub fn get(&self, agent: AgentId, key: &str) -> OpenFangResult<Option<Value>> {
++        let payload: Option<Vec<u8>> = self.0.get_conn().map_err(storage)?.exec_first(
++            "SELECT payload FROM openfang_kv WHERE agent_id=? AND record_key=?",
++            (agent.0.to_string(), key.as_bytes()),
++        ).map_err(storage)?;
++        payload.map(|bytes| serde_json::from_slice(&bytes).map_err(storage)).transpose()
++    }
++
++    pub fn set(&self, agent: AgentId, key: &str, value: &Value) -> OpenFangResult<()> {
++        self.0.get_conn().map_err(storage)?.exec_drop(
++            "INSERT INTO openfang_kv VALUES (?,?,?,1) ON DUPLICATE KEY UPDATE payload=VALUES(payload),version=version+1",
++            (agent.0.to_string(),key.as_bytes(),serde_json::to_vec(value).map_err(storage)?),
++        ).map_err(storage)
++    }
++
++    pub fn delete(&self, agent: AgentId, key: &str) -> OpenFangResult<()> {
++        self.0.get_conn().map_err(storage)?.exec_drop(
++            "DELETE FROM openfang_kv WHERE agent_id=? AND record_key=?",
++            (agent.0.to_string(), key.as_bytes()),
++        ).map_err(storage)
++    }
++
++    pub fn list(&self, agent: AgentId) -> OpenFangResult<Vec<(String, Value)>> {
++        let rows: Vec<(String, Vec<u8>)> = self.0.get_conn().map_err(storage)?.exec(
++            "SELECT record_key,payload FROM openfang_kv WHERE agent_id=? ORDER BY record_key",
++            (agent.0.to_string(),),
++        ).map_err(storage)?;
++        rows.into_iter().map(|(key,raw)| Ok((key,serde_json::from_slice(&raw).map_err(storage)?))).collect()
++    }
++}
+diff --git a/crates/openfang-memory/src/structured.rs b/crates/openfang-memory/src/structured.rs
+index fb7b45f..32ff454 100644
+--- a/crates/openfang-memory/src/structured.rs
++++ b/crates/openfang-memory/src/structured.rs
+@@ -9,17 +9,35 @@ use std::sync::{Arc, Mutex};
+ /// Structured store backed by SQLite for key-value operations and agent storage.
+ #[derive(Clone)]
+ pub struct StructuredStore {
++    #[cfg(feature = "matrixone-kv")]
++    matrixone: Option<crate::matrixone_kv::MatrixOneKv>,
+     conn: Arc<Mutex<Connection>>,
+ }
+ 
+ impl StructuredStore {
+     /// Create a new structured store wrapping the given connection.
+     pub fn new(conn: Arc<Mutex<Connection>>) -> Self {
+-        Self { conn }
++        Self {
++            conn,
++            #[cfg(feature = "matrixone-kv")]
++            matrixone: None,
++        }
++    }
++
++    pub(crate) fn configured(conn: Arc<Mutex<Connection>>) -> OpenFangResult<Self> {
++        #[cfg(feature = "matrixone-kv")]
++        if let Ok(url) = std::env::var("OPENFANG_MATRIXONE_KV_URL") {
++            return Ok(Self { conn, matrixone: Some(crate::matrixone_kv::MatrixOneKv::open(&url)?) });
++        }
++        Ok(Self::new(conn))
+     }
+ 
+     /// Get a value from the key-value store.
+     pub fn get(&self, agent_id: AgentId, key: &str) -> OpenFangResult<Option<serde_json::Value>> {
++        #[cfg(feature = "matrixone-kv")]
++        if let Some(native) = &self.matrixone {
++            return native.get(agent_id, key);
++        }
+         let conn = self
+             .conn
+             .lock()
+@@ -49,6 +67,10 @@ impl StructuredStore {
+         key: &str,
+         value: serde_json::Value,
+     ) -> OpenFangResult<()> {
++        #[cfg(feature = "matrixone-kv")]
++        if let Some(native) = &self.matrixone {
++            return native.set(agent_id, key, &value);
++        }
+         let conn = self
+             .conn
+             .lock()
+@@ -67,6 +89,10 @@ impl StructuredStore {
+ 
+     /// Delete a value from the key-value store.
+     pub fn delete(&self, agent_id: AgentId, key: &str) -> OpenFangResult<()> {
++        #[cfg(feature = "matrixone-kv")]
++        if let Some(native) = &self.matrixone {
++            return native.delete(agent_id, key);
++        }
+         let conn = self
+             .conn
+             .lock()
+@@ -81,6 +107,10 @@ impl StructuredStore {
+ 
+     /// List all key-value pairs for an agent.
+     pub fn list_kv(&self, agent_id: AgentId) -> OpenFangResult<Vec<(String, serde_json::Value)>> {
++        #[cfg(feature = "matrixone-kv")]
++        if let Some(native) = &self.matrixone {
++            return native.list(agent_id);
++        }
+         let conn = self
+             .conn
+             .lock()
+diff --git a/crates/openfang-memory/src/substrate.rs b/crates/openfang-memory/src/substrate.rs
+index 03ecd78..f816c95 100644
+--- a/crates/openfang-memory/src/substrate.rs
++++ b/crates/openfang-memory/src/substrate.rs
+@@ -58,7 +58,7 @@ impl MemorySubstrate {
+ 
+         Ok(Self {
+             conn: Arc::clone(&shared),
+-            structured: StructuredStore::new(Arc::clone(&shared)),
++            structured: StructuredStore::configured(Arc::clone(&shared))?,
+             semantic,
+             knowledge: KnowledgeStore::new(Arc::clone(&shared)),
+             sessions: SessionStore::new(Arc::clone(&shared)),

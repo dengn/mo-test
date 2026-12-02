@@ -1,0 +1,45 @@
+{
+  "project": "langroid/langroid",
+  "key": "langroid",
+  "app_commit": "e990ef1ca2af08411143c134047a2bf301117420",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "langroid",
+  "workload": "使用 SQLChatAgent 工具插入和读取合成评估结果",
+  "upstream": "https://github.com/langroid/langroid/tree/e990ef1ca2af08411143c134047a2bf301117420",
+  "adaptation": "patches/langroid.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "langroid/agent/special/sql/utils/description_extractors.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langroid-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "langroid",
+        "sweep_langroid_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langroid-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "langroid",
+        "sweep_capacity_langroid_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_langroid.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "langroid",
+        "case_langroid_<unique>"
+      ]
+    }
+  }
+}

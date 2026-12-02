@@ -1,0 +1,50 @@
+{
+  "project": "CatchTheTornado/open-agents-builder",
+  "key": "agentsbuilder",
+  "app_commit": "a26afcee12475ad31f2136db4088e5f200bb4644",
+  "matrixone_commit": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+  "source_checkout": "agentsbuilder",
+  "workload": "保存并检索知识向量条目",
+  "upstream": "https://github.com/CatchTheTornado/open-agents-builder/tree/a26afcee12475ad31f2136db4088e5f200bb4644",
+  "adaptation": "patches/agentsbuilder.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/agentsbuilder-npm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/packages/oab-vector-store/package-lock.json",
+    "src/packages/oab-vector-store/package.json",
+    "src/packages/oab-vector-store/src/index.ts",
+    "src/packages/oab-vector-store/src/matrixone-store.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "agentsbuilder-venv",
+      "overrides": "history/runs/c94dc594c1f5b3410e58141fb543d09be56a3f53f23e1af93cc5058bb2b095c2.json",
+      "arguments": [
+        "agentsbuilder",
+        "sweep_agentsbuilder_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "agentsbuilder-venv",
+      "overrides": "history/runs/c94dc594c1f5b3410e58141fb543d09be56a3f53f23e1af93cc5058bb2b095c2.json",
+      "arguments": [
+        "agentsbuilder",
+        "sweep_capacity_agentsbuilder_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_agentsbuilder.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "agentsbuilder",
+        "case_agentsbuilder_<unique>"
+      ]
+    }
+  }
+}

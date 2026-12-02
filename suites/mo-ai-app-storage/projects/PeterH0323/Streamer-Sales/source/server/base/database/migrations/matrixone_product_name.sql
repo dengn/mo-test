@@ -1,0 +1,1 @@
+ALTER TABLE product_info MODIFY COLUMN product_name VARCHAR(16383) NOT NULL;

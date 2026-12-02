@@ -1,0 +1,51 @@
+{
+  "project": "Helicone/helicone",
+  "key": "helicone",
+  "app_commit": "9254d10e5f11af76912f050e6198f274abc2f005",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "helicone",
+  "workload": "创建并查询推理成本告警规则",
+  "upstream": "https://github.com/Helicone/helicone/tree/9254d10e5f11af76912f050e6198f274abc2f005",
+  "adaptation": "patches/helicone.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/helicone-yarn-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "valhalla/jawn/package.json",
+    "valhalla/jawn/src/lib/shared/db/dbExecute.ts",
+    "valhalla/jawn/src/lib/stores/AlertStore.ts",
+    "valhalla/jawn/src/lib/stores/matrixoneAlertDb.ts",
+    "yarn.lock"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "helicone-venv",
+      "overrides": "history/runs/a390cdc0b8eff6db524b66b879563ca14d4e6c5b077b9ec3a96f670f54f30968.json",
+      "arguments": [
+        "helicone",
+        "sweep_helicone_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "helicone-venv",
+      "overrides": "history/runs/f1f70d7d45f2b696010e31d58b1350531c93086b3b2fce020e4f31adf693ccb1.json",
+      "arguments": [
+        "helicone",
+        "sweep_capacity_helicone_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_helicone.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "helicone",
+        "case_helicone_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+diff --git a/eaer/api/matrixone_counter.py b/eaer/api/matrixone_counter.py
+new file mode 100644
+index 0000000..4d90f4e
+--- /dev/null
++++ b/eaer/api/matrixone_counter.py
+@@ -0,0 +1,35 @@
++"""MatrixOne counter shared by EAER query and upload workers."""
++from datetime import timedelta, timezone
++from functools import lru_cache
++from sqlalchemy import create_engine
++
++@lru_cache(maxsize=8)
++def counter_engine(url):
++    engine=create_engine(url,pool_pre_ping=True)
++    with engine.begin() as db:
++        db.exec_driver_sql("""
++            CREATE TABLE IF NOT EXISTS rate_limit_counter (
++                subject VARCHAR(512) NOT NULL, kind VARCHAR(16) NOT NULL,
++                window_start DATETIME NOT NULL, count BIGINT NOT NULL,
++                PRIMARY KEY(subject,kind,window_start)
++            )
++        """)
++    return engine
++
++def increment(url, subject, kind, window):
++    if kind not in ("upload","query"):
++        raise ValueError("Unknown rate limit kind")
++    if window.tzinfo is not None:
++        window=window.astimezone(timezone.utc).replace(tzinfo=None)
++    params=(subject,kind,window)
++    with counter_engine(url).begin() as db:
++        db.exec_driver_sql(
++            "INSERT INTO rate_limit_counter (subject,kind,window_start,count) VALUES(%s,%s,%s,1) "
++            "ON DUPLICATE KEY UPDATE count=count+1", params)
++        count=db.exec_driver_sql(
++            "SELECT count FROM rate_limit_counter WHERE subject=%s AND kind=%s AND window_start=%s",
++            params).scalar_one()
++        if count==1:
++            db.exec_driver_sql("DELETE FROM rate_limit_counter WHERE subject=%s AND window_start<%s",
++                               (subject,window-timedelta(hours=1)))
++        return count
+diff --git a/eaer/api/ratelimit.py b/eaer/api/ratelimit.py
+index 3dbacb8..ad292c0 100644
+--- a/eaer/api/ratelimit.py
++++ b/eaer/api/ratelimit.py
+@@ -9,6 +9,7 @@
+ from __future__ import annotations
+ 
+ import math
++import os
+ from dataclasses import dataclass
+ from datetime import datetime, timedelta
+ 
+@@ -33,14 +34,19 @@ def hit(conn: psycopg.Connection, subject: str, kind: str, limit: int, now: date
+     if limit <= 0:
+         return None
+     window = now.replace(second=0, microsecond=0)
+-    row = conn.execute(
+-        "INSERT INTO rate_limit_counter (subject, kind, window_start, count) VALUES (%s, %s, %s, 1) "
+-        "ON CONFLICT (subject, kind, window_start) DO UPDATE SET count = rate_limit_counter.count + 1 RETURNING count",
+-        (subject, kind, window)).fetchone()
+-    count = row["count"] if isinstance(row, dict) else row[0]
+-    if count == 1:                                # 新的一分钟：删掉自己早于一小时的计数
+-        conn.execute("DELETE FROM rate_limit_counter WHERE subject = %s AND window_start < %s",
+-                     (subject, window - timedelta(hours=1)))
++    url = os.getenv("EAER_MATRIXONE_RATE_LIMIT_URL")
++    if url:
++        from .matrixone_counter import increment
++        count = increment(url, subject, kind, window)
++    else:
++        row = conn.execute(
++            "INSERT INTO rate_limit_counter (subject, kind, window_start, count) VALUES (%s, %s, %s, 1) "
++            "ON CONFLICT (subject, kind, window_start) DO UPDATE SET count = rate_limit_counter.count + 1 RETURNING count",
++            (subject, kind, window)).fetchone()
++        count = row["count"] if isinstance(row, dict) else row[0]
++        if count == 1:                                # 新的一分钟：删掉自己早于一小时的计数
++            conn.execute("DELETE FROM rate_limit_counter WHERE subject = %s AND window_start < %s",
++                         (subject, window - timedelta(hours=1)))
+     if count <= limit:
+         return None
+     return max(1, math.ceil((window + timedelta(minutes=1) - now).total_seconds()))
+diff --git a/pyproject.toml b/pyproject.toml
+index 9f1c600..7fcd46a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -7,6 +7,9 @@ readme = "README.md"
+ license-files = ["LICENSE"]
+ requires-python = ">=3.12"
+ 
++[project.optional-dependencies]
++matrixone-rate-limit = ["SQLAlchemy>=2.0", "PyMySQL>=1.1"]
++
+ [project.urls]
+ Repository = "https://github.com/GanymedeNil/document.ai"
+ 

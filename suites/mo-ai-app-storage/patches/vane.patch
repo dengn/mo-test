@@ -1,0 +1,305 @@
+diff --git a/package.json b/package.json
+index e6cf881..b244f91 100644
+--- a/package.json
++++ b/package.json
+@@ -25,6 +25,7 @@
+     "axios": "^1.8.3",
+     "better-sqlite3": "^11.9.1",
+     "clsx": "^2.1.0",
++    "mysql2": "^3.26.0",
+     "drizzle-orm": "^0.45.2",
+     "js-tiktoken": "^1.0.21",
+     "jsdom": "^29.0.1",
+diff --git a/src/app/api/chat/route.ts b/src/app/api/chat/route.ts
+index 6362ebc..514b499 100644
+--- a/src/app/api/chat/route.ts
++++ b/src/app/api/chat/route.ts
+@@ -5,9 +5,7 @@ import SearchAgent from '@/lib/agents/search';
+ import SessionManager from '@/lib/session';
+ import { ChatTurnMessage } from '@/lib/types';
+ import { SearchSources } from '@/lib/agents/search/types';
+-import db from '@/lib/db';
+-import { eq } from 'drizzle-orm';
+-import { chats } from '@/lib/db/schema';
++import {chatStore} from '@/lib/db/chat-store';
+ import UploadManager from '@/lib/uploads/manager';
+ 
+ export const runtime = 'nodejs';
+@@ -75,14 +73,10 @@ const ensureChatExists = async (input: {
+   fileIds: string[];
+ }) => {
+   try {
+-    const exists = await db.query.chats
+-      .findFirst({
+-        where: eq(chats.id, input.id),
+-      })
+-      .execute();
++    const exists = await chatStore.find(input.id);
+ 
+     if (!exists) {
+-      await db.insert(chats).values({
++      await chatStore.create({
+         id: input.id,
+         createdAt: new Date().toISOString(),
+         sources: input.sources,
+diff --git a/src/app/api/chats/[id]/route.ts b/src/app/api/chats/[id]/route.ts
+index 6891454..3ab32a4 100644
+--- a/src/app/api/chats/[id]/route.ts
++++ b/src/app/api/chats/[id]/route.ts
+@@ -1,6 +1,4 @@
+-import db from '@/lib/db';
+-import { chats, messages } from '@/lib/db/schema';
+-import { eq } from 'drizzle-orm';
++import {chatStore} from '@/lib/db/chat-store';
+ 
+ export const GET = async (
+   req: Request,
+@@ -9,17 +7,13 @@ export const GET = async (
+   try {
+     const { id } = await params;
+ 
+-    const chatExists = await db.query.chats.findFirst({
+-      where: eq(chats.id, id),
+-    });
++    const chatExists = await chatStore.find(id);
+ 
+     if (!chatExists) {
+       return Response.json({ message: 'Chat not found' }, { status: 404 });
+     }
+ 
+-    const chatMessages = await db.query.messages.findMany({
+-      where: eq(messages.chatId, id),
+-    });
++    const chatMessages = await chatStore.listMessages(id);
+ 
+     return Response.json(
+       {
+@@ -44,16 +38,13 @@ export const DELETE = async (
+   try {
+     const { id } = await params;
+ 
+-    const chatExists = await db.query.chats.findFirst({
+-      where: eq(chats.id, id),
+-    });
++    const chatExists = await chatStore.find(id);
+ 
+     if (!chatExists) {
+       return Response.json({ message: 'Chat not found' }, { status: 404 });
+     }
+ 
+-    await db.delete(chats).where(eq(chats.id, id)).execute();
+-    await db.delete(messages).where(eq(messages.chatId, id)).execute();
++    await chatStore.remove(id);
+ 
+     return Response.json(
+       { message: 'Chat deleted successfully' },
+diff --git a/src/app/api/chats/route.ts b/src/app/api/chats/route.ts
+index 986a192..0f09d8f 100644
+--- a/src/app/api/chats/route.ts
++++ b/src/app/api/chats/route.ts
+@@ -1,8 +1,8 @@
+-import db from '@/lib/db';
++import {chatStore} from '@/lib/db/chat-store';
+ 
+ export const GET = async (req: Request) => {
+   try {
+-    let chats = await db.query.chats.findMany();
++    let chats = await chatStore.list();
+     chats = chats.reverse();
+     return Response.json({ chats: chats }, { status: 200 });
+   } catch (err) {
+diff --git a/src/lib/agents/search/index.ts b/src/lib/agents/search/index.ts
+index 9452fef..6b74a6f 100644
+--- a/src/lib/agents/search/index.ts
++++ b/src/lib/agents/search/index.ts
+@@ -4,23 +4,16 @@ import { classify } from './classifier';
+ import Researcher from './researcher';
+ import { getWriterPrompt } from '@/lib/prompts/search/writer';
+ import { WidgetExecutor } from './widgets';
+-import db from '@/lib/db';
+-import { messages } from '@/lib/db/schema';
+-import { and, eq, gt } from 'drizzle-orm';
++import {chatStore} from '@/lib/db/chat-store';
+ import { TextBlock } from '@/lib/types';
+ import { getTokenCount } from '@/lib/utils/splitText';
+ 
+ class SearchAgent {
+   async searchAsync(session: SessionManager, input: SearchAgentInput) {
+-    const exists = await db.query.messages.findFirst({
+-      where: and(
+-        eq(messages.chatId, input.chatId),
+-        eq(messages.messageId, input.messageId),
+-      ),
+-    });
++    const exists = await chatStore.findMessage(input.chatId,input.messageId);
+ 
+     if (!exists) {
+-      await db.insert(messages).values({
++      await chatStore.addMessage({
+         chatId: input.chatId,
+         messageId: input.messageId,
+         backendId: session.id,
+@@ -30,26 +23,7 @@ class SearchAgent {
+         responseBlocks: [],
+       });
+     } else {
+-      await db
+-        .delete(messages)
+-        .where(
+-          and(eq(messages.chatId, input.chatId), gt(messages.id, exists.id)),
+-        )
+-        .execute();
+-      await db
+-        .update(messages)
+-        .set({
+-          status: 'answering',
+-          backendId: session.id,
+-          responseBlocks: [],
+-        })
+-        .where(
+-          and(
+-            eq(messages.chatId, input.chatId),
+-            eq(messages.messageId, input.messageId),
+-          ),
+-        )
+-        .execute();
++      await chatStore.resetMessage(input.chatId,input.messageId,exists.id,session.id);
+     }
+ 
+     const classification = await classify({
+@@ -173,19 +147,7 @@ class SearchAgent {
+ 
+     session.emit('end', {});
+ 
+-    await db
+-      .update(messages)
+-      .set({
+-        status: 'completed',
+-        responseBlocks: session.getAllBlocks(),
+-      })
+-      .where(
+-        and(
+-          eq(messages.chatId, input.chatId),
+-          eq(messages.messageId, input.messageId),
+-        ),
+-      )
+-      .execute();
++    await chatStore.complete(input.chatId,input.messageId,session.getAllBlocks());
+   }
+ }
+ 
+diff --git a/src/lib/db/chat-store.ts b/src/lib/db/chat-store.ts
+new file mode 100644
+index 0000000..3382835
+--- /dev/null
++++ b/src/lib/db/chat-store.ts
+@@ -0,0 +1,37 @@
++import { and, eq, gt } from 'drizzle-orm';
++import { chats, messages } from './schema';
++import { matrixOneChatStore } from './matrixone-chat-store';
++export type Chat = typeof chats.$inferSelect;
++export type Message = typeof messages.$inferSelect;
++export type NewChat = typeof chats.$inferInsert;
++export type NewMessage = typeof messages.$inferInsert;
++
++async function sqlite() { return (await import('./index')).default; }
++
++const sqliteChatStore = {
++  async list() { return (await sqlite()).query.chats.findMany(); },
++  async find(id: string) { return (await sqlite()).query.chats.findFirst({where:eq(chats.id,id)}); },
++  async create(row: NewChat) { await (await sqlite()).insert(chats).values(row); },
++  async listMessages(id: string) { return (await sqlite()).query.messages.findMany({where:eq(messages.chatId,id)}); },
++  async findMessage(chatId: string,messageId: string) {
++    return (await sqlite()).query.messages.findFirst({where:and(eq(messages.chatId,chatId),eq(messages.messageId,messageId))});
++  },
++  async addMessage(row: NewMessage) { await (await sqlite()).insert(messages).values(row); },
++  async resetMessage(chatId: string,messageId: string,id: number,backendId: string) {
++    const db=await sqlite();
++    db.transaction(tx=>{
++      tx.delete(messages).where(and(eq(messages.chatId,chatId),gt(messages.id,id))).run();
++      tx.update(messages).set({status:'answering',backendId,responseBlocks:[]}).where(and(eq(messages.chatId,chatId),eq(messages.messageId,messageId))).run();
++    });
++  },
++  async complete(chatId: string,messageId: string,blocks: Message['responseBlocks']) {
++    await (await sqlite()).update(messages).set({status:'completed',responseBlocks:blocks}).where(and(eq(messages.chatId,chatId),eq(messages.messageId,messageId)));
++  },
++  async remove(id: string) {
++    (await sqlite()).transaction(tx=>{
++      tx.delete(messages).where(eq(messages.chatId,id)).run();
++      tx.delete(chats).where(eq(chats.id,id)).run();
++    });
++  },
++};
++export const chatStore: typeof sqliteChatStore = process.env.VANE_MATRIXONE_URL ? matrixOneChatStore(process.env.VANE_MATRIXONE_URL) : sqliteChatStore;
+diff --git a/src/lib/db/matrixone-chat-store.ts b/src/lib/db/matrixone-chat-store.ts
+new file mode 100644
+index 0000000..aaf9da2
+--- /dev/null
++++ b/src/lib/db/matrixone-chat-store.ts
+@@ -0,0 +1,66 @@
++import mysql, { type PoolConnection, type RowDataPacket } from 'mysql2/promise';
++import type { Chat, Message, NewChat, NewMessage } from './chat-store';
++
++const schema = [
++  "CREATE TABLE IF NOT EXISTS chats (id VARCHAR(1024) PRIMARY KEY, title LONGTEXT NOT NULL, createdAt VARCHAR(64) NOT NULL, sources JSON DEFAULT ('[]'), files JSON DEFAULT ('[]'))",
++  "CREATE TABLE IF NOT EXISTS messages (id BIGINT PRIMARY KEY AUTO_INCREMENT, messageId VARCHAR(1024) NOT NULL, chatId VARCHAR(1024) NOT NULL, backendId TEXT NOT NULL, `query` LONGTEXT NOT NULL, createdAt VARCHAR(64) NOT NULL, responseBlocks JSON DEFAULT ('[]'), status VARCHAR(32) DEFAULT 'answering', INDEX ix_chat_message (chatId,messageId))",
++];
++
++export function matrixOneChatStore(url: string) {
++  const pool = mysql.createPool(url);
++  let ready: Promise<void> | undefined;
++  async function initialize() {
++    const [rows]=await pool.query<RowDataPacket[]>('SELECT VERSION() AS version');
++    if (!String(rows[0].version).toLowerCase().includes('matrixone')) throw Error('Expected MatrixOne for chat storage');
++    for (const sql of schema) await pool.query(sql);
++  }
++  async function initialized() {
++    ready ??= initialize().catch(error=>{ready=undefined;throw error;});
++    await ready;
++  }
++  const publicNames: Record<string, string> = {
++    messageid: 'messageId', chatid: 'chatId', backendid: 'backendId',
++    createdat: 'createdAt', responseblocks: 'responseBlocks',
++  };
++  async function select<T>(sql: string,args: (string|number)[] = []) {
++    await initialized();
++    const [rows]=await pool.query<RowDataPacket[]>(sql,args);
++    return rows.map(row => Object.fromEntries(
++      Object.entries(row).map(([name, value]) => [publicNames[name] ?? name, value])
++    )) as T[];
++  }
++  async function transaction(operation: (conn: PoolConnection)=>Promise<void>) {
++    await initialized();
++    const conn=await pool.getConnection();
++    try {await conn.beginTransaction(); await operation(conn); await conn.commit();}
++    catch(error){await conn.rollback();throw error;}
++    finally{conn.release();}
++  }
++  return {
++    list: ()=>select<Chat>('SELECT * FROM chats ORDER BY createdAt,id'),
++    async find(id:string){return (await select<Chat>('SELECT * FROM chats WHERE id=?',[id]))[0];},
++    async create(row:NewChat){
++      await initialized();
++      await pool.query('INSERT INTO chats(id,title,createdAt,sources,files) VALUES(?,?,?,?,?)',[row.id,row.title,row.createdAt,JSON.stringify(row.sources??[]),JSON.stringify(row.files??[])]);
++    },
++    listMessages: (id:string)=>select<Message>('SELECT * FROM messages WHERE chatId=? ORDER BY id',[id]),
++    async findMessage(chatId:string,messageId:string){return (await select<Message>('SELECT * FROM messages WHERE chatId=? AND messageId=? ORDER BY id LIMIT 1',[chatId,messageId]))[0];},
++    async addMessage(row:NewMessage){
++      await initialized();
++      await pool.query('INSERT INTO messages(messageId,chatId,backendId,`query`,createdAt,responseBlocks,status) VALUES(?,?,?,?,?,?,?)',[row.messageId,row.chatId,row.backendId,row.query,row.createdAt,JSON.stringify(row.responseBlocks??[]),row.status??'answering']);
++    },
++    async resetMessage(chatId:string,messageId:string,id:number,backendId:string){
++      await transaction(async conn=>{
++        await conn.query('DELETE FROM messages WHERE chatId=? AND id>?',[chatId,id]);
++        await conn.query("UPDATE messages SET status='answering',backendId=?,responseBlocks='[]' WHERE chatId=? AND messageId=?",[backendId,chatId,messageId]);
++      });
++    },
++    async complete(chatId:string,messageId:string,blocks:Message['responseBlocks']){
++      await initialized();await pool.query("UPDATE messages SET status='completed',responseBlocks=? WHERE chatId=? AND messageId=?",[JSON.stringify(blocks),chatId,messageId]);
++    },
++    async remove(id:string){await transaction(async conn=>{
++      await conn.query('DELETE FROM messages WHERE chatId=?',[id]);
++      await conn.query('DELETE FROM chats WHERE id=?',[id]);
++    });},
++  };
++}

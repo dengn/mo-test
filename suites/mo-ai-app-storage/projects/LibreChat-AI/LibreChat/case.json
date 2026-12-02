@@ -1,0 +1,52 @@
+{
+  "project": "LibreChat-AI/LibreChat",
+  "key": "librechat",
+  "app_commit": "b59574c6a65270b08475bd3abaa23d1dcabb312d",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "librechat",
+  "workload": "通过租户上下文添加并查询收藏工具",
+  "upstream": "https://github.com/LibreChat-AI/LibreChat/tree/b59574c6a65270b08475bd3abaa23d1dcabb312d",
+  "adaptation": "patches/librechat.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/librechat-bun-lock.patch",
+    "patches/dependency-locks/librechat-npm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "bun.lock",
+    "package-lock.json",
+    "packages/data-schemas/package.json",
+    "packages/data-schemas/src/methods/favorite.ts",
+    "packages/data-schemas/src/methods/matrixone-favorite.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "librechat-venv",
+      "overrides": "history/runs/8992e9ae3ca9a3f54cc9bd09f41b1f45c5746d5f0e1f19783118be61689662e2.json",
+      "arguments": [
+        "librechat",
+        "sweep_librechat_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "librechat-venv",
+      "overrides": "history/runs/8992e9ae3ca9a3f54cc9bd09f41b1f45c5746d5f0e1f19783118be61689662e2.json",
+      "arguments": [
+        "librechat",
+        "sweep_capacity_librechat_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_librechat.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "librechat",
+        "case_librechat_<unique>"
+      ]
+    }
+  }
+}

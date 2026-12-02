@@ -1,0 +1,28 @@
+{
+  "project": "huggingface/chat-ui",
+  "package_manager": "npm",
+  "lockfile": "package-lock.json",
+  "changed_manifest": "package.json",
+  "declared": {
+    "mysql2": "^3.26.0"
+  },
+  "missing_from_primary_lock": [],
+  "primary_lock_sha256": "f8e237930dbd745496f248322c4e6a643a938b730be8b093311b2d6d961e5426",
+  "npm_version": "11.9.0",
+  "application_commit": "62690d1f24a705b7712ae93e9b5148406d7f8f34",
+  "lock_matches_direct_specs": true,
+  "clean_install_dry_run_exit": 0,
+  "dependency_tree_exit": 0,
+  "resolved_dependency_tree": {
+    "version": "0.20.0",
+    "name": "chat-ui",
+    "dependencies": {
+      "mysql2": {
+        "version": "3.26.0",
+        "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.26.0.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "result_lock_sha256": "f8e237930dbd745496f248322c4e6a643a938b730be8b093311b2d6d961e5426"
+}

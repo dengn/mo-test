@@ -1,0 +1,45 @@
+{
+  "project": "pezzolabs/pezzo",
+  "key": "pezzo",
+  "app_commit": "5bd81aa054800f876d0924f867382565dbc7ca1e",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "pezzo",
+  "workload": "发布并查询提示词环境版本",
+  "upstream": "https://github.com/pezzolabs/pezzo/tree/5bd81aa054800f876d0924f867382565dbc7ca1e",
+  "adaptation": "patches/pezzo.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "apps/server/prisma/matrixone-schema.mjs"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "pezzo-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "pezzo",
+        "sweep_pezzo_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "pezzo-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "pezzo",
+        "sweep_capacity_pezzo_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_pezzo.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "pezzo",
+        "case_pezzo_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "project": "HumanSignal/label-studio",
+  "key": "labelstudio",
+  "app_commit": "03dfd885fb77a68f249a9b6fdd151a033c26723e",
+  "matrixone_commit": "32ffdd4ac2722972be184af63906c8f23901e323",
+  "source_checkout": "label-studio",
+  "workload": "使用应用项目、任务及标注模型",
+  "upstream": "https://github.com/HumanSignal/label-studio/tree/03dfd885fb77a68f249a9b6fdd151a033c26723e",
+  "adaptation": "patches/label-studio.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "label_studio/core/migration_helpers.py",
+    "label_studio/core/mysql_migration_index.py",
+    "label_studio/io_storages/migrations/0017_auto_20240731_1638.py",
+    "label_studio/projects/migrations/0033_projects_soft_delete_indexes_async.py",
+    "label_studio/tasks/migrations/0044_auto_20230907_0155.py",
+    "label_studio/tasks/migrations/0052_auto_20241030_1757.py",
+    "label_studio/tasks/migrations/0054_add_brin_index_updated_at.py",
+    "label_studio/tasks/migrations/0055_task_proj_octlen_idx_async.py",
+    "label_studio/tasks/migrations/0057_annotation_proj_result_octlen_idx_async.py",
+    "label_studio/tasks/migrations/0063_task_import_id.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "labelstudio-venv",
+      "overrides": "history/runs/8ec413dfbe08f24570c07914e7db7bc3d665d88ed2a9e67fcf86f4d39e75529f.json",
+      "arguments": [
+        "labelstudio",
+        "sweep_labelstudio_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "labelstudio-venv",
+      "overrides": "history/runs/2878396fd7e9aa6806547e189aa76d13ebebf5afc66a3995bbdf7959a2197685.json",
+      "arguments": [
+        "labelstudio",
+        "sweep_capacity_labelstudio_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_labelstudio.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "labelstudio",
+        "case_labelstudio_<unique>"
+      ]
+    }
+  }
+}

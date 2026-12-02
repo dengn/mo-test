@@ -1,0 +1,46 @@
+{
+  "project": "NousResearch/hermes-agent",
+  "key": "hermesagent",
+  "app_commit": "a1c258492970ab6e22ec06bd3344c2261045b8db",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "hermesagent",
+  "workload": "保存并加载 CLI 会话目标",
+  "upstream": "https://github.com/NousResearch/hermes-agent/tree/a1c258492970ab6e22ec06bd3344c2261045b8db",
+  "adaptation": "patches/hermesagent.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "hermes_cli/goals.py",
+    "hermes_cli/matrixone_goals.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "hermesagent-venv",
+      "overrides": "history/runs/9b91d33c2d69feab759f690d86b2a82c5f931b8b4b21bfda41fe484efc79e70a.json",
+      "arguments": [
+        "hermesagent",
+        "sweep_hermesagent_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "hermesagent-venv",
+      "overrides": "history/runs/fc0418becc175a7db5c42b6c8f8729a004733ba5d4a6e23aa767f9f87cce65cc.json",
+      "arguments": [
+        "hermesagent",
+        "sweep_capacity_hermesagent_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_hermesagent.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "hermesagent",
+        "case_hermesagent_<unique>"
+      ]
+    }
+  }
+}

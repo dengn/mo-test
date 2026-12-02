@@ -1,0 +1,54 @@
+{
+  "project": "MemTensor/MemOS",
+  "key": "memos",
+  "app_commit": "adcb9f270c982f2b9ff8db9714792829d3bd6ab8",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "memos",
+  "workload": "注册用户、创建并查询其记忆立方体",
+  "upstream": "https://github.com/MemTensor/MemOS/tree/adcb9f270c982f2b9ff8db9714792829d3bd6ab8",
+  "adaptation": "patches/MemOS.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/memos/configs/mem_reader.py",
+    "src/memos/configs/mem_user.py",
+    "src/memos/mem_os/core.py",
+    "src/memos/mem_user/factory.py",
+    "src/memos/mem_user/matrixone.py",
+    "src/memos/mem_user/persistent_factory.py",
+    "tests/mem_user/test_matrixone.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "venv",
+      "overrides": "history/runs/0d409b991168fcf0c09ee074d15ac56a06d5b722d485849cc82190bb7d217cc0.json",
+      "arguments": [
+        "memos",
+        "sweep_memos_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "venv",
+      "overrides": "history/runs/d3f3c3cfbcf27651cad7fabf3f3794129f21ba7192f27280d4db1b56236fd40f.json",
+      "arguments": [
+        "memos",
+        "sweep_capacity_memos_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/memos_app.py",
+      "runner": "bench/memos_app.py",
+      "arguments": [
+        "memos_dec_app_<unique>"
+      ],
+      "second_invocation": [
+        "memos_dec_app_<unique>",
+        "cold"
+      ]
+    }
+  }
+}

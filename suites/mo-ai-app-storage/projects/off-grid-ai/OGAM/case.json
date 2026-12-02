@@ -1,0 +1,50 @@
+{
+  "project": "off-grid-ai/OGAM",
+  "key": "ogam",
+  "app_commit": "25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "ogam",
+  "workload": "创建和查询 RAG 文档成员记录",
+  "upstream": "https://github.com/off-grid-ai/OGAM/tree/25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90",
+  "adaptation": "patches/ogam.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/ogam-npm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package-lock.json",
+    "package.json",
+    "src/services/rag/database.node.ts",
+    "src/services/rag/database.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "ogam-venv",
+      "overrides": "history/runs/125961c8d4628c4e7bebc99d2d066fc12a5729f5cb5df64609c87d88237ffdc1.json",
+      "arguments": [
+        "ogam",
+        "sweep_ogam_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "ogam-venv",
+      "overrides": "history/runs/125961c8d4628c4e7bebc99d2d066fc12a5729f5cb5df64609c87d88237ffdc1.json",
+      "arguments": [
+        "ogam",
+        "sweep_capacity_ogam_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_ogam.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "ogam",
+        "case_ogam_<unique>"
+      ]
+    }
+  }
+}

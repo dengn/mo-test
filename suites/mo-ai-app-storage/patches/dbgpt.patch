@@ -1,0 +1,145 @@
+diff --git a/packages/dbgpt-app/src/dbgpt_app/base.py b/packages/dbgpt-app/src/dbgpt_app/base.py
+index 973d016..5278a32 100644
+--- a/packages/dbgpt-app/src/dbgpt_app/base.py
++++ b/packages/dbgpt-app/src/dbgpt_app/base.py
+@@ -73,7 +73,7 @@ def _initialize_db_storage(param: ServiceConfig, system_app: SystemApp):
+         db_name = db_config.database
+     else:
+         raise ValueError(
+-            "DB-GPT only support SQLite, MySQL and OceanBase database as metadata "
++            "DB-GPT supports SQLite, MySQL, MatrixOne and OceanBase as a metadata "
+             "storage database"
+         )
+ 
+@@ -184,7 +184,7 @@ def _initialize_db(
+     )
+ 
+     default_meta_data_path = os.path.join(PILOT_PATH, "meta_data")
+-    if db_type == "mysql":
++    if db_type in {"mysql", "matrixone"}:
+         # Try to create database, if failed, will raise exception
+         _create_mysql_database(db_name, db_url, try_to_create_db)
+     elif db_type == "oceanbase":
+diff --git a/packages/dbgpt-core/src/dbgpt/storage/chat_history/chat_history_db.py b/packages/dbgpt-core/src/dbgpt/storage/chat_history/chat_history_db.py
+index 029db24..93da7bf 100644
+--- a/packages/dbgpt-core/src/dbgpt/storage/chat_history/chat_history_db.py
++++ b/packages/dbgpt-core/src/dbgpt/storage/chat_history/chat_history_db.py
+@@ -17,11 +17,26 @@ from sqlalchemy import (
+     text,
+ )
+ 
++from sqlalchemy.dialects.mysql import LONGTEXT
++from sqlalchemy.types import TypeDecorator
++
+ from dbgpt.storage.metadata import BaseDao, Model, ensure_column
+ 
+ logger = logging.getLogger(__name__)
+ 
+ 
++class ChatHistoryText(TypeDecorator):
++    """Use MatrixOne's large-text type for the history columns declared up to 2 GiB."""
++
++    impl = Text
++    cache_ok = True
++
++    def load_dialect_impl(self, dialect):
++        if getattr(dialect, "is_matrixone", False):
++            return dialect.type_descriptor(LONGTEXT())
++        return super().load_dialect_impl(dialect)
++
++
+ class ChatHistoryEntity(Model):
+     """Chat history entity."""
+ 
+@@ -40,14 +55,14 @@ class ChatHistoryEntity(Model):
+     )
+     chat_mode = Column(String(255), nullable=False, comment="Conversation scene mode")
+     summary = Column(
+-        Text(length=2**31 - 1), nullable=False, comment="Conversation record summary"
++        ChatHistoryText(length=2**31 - 1), nullable=False, comment="Conversation record summary"
+     )
+     user_name = Column(String(255), nullable=True, comment="interlocutor")
+     messages = Column(
+-        Text(length=2**31 - 1), nullable=True, comment="Conversation details"
++        ChatHistoryText(length=2**31 - 1), nullable=True, comment="Conversation details"
+     )
+     message_ids = Column(
+-        Text(length=2**31 - 1), nullable=True, comment="Message ids, split by comma"
++        ChatHistoryText(length=2**31 - 1), nullable=True, comment="Message ids, split by comma"
+     )
+     sys_code = Column(String(128), index=True, nullable=True, comment="System code")
+     gmt_created = Column(DateTime, default=datetime.now, comment="Record creation time")
+@@ -79,7 +94,7 @@ class ChatHistoryMessageEntity(Model):
+     index = Column(Integer, nullable=False, comment="Message index")
+     round_index = Column(Integer, nullable=False, comment="Message round index")
+     message_detail = Column(
+-        Text(length=2**31 - 1), nullable=True, comment="Message details, json format"
++        ChatHistoryText(length=2**31 - 1), nullable=True, comment="Message details, json format"
+     )
+     trace_id = Column(
+         String(128),
+diff --git a/packages/dbgpt-core/src/dbgpt/storage/chat_history/migrations/matrixone_history_text.sql b/packages/dbgpt-core/src/dbgpt/storage/chat_history/migrations/matrixone_history_text.sql
+new file mode 100644
+index 0000000..41f97b7
+--- /dev/null
++++ b/packages/dbgpt-core/src/dbgpt/storage/chat_history/migrations/matrixone_history_text.sql
+@@ -0,0 +1,4 @@
++ALTER TABLE chat_history MODIFY COLUMN summary LONGTEXT NOT NULL COMMENT 'Conversation record summary';
++ALTER TABLE chat_history MODIFY COLUMN messages LONGTEXT NULL COMMENT 'Conversation details';
++ALTER TABLE chat_history MODIFY COLUMN message_ids LONGTEXT NULL COMMENT 'Message ids, split by comma';
++ALTER TABLE chat_history_message MODIFY COLUMN message_detail LONGTEXT NULL COMMENT 'Message details, json format';
+diff --git a/packages/dbgpt-ext/src/dbgpt_ext/datasource/rdbms/conn_matrixone.py b/packages/dbgpt-ext/src/dbgpt_ext/datasource/rdbms/conn_matrixone.py
+new file mode 100644
+index 0000000..1c79a76
+--- /dev/null
++++ b/packages/dbgpt-ext/src/dbgpt_ext/datasource/rdbms/conn_matrixone.py
+@@ -0,0 +1,37 @@
++"""MatrixOne metadata and SQL datasource connector."""
++
++from dataclasses import dataclass, field
++from typing import Type
++
++from dbgpt.core.awel.flow import TAGS_ORDER_HIGH, ResourceCategory, auto_register_resource
++from dbgpt.datasource.rdbms.base import RDBMSDatasourceParameters
++from dbgpt.util.i18n_utils import _
++
++from .conn_mysql import MySQLConnector
++
++
++@auto_register_resource(
++    label=_("MatrixOne datasource"),
++    category=ResourceCategory.DATABASE,
++    tags={"order": TAGS_ORDER_HIGH},
++    description=_("MatrixOne transactional and analytical database."),
++)
++@dataclass
++class MatrixOneParameters(RDBMSDatasourceParameters):
++    """Connect to a MatrixOne frontend over its MySQL protocol."""
++
++    __type__ = "matrixone"
++    driver: str = field(default="matrixone+pymysql")
++
++    def create_connector(self) -> "MatrixOneConnector":
++        return MatrixOneConnector.from_parameters(self)
++
++
++class MatrixOneConnector(MySQLConnector):
++    db_type = "matrixone"
++    db_dialect = "mysql"
++    driver = "matrixone+pymysql"
++
++    @classmethod
++    def param_class(cls) -> Type[RDBMSDatasourceParameters]:
++        return MatrixOneParameters
+diff --git a/packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connector_manager.py b/packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connector_manager.py
+index a00189e..c6b15f4 100644
+--- a/packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connector_manager.py
++++ b/packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connector_manager.py
+@@ -85,6 +85,7 @@ class ConnectorManager(BaseComponent):
+             MaxComputeConnector,
+         )
+         from dbgpt_ext.datasource.rdbms.conn_mssql import MSSQLConnector  # noqa: F401
++        from dbgpt_ext.datasource.rdbms.conn_matrixone import MatrixOneConnector  # noqa: F401
+         from dbgpt_ext.datasource.rdbms.conn_mysql import MySQLConnector  # noqa: F401
+         from dbgpt_ext.datasource.rdbms.conn_oceanbase import (  # noqa: F401
+             OceanBaseConnector,

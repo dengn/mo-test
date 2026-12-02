@@ -1,0 +1,45 @@
+{
+  "project": "langwatch/langwatch",
+  "key": "langwatch",
+  "app_commit": "ce24a1aa4317bd17e21472d63cfb7ee7418dc0cd",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "langwatch",
+  "workload": "创建并查询组织提示词标签",
+  "upstream": "https://github.com/langwatch/langwatch/tree/ce24a1aa4317bd17e21472d63cfb7ee7418dc0cd",
+  "adaptation": "patches/langwatch.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "packages/prisma-client/prisma/prompt-tags-schema.mjs"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langwatch-venv",
+      "overrides": "history/runs/58c1d1c2c95bfbd8879bbc461111f91d550ef3de7be4cf5d62a0e41278cb8387.json",
+      "arguments": [
+        "langwatch",
+        "sweep_langwatch_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langwatch-venv",
+      "overrides": "history/runs/0bebf158d7ab02243fc344ad43ebebaa4be6b790a5c01921726e335950f37f50.json",
+      "arguments": [
+        "langwatch",
+        "sweep_capacity_langwatch_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_langwatch.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "langwatch",
+        "case_langwatch_<unique>"
+      ]
+    }
+  }
+}

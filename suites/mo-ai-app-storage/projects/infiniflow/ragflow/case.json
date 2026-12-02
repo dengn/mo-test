@@ -1,0 +1,42 @@
+{
+  "project": "infiniflow/ragflow",
+  "key": "ragflow",
+  "app_commit": "adc72e7d68357e79e5ce83e13f76c037f4c6d14b",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "ragflow",
+  "workload": "创建和读取聊天会话",
+  "upstream": "https://github.com/infiniflow/ragflow/tree/adc72e7d68357e79e5ce83e13f76c037f4c6d14b",
+  "adaptation": "patches/ragflow.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "internal/dao/chat_session_test.go"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "venv",
+      "overrides": "history/runs/a529a5e9da99671825febd50ded4de5f188bfd2ba055a1e8869181a60024946a.json",
+      "arguments": [
+        "ragflow",
+        "sweep_ragflow_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "venv",
+      "overrides": "history/runs/a529a5e9da99671825febd50ded4de5f188bfd2ba055a1e8869181a60024946a.json",
+      "arguments": [
+        "ragflow",
+        "sweep_capacity_ragflow_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/ragflow_runner.py",
+      "runner": "bench/ragflow_runner.py",
+      "arguments": []
+    }
+  }
+}

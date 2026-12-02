@@ -1,0 +1,45 @@
+{
+  "project": "semantica-agi/semantica",
+  "key": "semantica",
+  "app_commit": "a71639c3b6456dce8fde70108970459f54cf42f7",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "semantica",
+  "workload": "保存并读取结构化实体提取缓存",
+  "upstream": "https://github.com/semantica-agi/semantica/tree/a71639c3b6456dce8fde70108970459f54cf42f7",
+  "adaptation": "patches/semantica.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "semantica/semantic_extract/matrixone_cache.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "semantica-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "semantica",
+        "sweep_semantica_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "semantica-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "semantica",
+        "sweep_capacity_semantica_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_semantica.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "semantica",
+        "case_semantica_<unique>"
+      ]
+    }
+  }
+}

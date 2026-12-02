@@ -1,0 +1,43 @@
+{
+  "project": "basicmachines-co/basic-memory",
+  "key": "basic",
+  "app_commit": "31142105366a9715ed13f400c8443934ba4f4290",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "basic-memory",
+  "workload": "知识项目仓库写入和查询",
+  "upstream": "https://github.com/basicmachines-co/basic-memory/tree/31142105366a9715ed13f400c8443934ba4f4290",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "basic-venv",
+      "overrides": "history/runs/a405b8d7b046e8ec376f5acd334abacde6cc20b0100bba148898cb929c342e86.json",
+      "arguments": [
+        "basic",
+        "sweep_basic_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "basic-venv",
+      "overrides": "history/runs/26db8de6e714f59e1ac139ed3a93e7a8fb8cdec82f8fe9bddbbf9d1733e43328.json",
+      "arguments": [
+        "basic",
+        "sweep_capacity_basic_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_basic.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "basic",
+        "case_basic_<unique>"
+      ]
+    }
+  }
+}

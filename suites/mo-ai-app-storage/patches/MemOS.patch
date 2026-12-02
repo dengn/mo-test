@@ -1,0 +1,233 @@
+diff --git a/src/memos/configs/mem_reader.py b/src/memos/configs/mem_reader.py
+index 5bbcfa0c..0921b1d9 100644
+--- a/src/memos/configs/mem_reader.py
++++ b/src/memos/configs/mem_reader.py
+@@ -56,7 +56,7 @@ class BaseMemReaderConfig(BaseConfig):
+         description="whether remove example in memory extraction prompt to save token",
+     )
+ 
+-    chat_chunker: dict[str, Any] = Field(
++    chat_chunker: dict[str, Any] | None = Field(
+         default=None, description="Configuration for the MemReader chat chunk strategy"
+     )
+ 
+diff --git a/src/memos/configs/mem_user.py b/src/memos/configs/mem_user.py
+index 6e1ca420..cd6a0db5 100644
+--- a/src/memos/configs/mem_user.py
++++ b/src/memos/configs/mem_user.py
+@@ -31,6 +31,12 @@ class MySQLUserManagerConfig(BaseUserManagerConfig):
+     charset: str = Field(default="utf8mb4", description="MySQL charset")
+ 
+ 
++class MatrixOneUserManagerConfig(MySQLUserManagerConfig):
++    """MatrixOne connection over its MySQL-compatible port."""
++
++    port: int = Field(default=6001, description="MatrixOne frontend port")
++
++
+ class RedisUserManagerConfig(BaseUserManagerConfig):
+     """Redis user manager configuration."""
+ 
+@@ -53,6 +59,7 @@ class UserManagerConfigFactory(BaseModel):
+     backend_to_class: ClassVar[dict[str, Any]] = {
+         "sqlite": SQLiteUserManagerConfig,
+         "mysql": MySQLUserManagerConfig,
++        "matrixone": MatrixOneUserManagerConfig,
+         "redis": RedisUserManagerConfig,
+     }
+ 
+diff --git a/src/memos/mem_os/core.py b/src/memos/mem_os/core.py
+index 3ede965d..3126ecb1 100644
+--- a/src/memos/mem_os/core.py
++++ b/src/memos/mem_os/core.py
+@@ -23,6 +23,7 @@ from memos.mem_scheduler.schemas.task_schemas import (
+     PREF_ADD_TASK_LABEL,
+     QUERY_TASK_LABEL,
+ )
++from memos.mem_user.factory import UserManagerFactory
+ from memos.mem_user.user_manager import UserManager, UserRole
+ from memos.memories.activation.item import ActivationMemoryItem
+ from memos.memories.parametric.item import ParametricMemoryItem
+@@ -58,6 +59,12 @@ class MOSCore:
+         # Use provided user_manager or create a new one
+         if user_manager is not None:
+             self.user_manager = user_manager
++        elif config.user_manager.backend == "matrixone":
++            manager_config = config.user_manager
++            if "user_id" not in manager_config.config.model_fields_set:
++                connection = manager_config.config.model_copy(update={"user_id": self.user_id})
++                manager_config = manager_config.model_copy(update={"config": connection})
++            self.user_manager = UserManagerFactory.from_config(manager_config)
+         else:
+             self.user_manager = UserManager(user_id=self.user_id if self.user_id else "root")
+ 
+@@ -338,7 +345,6 @@ class MOSCore:
+         # submit message to scheduler
+         for accessible_mem_cube in accessible_cubes:
+             mem_cube_id = accessible_mem_cube.cube_id
+-            mem_cube = self.mem_cubes[mem_cube_id]
+             if self.enable_mem_scheduler and self.mem_scheduler is not None:
+                 message_item = ScheduleMessageItem(
+                     user_id=target_user_id,
+diff --git a/src/memos/mem_user/factory.py b/src/memos/mem_user/factory.py
+index 060723c8..26fd070c 100644
+--- a/src/memos/mem_user/factory.py
++++ b/src/memos/mem_user/factory.py
+@@ -1,6 +1,7 @@
+ from typing import Any, ClassVar
+ 
+ from memos.configs.mem_user import UserManagerConfigFactory
++from memos.mem_user.matrixone import MatrixOneUserManager
+ from memos.mem_user.mysql_user_manager import MySQLUserManager
+ from memos.mem_user.user_manager import UserManager
+ 
+@@ -9,6 +10,7 @@ class UserManagerFactory:
+     """Factory class for creating user manager instances."""
+ 
+     backend_to_class: ClassVar[dict[str, Any]] = {
++        "matrixone": MatrixOneUserManager,
+         "sqlite": UserManager,
+         "mysql": MySQLUserManager,
+     }
+diff --git a/src/memos/mem_user/persistent_factory.py b/src/memos/mem_user/persistent_factory.py
+index 6a7b4fa1..1dce2aed 100644
+--- a/src/memos/mem_user/persistent_factory.py
++++ b/src/memos/mem_user/persistent_factory.py
+@@ -1,6 +1,7 @@
+ from typing import Any, ClassVar
+ 
+ from memos.configs.mem_user import UserManagerConfigFactory
++from memos.mem_user.matrixone import MatrixOneUserManager
+ from memos.mem_user.mysql_persistent_user_manager import MySQLPersistentUserManager
+ from memos.mem_user.persistent_user_manager import PersistentUserManager
+ from memos.mem_user.redis_persistent_user_manager import RedisPersistentUserManager
+@@ -10,6 +11,7 @@ class PersistentUserManagerFactory:
+     """Factory class for creating persistent user manager instances."""
+ 
+     backend_to_class: ClassVar[dict[str, Any]] = {
++        "matrixone": MatrixOneUserManager,
+         "sqlite": PersistentUserManager,
+         "mysql": MySQLPersistentUserManager,
+         "redis": RedisPersistentUserManager,
+diff --git a/src/memos/mem_user/matrixone.py b/src/memos/mem_user/matrixone.py
+new file mode 100644
+index 00000000..e20895de
+--- /dev/null
++++ b/src/memos/mem_user/matrixone.py
+@@ -0,0 +1,65 @@
++"""MatrixOne storage for the MemOS user, cube, access and configuration models."""
++
++from sqlalchemy import DateTime, Enum, MetaData, String, Text, create_engine
++from sqlalchemy.dialects.mysql import DATETIME, LONGTEXT
++from sqlalchemy.engine import URL, Engine
++from sqlalchemy.orm import sessionmaker
++
++from memos.mem_user.persistent_user_manager import PersistentUserManager
++from memos.mem_user.user_manager import Base
++
++
++def _create_tables(engine: Engine) -> None:
++    # Compile a private copy for MatrixOne; the shared ORM keeps its Python
++    # role enum and datetime conversion on every backend.
++    metadata = MetaData()
++    for table in Base.metadata.sorted_tables:
++        target = table.to_metadata(metadata)
++        for column in target.columns:
++            if isinstance(column.type, DateTime):
++                column.type = DATETIME(fsp=6)
++            elif isinstance(column.type, Enum):
++                column.type = String(20)
++            elif isinstance(column.type, Text) or column.name == "cube_path":
++                column.type = LONGTEXT()
++            elif isinstance(column.type, String) and column.type.length is None:
++                column.type = String(16383)
++    metadata.create_all(engine)
++
++
++class MatrixOneUserManager(PersistentUserManager):
++    """Use the original MemOS ORM methods against MatrixOne via its MySQL protocol."""
++
++    def __init__(
++        self,
++        user_id: str,
++        host: str,
++        port: int,
++        username: str,
++        password: str,
++        database: str,
++        charset: str,
++    ) -> None:
++        url = URL.create(
++            "mysql+pymysql",
++            username=username,
++            password=password,
++            host=host,
++            port=port,
++            database=database,
++            query={"charset": charset},
++        )
++        self.engine = create_engine(url, pool_pre_ping=True)
++        try:
++            with self.engine.connect() as connection:
++                version = connection.exec_driver_sql("SELECT VERSION()").scalar_one()
++            if "matrixone" not in version.lower():
++                raise ValueError("The configured endpoint must be a MatrixOne database")
++            _create_tables(self.engine)
++            self.SessionLocal = sessionmaker(autoflush=False, bind=self.engine)
++            self._init_root_user(user_id)
++            if self.get_user(user_id) is None:
++                raise ValueError("The configured MatrixOne user could not be initialized")
++        except Exception:
++            self.engine.dispose()
++            raise
+diff --git a/tests/mem_user/test_matrixone.py b/tests/mem_user/test_matrixone.py
+new file mode 100644
+index 00000000..dc12866c
+--- /dev/null
++++ b/tests/mem_user/test_matrixone.py
+@@ -0,0 +1,45 @@
++import os
++
++import pytest
++
++from memos.configs.mem_user import UserManagerConfigFactory
++from memos.mem_user.factory import UserManagerFactory
++from memos.mem_user.persistent_factory import PersistentUserManagerFactory
++from memos.mem_user.user_manager import UserRole
++
++
++def test_matrixone_backend_registration():
++    config = UserManagerConfigFactory(backend="matrixone", config={})
++    assert config.config.port == 6001
++    assert "matrixone" in UserManagerFactory.backend_to_class
++    assert "matrixone" in PersistentUserManagerFactory.backend_to_class
++
++
++def test_matrixone_persisted_root():
++    database = os.getenv("MEMOS_TEST_MATRIXONE_DATABASE")
++    if not database:
++        pytest.skip("Needs a dedicated MatrixOne test database")
++    config = UserManagerConfigFactory(
++        backend="matrixone",
++        config={
++            "host": "127.0.0.1",
++            "port": int(os.getenv("MEMOS_TEST_MATRIXONE_PORT", "6001")),
++            "password": os.environ["MEMOS_TEST_PASSWORD"],
++            "database": database,
++        },
++    )
++    manager = PersistentUserManagerFactory.from_config(config)
++    try:
++        assert manager.get_user("root").role is UserRole.ROOT
++    finally:
++        manager.close()
++
++
++def test_mos_config_defaults_round_trip():
++    from pathlib import Path
++
++    from memos import MOSConfig
++
++    sample = Path(__file__).resolve().parents[2] / "examples/data/config/simple_memos_config.json"
++    config = MOSConfig.model_validate_json(sample.read_text())
++    assert MOSConfig.model_validate_json(config.model_dump_json()) == config

@@ -1,0 +1,47 @@
+{
+  "project": "JoshuaC215/agent-service-toolkit",
+  "key": "toolkit",
+  "app_commit": "ab558df54842099b36347c15c630c16ffa96cb15",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "agent-service-toolkit",
+  "workload": "保存和重载短期记忆检查点",
+  "upstream": "https://github.com/JoshuaC215/agent-service-toolkit/tree/ab558df54842099b36347c15c630c16ffa96cb15",
+  "adaptation": "patches/agent-service-toolkit.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/core/settings.py",
+    "src/memory/__init__.py",
+    "src/memory/matrixone.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "toolkit-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "toolkit",
+        "sweep_toolkit_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "toolkit-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "toolkit",
+        "sweep_capacity_toolkit_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_toolkit.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "toolkit",
+        "case_toolkit_<unique>"
+      ]
+    }
+  }
+}

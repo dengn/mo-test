@@ -1,0 +1,219 @@
+diff --git a/extensions/team-reports/package.json b/extensions/team-reports/package.json
+index af44fb0..c720161 100644
+--- a/extensions/team-reports/package.json
++++ b/extensions/team-reports/package.json
+@@ -20,6 +20,7 @@
+     }
+   },
+   "dependencies": {
++    "sync-mysql": "^3.0.1",
+     "zod": "4.6.7"
+   },
+   "openclaw": {
+diff --git a/extensions/team-reports/src/run-journal.ts b/extensions/team-reports/src/run-journal.ts
+new file mode 100644
+index 0000000..23f2e0a
+--- /dev/null
++++ b/extensions/team-reports/src/run-journal.ts
+@@ -0,0 +1,79 @@
++import { createRequire } from "node:module";
++import type { SQLInputValue } from "node:sqlite";
++import type { ReportRun, TeamReportsOperations } from "./store-contract.js";
++import { runPeriodsSchema, runStatsSchema } from "./store-schema.js";
++
++interface Statements {
++  prepare(sql: string): {
++    run(...args: SQLInputValue[]): {changes: number | bigint};
++    all(...args: SQLInputValue[]): Record<string, unknown>[];
++  };
++}
++
++export class ReportRunJournal {
++  constructor(private db: Statements, private dispose?: () => void) {}
++
++  start(run: TeamReportsOperations["startRun"]["input"]): void {
++    this.db.prepare("INSERT INTO team_reports_runs(id,kind,started_at_ms,status,periods_json) VALUES(?,?,?,'running',?)")
++      .run(run.id, run.kind, run.startedAtMs, JSON.stringify(run.periods));
++  }
++
++  finish(id: string, result: TeamReportsOperations["finishRun"]["input"]["result"]): void {
++    const updated = this.db.prepare("UPDATE team_reports_runs SET finished_at_ms=?,status=?,stats_json=?,error=? WHERE id=? AND status='running'")
++      .run(result.finishedAtMs,result.status,result.stats ? JSON.stringify(result.stats) : null,result.error?.slice(0,2000) ?? null,id);
++    if (Number(updated.changes) !== 1) throw new Error(`Team Reports run ${id} is not running.`);
++  }
++
++  list(limit: number, filter: TeamReportsOperations["listRuns"]["input"]["filter"]): ReportRun[] {
++    const where = [];
++    const args: SQLInputValue[] = [];
++    if (filter.kind) { where.push("kind=?"); args.push(filter.kind); }
++    if (filter.status) { where.push("status=?"); args.push(filter.status); }
++    const condition = where.length ? " WHERE "+where.join(" AND ") : "";
++    return this.db.prepare("SELECT * FROM team_reports_runs"+condition+" ORDER BY started_at_ms DESC,id ASC LIMIT ?")
++      .all(...args,limit).map(row => ({
++        id: String(row.id), kind: row.kind as ReportRun["kind"], startedAtMs: Number(row.started_at_ms),
++        finishedAtMs: row.finished_at_ms == null ? null : Number(row.finished_at_ms), status: row.status as ReportRun["status"],
++        periods: runPeriodsSchema.parse(JSON.parse(String(row.periods_json))),
++        stats: row.stats_json == null ? null : runStatsSchema.parse(JSON.parse(String(row.stats_json))),
++        error: row.error == null ? null : String(row.error),
++      }));
++  }
++
++  prune(cutoff: number): number {
++    return Number(this.db.prepare("DELETE FROM team_reports_runs WHERE started_at_ms<? AND status!='running'").run(cutoff).changes);
++  }
++
++  close(): void { this.dispose?.(); }
++}
++
++export function openReportRunJournal(sqlite: Statements, url?: string): ReportRunJournal {
++  if (!url) return new ReportRunJournal(sqlite);
++  const endpoint = new URL(url);
++  if (endpoint.protocol !== "matrixone:" || endpoint.pathname.length < 2) throw new Error("Expected a MatrixOne database for this team's report runs");
++  const Client = createRequire(import.meta.url)("sync-mysql");
++  const db = new Client({host:endpoint.hostname,port:Number(endpoint.port || 6001),database:decodeURIComponent(endpoint.pathname.slice(1)),
++    user:decodeURIComponent(endpoint.username),password:decodeURIComponent(endpoint.password),charset:"UTF8MB4"});
++  try {
++    db.query(`CREATE TABLE IF NOT EXISTS team_reports_runs (
++      id VARCHAR(512) PRIMARY KEY,kind VARCHAR(32) NOT NULL,started_at_ms BIGINT NOT NULL,finished_at_ms BIGINT,
++      status VARCHAR(16) NOT NULL,periods_json LONGTEXT NOT NULL,stats_json LONGTEXT,error TEXT,INDEX run_started(started_at_ms))`);
++    const columns = () => new Map<string, string>(db.query("SHOW COLUMNS FROM team_reports_runs")
++      .map((row: {Field: string; Type: string}) => [row.Field, row.Type.toLowerCase()]));
++    const original = columns();
++    for (const [name, definition] of [["periods_json", "LONGTEXT NOT NULL"], ["stats_json", "LONGTEXT"]] as const) {
++      if (original.get(name) === "longtext") continue;
++      try {
++        db.query(`ALTER TABLE team_reports_runs MODIFY COLUMN ${name} ${definition}`);
++      } catch (error) {
++        if (columns().get(name) !== "longtext") throw error;
++      }
++    }
++  } catch (error) {
++    db.dispose();
++    throw error;
++  }
++  return new ReportRunJournal({prepare(sql) {
++    return {run:(...args)=>({changes:db.query(sql,args).affectedRows}),all:(...args)=>db.query(sql,args)};
++  }},()=>db.dispose());
++}
+diff --git a/extensions/team-reports/src/store.worker.ts b/extensions/team-reports/src/store.worker.ts
+index 71f8e3e..e839b99 100644
+--- a/extensions/team-reports/src/store.worker.ts
++++ b/extensions/team-reports/src/store.worker.ts
+@@ -1,3 +1,4 @@
++import { openReportRunJournal } from "./run-journal.js";
+ import {
+   jsonPathValue,
+   runEngineWorkerWrite,
+@@ -30,8 +31,6 @@ import { TEAM_REPORTS_WRITES } from "./store-contract.js";
+ import { openTeamReportsConnection } from "./store-database.js";
+ import {
+   reportDocumentSchema,
+-  runPeriodsSchema,
+-  runStatsSchema,
+   summaryDocumentSchema,
+ } from "./store-schema.js";
+ import type { DiscordMessage, GithubItem, Period, ReportDocument } from "./types.js";
+@@ -99,12 +98,16 @@ function readPeriod(row: Pick<PeriodRow, "data_json" | "summary_json">) {
+ 
+ class TeamReportsDatabase {
+   private readonly query;
++  private readonly journal;
++  readonly close: () => void;
+ 
+   constructor(
+     private readonly db: EngineConnection,
+-    readonly close: () => void,
++    close: () => void,
+     input: DatabaseEngineInput,
+   ) {
++    this.journal = openReportRunJournal(db,process.env.OPENCLAW_TEAM_REPORT_RUNS_MATRIXONE_URL);
++    this.close = () => {try { this.journal.close(); } finally { close(); }};
+     this.query = getNodeSqliteKysely<ReportsDatabase>(db);
+     // Collection scratch belongs to this connection; restart/close discards it.
+     withEngineStoreAdmission(() =>
+@@ -468,64 +471,15 @@ class TeamReportsDatabase {
+   }
+ 
+   startRun(run: TeamReportsOperations["startRun"]["input"]): void {
+-    executeSqliteQuerySync(
+-      this.db,
+-      this.query.insertInto("team_reports_runs").values({
+-        id: run.id,
+-        kind: run.kind,
+-        started_at_ms: run.startedAtMs,
+-        finished_at_ms: null,
+-        status: "running",
+-        periods_json: JSON.stringify(run.periods),
+-        stats_json: null,
+-        error: null,
+-      }),
+-    );
++    this.journal.start(run);
+   }
+ 
+   finishRun(id: string, result: TeamReportsOperations["finishRun"]["input"]["result"]): void {
+-    const updated = executeSqliteQuerySync(
+-      this.db,
+-      this.query
+-        .updateTable("team_reports_runs")
+-        .set({
+-          finished_at_ms: result.finishedAtMs,
+-          status: result.status,
+-          stats_json: result.stats ? JSON.stringify(result.stats) : null,
+-          error: result.error?.slice(0, 2000) ?? null,
+-        })
+-        .where("id", "=", id)
+-        .where("status", "=", "running"),
+-    );
+-    if (updated.numAffectedRows !== 1n) {
+-      throw new Error(`Team Reports run ${id} is not running.`);
+-    }
++    this.journal.finish(id,result);
+   }
+ 
+-  listRuns(
+-    limit = 20,
+-    filter: TeamReportsOperations["listRuns"]["input"]["filter"] = {},
+-  ): ReportRun[] {
+-    let query = this.query.selectFrom("team_reports_runs").selectAll();
+-    if (filter.kind) {
+-      query = query.where("kind", "=", filter.kind);
+-    }
+-    if (filter.status) {
+-      query = query.where("status", "=", filter.status);
+-    }
+-    return executeSqliteQuerySync(
+-      this.db,
+-      query.orderBy("started_at_ms", "desc").orderBy("id", "asc").limit(limit),
+-    ).rows.map((row) => ({
+-      id: row.id,
+-      kind: row.kind,
+-      startedAtMs: row.started_at_ms,
+-      finishedAtMs: row.finished_at_ms,
+-      status: row.status,
+-      periods: runPeriodsSchema.parse(JSON.parse(row.periods_json)),
+-      stats: row.stats_json === null ? null : runStatsSchema.parse(JSON.parse(row.stats_json)),
+-      error: row.error,
+-    }));
++  listRuns(limit=20, filter: TeamReportsOperations["listRuns"]["input"]["filter"] = {}): ReportRun[] {
++    return this.journal.list(limit,filter);
+   }
+ 
+   prune(
+@@ -554,15 +508,7 @@ class TeamReportsDatabase {
+           this.query.deleteFrom("team_reports_person_days").where("day_key", "<", cutoffDay),
+         ).numAffectedRows ?? 0n,
+       ),
+-      runs: Number(
+-        executeSqliteQuerySync(
+-          this.db,
+-          this.query
+-            .deleteFrom("team_reports_runs")
+-            .where("started_at_ms", "<", cutoffMs)
+-            .where("status", "!=", "running"),
+-        ).numAffectedRows ?? 0n,
+-      ),
++      runs: this.journal.prune(cutoffMs),
+     }));
+   }
+ 

@@ -1,0 +1,44 @@
+{
+  "project": "optuna/optuna",
+  "key": "optuna",
+  "app_commit": "a2b99b2537717483c63a307b2fcebf921d6f4f91",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "optuna",
+  "workload": "创建试验、参数和中间值，查询已完成试验",
+  "upstream": "https://github.com/optuna/optuna/tree/a2b99b2537717483c63a307b2fcebf921d6f4f91",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "optuna-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "optuna",
+        "sweep_optuna_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "optuna-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "optuna",
+        "sweep_capacity_optuna_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/optuna_trial.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "Optuna"
+      ]
+    }
+  }
+}

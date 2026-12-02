@@ -1,0 +1,47 @@
+{
+  "project": "cvat-ai/cvat",
+  "key": "cvat",
+  "app_commit": "0eaab8ecfe06e221b1372c864e59c6b9046730e8",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "cvat",
+  "workload": "创建组织邀请并读取成员关系",
+  "upstream": "https://github.com/cvat-ai/cvat/tree/0eaab8ecfe06e221b1372c864e59c6b9046730e8",
+  "adaptation": "patches/cvat.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "cvat/apps/engine/models.py",
+    "cvat/apps/engine/timestamped.py",
+    "cvat/apps/organizations/models.py",
+    "cvat/settings/base.py",
+    "cvat/settings/matrixone.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/4ee5585d6bd17fd7236de2f72759bba7baeae175afbc0563e312e37b942bee9a.json",
+      "arguments": [
+        "cvat",
+        "sweep_cvat_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/180868127542e99f265c6dd5036d13e87ff19d6c717dee73f0fe97da6f9bc734.json",
+      "arguments": [
+        "cvat",
+        "sweep_capacity_cvat_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_cvat.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "cvat",
+        "case_cvat_<unique>"
+      ]
+    }
+  }
+}

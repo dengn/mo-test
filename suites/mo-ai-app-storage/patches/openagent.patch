@@ -1,0 +1,175 @@
+diff --git a/object/adapter.go b/object/adapter.go
+index 6af911b..56f8eaa 100644
+--- a/object/adapter.go
++++ b/object/adapter.go
+@@ -77,6 +77,9 @@ func sqliteDBPath() string {
+ // is listening on port 3306, it transparently falls back to SQLite so that
+ // the binary works out-of-the-box without a MySQL installation.
+ func resolveDatabase(driverName, dataSourceName string) (string, string) {
++	if driverName == "matrixone" {
++		return "mysql", dataSourceName
++	}
+ 	dbName := conf.GetConfigString("dbName")
+ 
+ 	if driverName != "mysql" || dataSourceName != defaultMySQLDataSourceName {
+diff --git a/object/store_favorite.go b/object/store_favorite.go
+index 84c8d3a..2f8e7ac 100644
+--- a/object/store_favorite.go
++++ b/object/store_favorite.go
+@@ -15,6 +15,7 @@
+ package object
+ 
+ import (
++	"github.com/the-open-agent/openagent/object/storefavorite"
+ 	"github.com/the-open-agent/openagent/util"
+ 	"golang.org/x/sync/errgroup"
+ 	"xorm.io/xorm"
+@@ -25,35 +26,15 @@ const (
+ 	FavoriteTypeWatch = "watch"
+ )
+ 
+-// StoreFavorite records that a user has starred or watched a store (agent).
+-// One row per (user, type, target store). Star and Watch share this table,
+-// distinguished by Type.
+-type StoreFavorite struct {
+-	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
+-	Name        string `xorm:"varchar(100) notnull pk" json:"name"`
+-	CreatedTime string `xorm:"varchar(100)" json:"createdTime"`
+-
+-	Type       string `xorm:"varchar(20) index(idx_favorite)" json:"type"`
+-	StoreOwner string `xorm:"varchar(100) index(idx_favorite)" json:"storeOwner"`
+-	StoreName  string `xorm:"varchar(100) index(idx_favorite)" json:"storeName"`
+-}
++type StoreFavorite = storefavorite.StoreFavorite
+ 
+ func IsValidFavoriteType(favoriteType string) bool {
+ 	return favoriteType == FavoriteTypeStar || favoriteType == FavoriteTypeWatch
+ }
+ 
+ func getStoreFavorite(user, favoriteType, storeOwner, storeName string) (*StoreFavorite, error) {
+-	favorite := StoreFavorite{Owner: user, Type: favoriteType, StoreOwner: storeOwner, StoreName: storeName}
+-	existed, err := adapter.engine.Get(&favorite)
+-	if err != nil {
+-		return nil, err
+-	}
+-	if !existed {
+-		return nil, nil
+-	}
+-	return &favorite, nil
++	return storefavorite.Get(adapter.engine, user, favoriteType, storeOwner, storeName)
+ }
+-
+ func IsStoreFavorited(user, favoriteType, storeOwner, storeName string) (bool, error) {
+ 	if user == "" {
+ 		return false, nil
+@@ -87,32 +68,7 @@ func GetStoreWatchers(storeOwner, storeName string) ([]*StoreFavorite, error) {
+ // ToggleStoreFavorite adds the favorite if absent, removes it if present, and
+ // returns whether the store is favorited after the operation.
+ func ToggleStoreFavorite(user, favoriteType, storeOwner, storeName string) (bool, error) {
+-	existing, err := getStoreFavorite(user, favoriteType, storeOwner, storeName)
+-	if err != nil {
+-		return false, err
+-	}
+-
+-	if existing != nil {
+-		_, err = adapter.engine.Where("owner = ? and type = ? and store_owner = ? and store_name = ?", user, favoriteType, storeOwner, storeName).Delete(&StoreFavorite{})
+-		if err != nil {
+-			return false, err
+-		}
+-		return false, nil
+-	}
+-
+-	favorite := &StoreFavorite{
+-		Owner:       user,
+-		Name:        util.GetRandomString(24),
+-		CreatedTime: util.GetCurrentTimeWithMilli(),
+-		Type:        favoriteType,
+-		StoreOwner:  storeOwner,
+-		StoreName:   storeName,
+-	}
+-	_, err = adapter.engine.Insert(favorite)
+-	if err != nil {
+-		return false, err
+-	}
+-	return true, nil
++	return storefavorite.Toggle(adapter.engine, user, favoriteType, storeOwner, storeName, func() string { return util.GetRandomString(24) }, util.GetCurrentTimeWithMilli)
+ }
+ 
+ // GetFavoredStores returns the stores the user has starred or watched, most
+diff --git a/object/storefavorite/repository.go b/object/storefavorite/repository.go
+new file mode 100644
+index 0000000..1312d60
+--- /dev/null
++++ b/object/storefavorite/repository.go
+@@ -0,0 +1,71 @@
++// Copyright 2026 The OpenAgent Authors. All Rights Reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package storefavorite
++
++import "xorm.io/xorm"
++
++// StoreFavorite records that a user has starred or watched a store (agent).
++// One row per (user, type, target store). Star and Watch share this table,
++// distinguished by Type.
++type StoreFavorite struct {
++	Owner       string `xorm:"varchar(100) notnull pk" json:"owner"`
++	Name        string `xorm:"varchar(100) notnull pk" json:"name"`
++	CreatedTime string `xorm:"varchar(100)" json:"createdTime"`
++
++	Type       string `xorm:"varchar(20) index(idx_favorite)" json:"type"`
++	StoreOwner string `xorm:"varchar(100) index(idx_favorite)" json:"storeOwner"`
++	StoreName  string `xorm:"varchar(100) index(idx_favorite)" json:"storeName"`
++}
++
++func Get(engine *xorm.Engine, user, favoriteType, storeOwner, storeName string) (*StoreFavorite, error) {
++	favorite := StoreFavorite{Owner: user, Type: favoriteType, StoreOwner: storeOwner, StoreName: storeName}
++	existed, err := engine.Get(&favorite)
++	if err != nil {
++		return nil, err
++	}
++	if !existed {
++		return nil, nil
++	}
++	return &favorite, nil
++}
++
++func Toggle(engine *xorm.Engine, user, favoriteType, storeOwner, storeName string, newName, createdTime func() string) (bool, error) {
++	existing, err := Get(engine, user, favoriteType, storeOwner, storeName)
++	if err != nil {
++		return false, err
++	}
++
++	if existing != nil {
++		_, err = engine.Where("owner = ? and type = ? and store_owner = ? and store_name = ?", user, favoriteType, storeOwner, storeName).Delete(&StoreFavorite{})
++		if err != nil {
++			return false, err
++		}
++		return false, nil
++	}
++
++	favorite := &StoreFavorite{
++		Owner:       user,
++		Name:        newName(),
++		CreatedTime: createdTime(),
++		Type:        favoriteType,
++		StoreOwner:  storeOwner,
++		StoreName:   storeName,
++	}
++	_, err = engine.Insert(favorite)
++	if err != nil {
++		return false, err
++	}
++	return true, nil
++}

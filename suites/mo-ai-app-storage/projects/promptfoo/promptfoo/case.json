@@ -1,0 +1,53 @@
+{
+  "project": "promptfoo/promptfoo",
+  "key": "promptfoo",
+  "app_commit": "4993336bbd6ebc2c79201e82b92b7fd6645a4984",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "promptfoo",
+  "workload": "创建合成摘要 trace 及 span，查询保存的追踪",
+  "upstream": "https://github.com/promptfoo/promptfoo/tree/4993336bbd6ebc2c79201e82b92b7fd6645a4984",
+  "adaptation": "patches/promptfoo.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/promptfoo-npm-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package-lock.json",
+    "package.json",
+    "site/docs/tracing.md",
+    "src/database/tables.ts",
+    "src/tracing/matrixone.ts",
+    "src/tracing/matrixoneEvaluationIds.ts",
+    "src/tracing/store.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "promptfoo-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "promptfoo",
+        "sweep_promptfoo_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "promptfoo-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "promptfoo",
+        "sweep_capacity_promptfoo_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_promptfoo.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "promptfoo",
+        "case_promptfoo_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "project": "stanfordnlp/dspy",
+  "key": "dspy",
+  "app_commit": "bba944560b58d71684ee8a7e953ef4478c55c869",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "dspy",
+  "workload": "写入并读取模型请求缓存，禁用内存层",
+  "upstream": "https://github.com/stanfordnlp/dspy/tree/bba944560b58d71684ee8a7e953ef4478c55c869",
+  "adaptation": "patches/dspy.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "dspy/clients/cache.py",
+    "dspy/clients/matrixone_cache.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "dspy-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "dspy",
+        "sweep_dspy_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "dspy-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "dspy",
+        "sweep_capacity_dspy_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_dspy.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "dspy",
+        "case_dspy_<unique>"
+      ]
+    }
+  }
+}

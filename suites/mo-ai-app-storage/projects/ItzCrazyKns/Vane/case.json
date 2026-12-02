@@ -1,0 +1,54 @@
+{
+  "project": "ItzCrazyKns/Vane",
+  "key": "vane",
+  "app_commit": "348feca3e378fb4157b217724ed508dc707f853f",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "vane",
+  "workload": "写入及查询搜索会话消息",
+  "upstream": "https://github.com/ItzCrazyKns/Vane/tree/348feca3e378fb4157b217724ed508dc707f853f",
+  "adaptation": "patches/vane.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/vane-yarn-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package.json",
+    "src/app/api/chat/route.ts",
+    "src/app/api/chats/[id]/route.ts",
+    "src/app/api/chats/route.ts",
+    "src/lib/agents/search/index.ts",
+    "src/lib/db/chat-store.ts",
+    "src/lib/db/matrixone-chat-store.ts",
+    "yarn.lock"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "vane-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "vane",
+        "sweep_vane_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "vane-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "vane",
+        "sweep_capacity_vane_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_vane.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "vane",
+        "case_vane_<unique>"
+      ]
+    }
+  }
+}

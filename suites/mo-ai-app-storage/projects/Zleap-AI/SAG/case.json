@@ -1,0 +1,43 @@
+{
+  "project": "Zleap-AI/SAG",
+  "key": "sag",
+  "app_commit": "cc784f54203b6b2e169cf4c3100a4f158712a888",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "sag",
+  "workload": "通过注册服务创建用户，读取用户资料",
+  "upstream": "https://github.com/Zleap-AI/SAG/tree/cc784f54203b6b2e169cf4c3100a4f158712a888",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "sag-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "sag",
+        "sweep_sag_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "sag-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "sag",
+        "sweep_capacity_sag_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_sag.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "sag",
+        "case_sag_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+diff --git a/src/host/matrixone_registry.py b/src/host/matrixone_registry.py
+new file mode 100644
+index 0000000..ae7ec27
+--- /dev/null
++++ b/src/host/matrixone_registry.py
+@@ -0,0 +1,44 @@
++"""宿主登记表的 MatrixOne 驱动，每个工作区使用专属数据库。"""
++from contextlib import contextmanager
++from typing import Iterator
++
++from sqlalchemy import create_engine, inspect
++from sqlalchemy.engine import Connection
++
++class RegistryConnection:
++    def __init__(self, connection: Connection) -> None:
++        self.connection = connection
++
++    def execute(self, statement: str, params: tuple = ()):
++        result = self.connection.exec_driver_sql(statement.replace("?", "%s"), params)
++        return result.mappings() if result.returns_rows else result
++
++
++class MatrixOneRegistry:
++    def __init__(self, url: str) -> None:
++        self.engine = create_engine(url, pool_pre_ping=True)
++        with self.engine.connect() as connection:
++            if "matrixone" not in connection.exec_driver_sql("SELECT VERSION()").scalar_one().lower():
++                raise ValueError("宿主注册表需要 MatrixOne 数据库")
++
++    def exists(self) -> bool:
++        return inspect(self.engine).has_table("bots")
++
++    def create(self, version: int) -> None:
++        with self.engine.begin() as connection:
++            connection.exec_driver_sql("""CREATE TABLE bots (
++                bot_id CHAR(32) PRIMARY KEY, name VARCHAR(100) NOT NULL, directory VARCHAR(2048) NOT NULL UNIQUE,
++                owned INTEGER NOT NULL, created_at VARCHAR(40) NOT NULL,
++                initialization ENUM('initializing','initialized','failed') NOT NULL, error TEXT,
++                desired_state ENUM('running','stopped') NOT NULL, restart_policy ENUM('on-failure','never') NOT NULL,
++                CHECK (length(bot_id)=32), CHECK (length(name)>0), CHECK (owned IN (0,1)))""")
++            connection.exec_driver_sql("CREATE TABLE maibot_registry_meta(version INT PRIMARY KEY)")
++            connection.exec_driver_sql("INSERT INTO maibot_registry_meta VALUES(%s)",(version,))
++
++    @contextmanager
++    def connect(self, version: int) -> Iterator[RegistryConnection]:
++        with self.engine.begin() as connection:
++            actual = connection.exec_driver_sql("SELECT version FROM maibot_registry_meta").scalar_one()
++            if actual != version:
++                raise ValueError(f"不支持的宿主注册表版本: {actual}")
++            yield RegistryConnection(connection)
+diff --git a/src/host/registry.py b/src/host/registry.py
+index 5397898..de1e83e 100644
+--- a/src/host/registry.py
++++ b/src/host/registry.py
+@@ -67,14 +67,21 @@ def path_contains(parent: Path, child: Path) -> bool:
+ 
+ class Registry:
+     def __init__(self, root: Path) -> None:
++        self.remote = None
++        if url := os.getenv("MAIBOT_MATRIXONE_REGISTRY_URL"):
++            from .matrixone_registry import MatrixOneRegistry
++            self.remote = MatrixOneRegistry(url)
+         self.root = root
+         self.path = root / "host" / "registry.sqlite3"
+ 
+     def exists(self) -> bool:
+-        return self.path.is_file()
++        return self.remote.exists() if self.remote else self.path.is_file()
+ 
+     def create(self) -> None:
+         """只能创建一次；已存在的注册表（包括空文件或损坏文件）不会被重建。"""
++        if self.remote:
++            self.remote.create(SCHEMA_VERSION)
++            return
+         self.path.parent.mkdir(parents=True, exist_ok=True)
+         with self.path.open("xb"):
+             pass
+@@ -84,6 +91,10 @@ class Registry:
+ 
+     @contextmanager
+     def _connection(self, *, writable: bool = False) -> Iterator[sqlite3.Connection]:
++        if self.remote:
++            with self.remote.connect(SCHEMA_VERSION) as connection:
++                yield connection
++            return
+         if not self.exists():
+             raise FileNotFoundError(f"宿主工作区未初始化: {self.root}")
+         connection = sqlite3.connect(f"{self.path.as_uri()}?mode={'rw' if writable else 'ro'}", uri=True)

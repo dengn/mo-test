@@ -1,0 +1,49 @@
+{
+  "project": "coleam00/Archon",
+  "key": "archon",
+  "app_commit": "cd2296df5178510a5cae5b2661d584a7de4b0bdf",
+  "matrixone_commit": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+  "source_checkout": "archon",
+  "workload": "写入并列出工作流节点会话",
+  "upstream": "https://github.com/coleam00/Archon/tree/cd2296df5178510a5cae5b2661d584a7de4b0bdf",
+  "adaptation": "patches/archon.patch",
+  "dependency_patches": [
+    "patches/dependency-locks/archon-bun-lock.patch"
+  ],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "bun.lock",
+    "packages/core/package.json",
+    "packages/core/src/db/matrixone-node-sessions.ts",
+    "packages/core/src/db/workflow-node-sessions.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "archon-venv",
+      "overrides": "history/runs/c94dc594c1f5b3410e58141fb543d09be56a3f53f23e1af93cc5058bb2b095c2.json",
+      "arguments": [
+        "archon",
+        "sweep_archon_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "archon-venv",
+      "arguments": [
+        "archon",
+        "sweep_capacity_archon_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_archon.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "archon",
+        "case_archon_<unique>"
+      ]
+    }
+  }
+}

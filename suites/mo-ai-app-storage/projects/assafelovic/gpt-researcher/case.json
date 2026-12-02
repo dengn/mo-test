@@ -1,0 +1,45 @@
+{
+  "project": "assafelovic/gpt-researcher",
+  "key": "gptresearcher",
+  "app_commit": "38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "gptresearcher",
+  "workload": "切分并索引研究文档，检索合成向量",
+  "upstream": "https://github.com/assafelovic/gpt-researcher/tree/38bfe6814ef48dd9b8787b5f851a3c18236848ef",
+  "adaptation": "patches/gptresearcher.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "gpt_researcher/vector_store/matrixone.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "gptresearcher-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "gptresearcher",
+        "sweep_gptresearcher_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "gptresearcher-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "gptresearcher",
+        "sweep_capacity_gptresearcher_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_gptresearcher.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "gptresearcher",
+        "case_gptresearcher_<unique>"
+      ]
+    }
+  }
+}

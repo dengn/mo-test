@@ -1,0 +1,123 @@
+"""Snapshot verified case evidence without database files, artifacts or server logs."""
+import csv,fcntl,hashlib,json,zipfile,subprocess,os,sys
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+out=root/"results"
+snapshot_lock=(out/".checkpoint.lock").open("a")
+fcntl.flock(snapshot_lock,fcntl.LOCK_EX)
+base=root.parent
+att=json.loads((out/"main-live-verified.json").read_text())
+sha=att["sha"]
+ledger=[json.loads(line) for line in (out/"main-campaign.jsonl").read_text().splitlines()]
+labels={"MemOS-cold":("memos","MOS chat plus persisted user, cube and association"),"Optuna":("optuna","trials, suggestions and intermediate values"),"Optuna-Dashboard":("optuna-dashboard","dashboard HTTP study and notes"),"MLflow-3.7":("mlflow-3.7","tracking client and metric histories"),"OpenAI-Agents":("openai-agents-python","SQLAlchemySession operations"),"Google-ADK":("adk-python","sessions, state and events"),"ChatterBot":("chatterbot","training and best-match responses"),"Qlib":("qlib","model training and experiment records"),"Agno":("agno","agent turns with persisted sessions"),"LightRAG":("lightrag","native vector storage integration"),"One-API":("one-api-0.6.10","HTTP model gateway and persisted credentials")}
+newdirs={"labelstudio":"label-studio","toolkit":"agent-service-toolkit","llama":"llama-index","graph":"langgraph","basic":"basic-memory","aichat":"ai-chatbot"}
+def rev(repo):
+    return subprocess.check_output(["git","-C",str(root/"sources"/repo),"rev-parse","HEAD"],text=True).strip()
+cases={}
+for row in ledger:
+    if row["label"] in labels and row["exit"]==0 and row["main"]==sha and row["guard"] is None:
+        repo,scope=labels[row["label"]]
+        cases[repo]={"scope":scope,"commit":rev(repo),"proof":str(Path(row["log"]).relative_to(root))}
+for proof in sorted(out.glob("case_*/verified.json")):
+    value=json.loads(proof.read_text())
+    if value["build"]!=sha:continue
+    repo=newdirs.get(value["project"],value["project"])
+    cases[repo]={"scope":value["scope"],"commit":rev(repo),"proof":str(proof.relative_to(root))}
+for proof in sorted(out.glob("native_*/verified.json")):
+    v=json.loads(proof.read_text())
+    if v["build"]==sha:
+        cases[v["project"]]={"scope":v["scope"],"commit":rev(v["project"]),"proof":str(proof.relative_to(root))}
+summary={"matrixone":att,"checked_at":json.loads((out/"main-version.json").read_text())["checked_at"],"candidates":len(list(csv.DictReader((base/"results/github-app-candidates.csv").open()))),"functional_project_count":len(cases),"functional_projects":cases,"stages":ledger}
+(out/"current-status.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False))
+subprocess.run(["python3",str(root/"bench/coverage.py")],check=True)
+subprocess.run(["python3",str(root/"bench/dimensions.py")],check=True)
+subprocess.run(["python3",str(base/"bench/verified_history.py")],check=True)
+subprocess.run(["python3",str(base/"bench/project_load_report.py")],check=True)
+items={}
+def add(p,name):
+    if p.is_file():items[name]=p
+for file in [out/"batch-start.json",out/"upstream-at-launch.json",out/"upstream-ref.json",out/"continuing-on-new-main.json",out/"native-reuse.json",out/"requested-main.txt",out/"main-version.json",out/"main-live-verified.json",out/"current-status.json",out/"main-campaign.jsonl",out/"build.log"]:
+    add(file,"results/"+file.name)
+for row in ledger:
+    p=Path(row["log"])
+    if row["label"] not in ("pressure-One-API",):add(p,"results/"+p.name)
+for extra in ("deferred-to-next-batch.json","binary-version.txt","binary-sha256.txt","mindshub-submodule.json","mindshub-component-licenses.json","upstream-live-ref-1038.json","pressure-dimensions.json","pressure-dimensions-totals.json","100-project-coverage.csv","counts.json","native-schema-probes.jsonl","pinned-schema-inventory.jsonl","ref-recheck.txt","ref-recheck.time","graphiti-contracts-02.log"):
+    add(out/extra,"results/"+extra)
+for p in out.glob("ref-*.txt"):add(p,"results/"+p.name)
+for p in out.glob("ref-*.time"):add(p,"results/"+p.name)
+for p in out.glob("native_*/*.log"):add(p,str(p.relative_to(root)))
+for p in (root/"bench").glob("*.sh"):add(p,"bench/"+p.name)
+for p in out.glob("functional-*.log"):add(p,"results/"+p.name)
+for p in sorted(out.glob("*/*")):
+    if p.suffix in [".json",".jsonl"] and p.stat().st_size<70_000_000:
+        add(p,str(p.relative_to(root)))
+for p in (root/"bench").glob("*.py"):add(p,"bench/"+p.name)
+for p in (base/"matrixone-sqlalchemy").glob("*"):
+    if p.suffix in (".py",".toml"):add(p,"matrixone-sqlalchemy/"+p.name)
+for p in (base/"results/app-patches").glob("*.patch"):add(p,"patches/"+p.name)
+for p in (out/"app-patches").glob("*.patch"):add(p,"patches/"+p.name)
+for p in (root/"bench").glob("*.php"):add(p,"bench/"+p.name)
+for f in ("composer.json","composer.lock"):add(root/"php-geoflow"/f,"php-geoflow/"+f)
+for p in (root/"bench").glob("*.ts"):add(p,"bench/"+p.name)
+for p in (root/"bench").glob("*.cjs"):add(p,"bench/"+p.name)
+for p in (root/"npm-prisma5").glob("*.prisma"):add(p,"npm-prisma5/"+p.name)
+for p in out.glob("case_anythingllm*/matrixone-schema.sql"):add(p,str(p.relative_to(root)))
+for ext in ("*.rs","*.mjs"):
+    for p in (root/"bench").glob(ext):add(p,"bench/"+p.name)
+for f in ("Cargo.toml","Cargo.lock"):add(root/"rust-openfang"/f,"rust-openfang/"+f)
+for f in ("go.mod","go.sum"):add(root/"go-openagent"/f,"go-openagent/"+f)
+for p in (root/"bench").glob("*.go"):add(p,"bench/"+p.name)
+add(base/"results/memos-main-export/memos.patch","patches/MemOS.patch")
+for name in ("github-app-candidates.csv","github-implementation-evidence.jsonl"):add(base/"results"/name,"catalog/"+name)
+for filename in ("package.json","package-lock.json"):
+    for kit in ("npm-vane","npm-enclave","npm-openlit","npm-prisma5","npm-claudemem","npm-agentsbuilder","npm-archon","npm-ogam","npm-langwatch","npm-chatbox","npm-mongo-ref","npm-helicone","npm-lmnr","npm-promptfoo","npm-orkas","npm-chatui","npm-librechat"):
+        add(root/kit/filename,kit+"/"+filename)
+for p in out.glob("case_*/*-bisheng-*.log"):add(p,str(p.relative_to(root)))
+for p in out.glob("case_*/*-label-*.log"):add(p,str(p.relative_to(root)))
+for filename in ("launch.log","build-first-attempt.log"):
+    add(out/filename,"results/"+filename)
+for f in ("project-load-results.csv","project-load-by-build.jsonl","verified-project-history.csv","verified-pressure-dimensions.csv","verified-totals.json"):add(base/"results"/f,"catalog/"+f)
+add(base/"bench/project_load_report.py","catalog/project_load_report.py")
+add(base/"bench/verified_history.py","catalog/verified_history.py")
+for p in (out/"package-versions").glob("*.txt"):add(p,"results/package-versions/"+p.name)
+for p in out.glob("steady-smoke-*.log"):add(p,"results/"+p.name)
+for p in out.glob("build-*-workload.log"):add(p,"results/"+p.name)
+for p in out.glob("case_*/*-schema.sql"):add(p,str(p.relative_to(root)))
+for p in (out/"pinned-schemas").glob("*.sql"):add(p,"results/pinned-schemas/"+p.name)
+for p in (base/"matrixone-langchain").glob("*"):
+    if p.suffix in (".py",".toml"):add(p,"matrixone-langchain/"+p.name)
+archive=root/("matrixone-main-"+sha[:8]+"-results.zip")
+tmp=archive.with_suffix(".tmp")
+with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=2) as z:
+    checks={}
+    for n,p in sorted(items.items()):
+        data=p.read_bytes();z.writestr(n,data);checks[n]=hashlib.sha256(data).hexdigest()
+    z.writestr("manifest-sha256.json",json.dumps(checks,indent=2))
+with zipfile.ZipFile(tmp) as z:
+    assert z.testzip() is None
+    assert all(hashlib.sha256(z.read(n)).hexdigest()==v for n,v in checks.items())
+tmp.replace(archive)
+print(len(cases),archive.name)
+
+# A queue-owned checkpoint runs only after the current workload and cold readback have ended.
+# The old queue relinquishes its pipeline lock at this boundary when its successor is ready.
+snapshot_lock.close()
+if root.name=="batch-275030e3":
+    parent=(Path("/proc")/str(os.getppid())/"cmdline").read_bytes().split(b"\0")
+    if any(Path(os.fsdecode(a)).name=="lifecycle_queue.py" for a in parent if a):
+        code=subprocess.run([root/"venv/bin/python",root/"bench/old_phase_boundary.py"],cwd=root).returncode
+        if code==75:
+            sys.exit(75)
+
+parent=(Path("/proc")/str(os.getppid())/"cmdline").read_bytes().split(b"\0")
+parent_programs={Path(os.fsdecode(a)).name for a in parent if a}
+if "extended_load_queue.py" in parent_programs or "pair_pipeline.py" in parent_programs:
+    successor=base/"results/successor-batch.json"
+    if successor.exists():
+        candidate=json.loads(successor.read_text())
+        if candidate["previous"]==root.name and (base/candidate["target"]/"results/binary-sha256.txt").exists():
+            notice={"previous":sha,"target":candidate["commit"],"reason":"verified new build ready after completed workload and recovery"}
+            (out/"continuing-on-new-main.json").write_text(json.dumps(notice))
+            sys.exit(75)
+    if "extended_load_queue.py" in parent_programs:
+        subprocess.run([root/"venv/bin/python",root/"bench/adaptive_queue.py"],cwd=root,check=True)

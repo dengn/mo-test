@@ -1,0 +1,45 @@
+{
+  "project": "evidentlyai/evidently",
+  "key": "evidently",
+  "app_commit": "34771fe41c08ca074d96a52aaf4a45cd640cbaf5",
+  "matrixone_commit": "85c458ac7b94d7f512087a93ff476e2a9486b49f",
+  "source_checkout": "evidently",
+  "workload": "写入监测项目和评估快照及指标数据点，按标签、元数据与时间筛选并回读指标序列",
+  "upstream": "https://github.com/evidentlyai/evidently/tree/34771fe41c08ca074d96a52aaf4a45cd640cbaf5",
+  "adaptation": "patches/evidently.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/evidently/ui/service/storage/sql/models.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "evidently-venv",
+      "overrides": "history/runs/4295635fd5ae5ca9ad494a5d21844cafa095ca5d20b8e777bd1197cdf48e6e6e.json",
+      "arguments": [
+        "evidently",
+        "sweep_evidently_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "evidently-venv",
+      "overrides": "history/runs/4295635fd5ae5ca9ad494a5d21844cafa095ca5d20b8e777bd1197cdf48e6e6e.json",
+      "arguments": [
+        "evidently",
+        "sweep_capacity_evidently_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_evidently.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "evidently",
+        "case_evidently_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "project": "Mintplex-Labs/anything-llm",
+  "key": "anythingllm",
+  "app_commit": "b01447009150507ae0cfd1304e3492fcaf2a92d8",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "anythingllm",
+  "workload": "创建并查询工作区记忆",
+  "upstream": "https://github.com/Mintplex-Labs/anything-llm/tree/b01447009150507ae0cfd1304e3492fcaf2a92d8",
+  "adaptation": "patches/anythingllm.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "server/utils/prisma/index.js"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "anythingllm-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "anythingllm",
+        "sweep_anythingllm_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "anythingllm-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "anythingllm",
+        "sweep_capacity_anythingllm_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_anythingllm.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "anythingllm",
+        "case_anythingllm_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "project": "langflow-ai/langflow",
+  "key": "langflow",
+  "app_commit": "11a933756e089f53154fa58a9228a6fc938381af",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "langflow",
+  "workload": "保存和检索聊天消息",
+  "upstream": "https://github.com/langflow-ai/langflow/tree/11a933756e089f53154fa58a9228a6fc938381af",
+  "adaptation": "patches/langflow.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/backend/base/langflow/services/database/models/message/model.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langflow-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "langflow",
+        "sweep_langflow_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "langflow-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "langflow",
+        "sweep_capacity_langflow_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_langflow.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "langflow",
+        "case_langflow_<unique>"
+      ]
+    }
+  }
+}

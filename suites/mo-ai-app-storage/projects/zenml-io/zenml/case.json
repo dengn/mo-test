@@ -1,0 +1,43 @@
+{
+  "project": "zenml-io/zenml",
+  "key": "zenml",
+  "app_commit": "61569b1e08e71372c37effd94f7e1f17da4140c4",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "zenml",
+  "workload": "创建并检索部署标签",
+  "upstream": "https://github.com/zenml-io/zenml/tree/61569b1e08e71372c37effd94f7e1f17da4140c4",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "zenml-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "zenml",
+        "sweep_zenml_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "zenml-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "zenml",
+        "sweep_capacity_zenml_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_zenml.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "zenml",
+        "case_zenml_<unique>"
+      ]
+    }
+  }
+}

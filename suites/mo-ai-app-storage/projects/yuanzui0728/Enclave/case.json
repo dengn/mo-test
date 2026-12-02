@@ -1,0 +1,48 @@
+{
+  "project": "yuanzui0728/Enclave",
+  "key": "enclave",
+  "app_commit": "023b653cf9e6a408f6a458731dacefe6b6f52a70",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "enclave",
+  "workload": "通过租户上下文写入和查询系统设置",
+  "upstream": "https://github.com/yuanzui0728/Enclave/tree/023b653cf9e6a408f6a458731dacefe6b6f52a70",
+  "adaptation": "patches/enclave.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "api/src/modules/config/config-datasource.ts",
+    "api/src/modules/config/config.entity.ts",
+    "api/src/modules/config/config.module.ts",
+    "api/src/modules/config/config.service.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "enclave-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "enclave",
+        "sweep_enclave_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "enclave-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "enclave",
+        "sweep_capacity_enclave_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_enclave.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "enclave",
+        "case_enclave_<unique>"
+      ]
+    }
+  }
+}

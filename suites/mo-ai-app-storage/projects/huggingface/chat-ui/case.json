@@ -1,0 +1,54 @@
+{
+  "project": "huggingface/chat-ui",
+  "key": "chatui",
+  "app_commit": "62690d1f24a705b7712ae93e9b5148406d7f8f34",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "chatui",
+  "workload": "写入并读取会话模型偏好和自定义提示词",
+  "upstream": "https://github.com/huggingface/chat-ui/tree/62690d1f24a705b7712ae93e9b5148406d7f8f34",
+  "adaptation": "patches/chatui.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package-lock.json",
+    "package.json",
+    "src/lib/server/billingSettings.ts",
+    "src/lib/server/generation/conversationRequest.ts",
+    "src/lib/server/generation/parkedSweeper.ts",
+    "src/lib/server/settingsValidation.ts",
+    "src/lib/server/slack/ownerIdentity.ts",
+    "src/lib/server/userSettings.ts",
+    "src/lib/server/userSettingsStore.ts",
+    "src/routes/api/v2/user/settings/+server.ts",
+    "src/routes/settings/(nav)/+server.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/b91c2a40c8db49c9c4aacb06b9cb4be98f776a5342b164f6fd37cf171a1463f4.json",
+      "arguments": [
+        "chatui",
+        "sweep_chatui_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "chatui-venv",
+      "overrides": "history/runs/092b0ce7c76f2110182fade8574d0b3af379aaa29acc326d94b84fd1db80c4f4.json",
+      "arguments": [
+        "chatui",
+        "sweep_capacity_chatui_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_chatui.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "chatui",
+        "case_chatui_<unique>"
+      ]
+    }
+  }
+}

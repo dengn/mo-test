@@ -1,0 +1,46 @@
+{
+  "project": "babyvibe/deplao-builder",
+  "key": "deplao",
+  "app_commit": "bb084530bedb32e81b320b730d14f62aaa65207b",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "deplao",
+  "workload": "追加、刷写并按插件列出工作流日志",
+  "upstream": "https://github.com/babyvibe/deplao-builder/tree/bb084530bedb32e81b320b730d14f62aaa65207b",
+  "adaptation": "patches/deplao.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package-lock.json",
+    "package.json",
+    "src/services/plugins/MatrixOnePluginLogs.ts",
+    "src/services/plugins/PluginStorage.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/25d346f3c10ff0d732b6457c883ccd11ca2e94b9c21352ce814151426a1cc490.json",
+      "arguments": [
+        "deplao",
+        "sweep_deplao_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/ecab9b5b1311ae22fdb8b704555b8abafd454650c77bcd5f87e661eb3a0a3f0a.json",
+      "arguments": [
+        "deplao",
+        "sweep_capacity_deplao_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_deplao.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "deplao",
+        "case_deplao_<unique>"
+      ]
+    }
+  }
+}

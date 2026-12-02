@@ -1,0 +1,44 @@
+{
+  "project": "mlflow/mlflow",
+  "key": "mlflow",
+  "app_commit": "c4d8b3a29dff5b443bb825dbaec735c37343a801",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "mlflow-3.7",
+  "workload": "新建并结束运行，记录指标和参数，再读回运行",
+  "upstream": "https://github.com/mlflow/mlflow/tree/c4d8b3a29dff5b443bb825dbaec735c37343a801",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "mlflow37-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "mlflow",
+        "sweep_mlflow_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "mlflow37-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "mlflow",
+        "sweep_capacity_mlflow_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/mlflow_trial.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "MLflow-3.7"
+      ]
+    }
+  }
+}

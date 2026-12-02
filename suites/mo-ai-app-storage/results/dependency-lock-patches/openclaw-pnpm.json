@@ -1,0 +1,27 @@
+{
+  "project": "openclaw/openclaw",
+  "application_commit": "56ab5e4f71de5c9f40ecbfe59e2057089c69055d",
+  "package_manager": "pnpm",
+  "lockfile": "pnpm-lock.yaml",
+  "changed_manifest": "extensions/team-reports/package.json",
+  "primary_lock_sha256": "15febdc4ab511c01d1fddeca2ed3418d590cf8613ceae3e568fb1410a8c57782",
+  "managed_files": 233,
+  "version": "12.15.0",
+  "declared": {
+    "sync-mysql": "^3.0.1"
+  },
+  "original_frozen_exit": 1,
+  "original_frozen_message": "Scope: all 214 workspace projects\nError: ERR_PNPM_OUTDATED_LOCKFILE\n\n  × installing dependencies\n  ╰─▶ Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not up\n      to date with package.json.\n      \n        Failure reason:\n        specifiers in the lockfile don't match specifiers in package.json:\n      * in importers[\"extensions/team-reports\"]:\n      * 1 dependency was added: sync-mysql@^3.0.1\n  help: Regenerate the lockfile with `pnpm install --lockfile-only` so that\n        pnpm-lock.yaml reflects the current package.json, then re-run `pnpm\n        install --frozen-lockfile`.\n\n",
+  "resolve_exit": 0,
+  "resolve_message": "Scope: all 214 workspace projects\n? Verifying lockfile against supply-chain policies (1766 entries)...\nextensions/copilot                       | [WARN] deprecated @github/copilot-sdk@1.0.34\nextensions/whatsapp                      | [WARN] deprecated audio-decode@3.12.0\n✓ Lockfile passes supply-chain policies (1766 entries in 27.4s)\n[WARN] 14 deprecated subdependencies found: @github/copilot-sdk-darwin-arm64@1.0.34, @github/copilot-sdk-darwin-x64@1.0.34, @github/copilot-sdk-linux-arm64@1.0.34, @github/copilot-sdk-linux-x64@1.0.34, @github/copilot-sdk-linuxmusl-arm64@1.0.34, @github/copilot-sdk-linuxmusl-x64@1.0.34, @github/copilot-sdk-win32-arm64@1.0.34, @github/copilot-sdk-win32-x64@1.0.34, @opentelemetry/propagator-jaeger@2.12.0, @opentelemetry/sdk-trace-base@2.12.0, @opentelemetry/sdk-trace-node@2.12.0, @smithy/core@3.36.0, core-js@2.6.12, crypto-js@4.2.0\n[WARN] Issues with peer dependencies found. Run \"pnpm peers check\" to list them.\nDone in 32.3s using pnpm v12.15.0\n",
+  "frozen_workspace_lock_exit": 0,
+  "frozen_message": "Scope: all 214 workspace projects\n✓ Lockfile passes supply-chain policies (verified 685ms ago)\nDone in 229ms using pnpm v12.15.0\n",
+  "resolved_database_dependency": [
+    "3.0.1"
+  ],
+  "check_scope": "Native package manager resolved complete workspace metadata and checked its lock with frozen offline flags and lifecycle scripts disabled.",
+  "result_lock_sha256": "4d77f67cdafa52c13151d904dbe66e2afda260ba330993cb28cf8b0e42f7c411",
+  "companion_patch": "openclaw-pnpm-lock.patch",
+  "companion_patch_sha256": "390aaca8d6618f7d73398cf0bff3fe92554b36eeb39cc6920ed3b269d11f57fd",
+  "patch_replay_matches": true
+}

@@ -1,0 +1,28 @@
+{
+  "project": "babyvibe/deplao-builder",
+  "package_manager": "npm",
+  "lockfile": "package-lock.json",
+  "changed_manifest": "package.json",
+  "declared": {
+    "sync-mysql": "^3.0.1"
+  },
+  "missing_from_primary_lock": [],
+  "primary_lock_sha256": "9b0d08122fa127e29f1d84dabb7aa6d5869ccdf1bf205b7d316648f783a49ebf",
+  "npm_version": "11.9.0",
+  "application_commit": "bb084530bedb32e81b320b730d14f62aaa65207b",
+  "lock_matches_direct_specs": true,
+  "clean_install_dry_run_exit": 0,
+  "dependency_tree_exit": 0,
+  "resolved_dependency_tree": {
+    "version": "26.11.3",
+    "name": "Deplao",
+    "dependencies": {
+      "sync-mysql": {
+        "version": "3.0.1",
+        "resolved": "https://registry.npmjs.org/sync-mysql/-/sync-mysql-3.0.1.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "result_lock_sha256": "9b0d08122fa127e29f1d84dabb7aa6d5869ccdf1bf205b7d316648f783a49ebf"
+}

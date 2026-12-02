@@ -1,0 +1,21 @@
+diff --git a/vector_store.py b/vector_store.py
+index 4474625..a2edaae 100644
+--- a/vector_store.py
++++ b/vector_store.py
+@@ -43,9 +43,13 @@ def create_vector_db(texts, embeddings=None, collection_name="chroma"):
+     proxy_embeddings = EmbeddingProxy(embeddings)
+     # Create a vectorstore from documents
+     # this will be a chroma collection with a default name.
+-    db = Chroma(collection_name=collection_name,
+-                embedding_function=proxy_embeddings,
+-                persist_directory=os.path.join("store/", collection_name))
++    if url := os.environ.get("STREAMLIT_RAG_MATRIXONE_URL"):
++        from matrixone_langchain_store import MatrixOneStore
++        db = MatrixOneStore(url, collection_name, proxy_embeddings)
++    else:
++        db = Chroma(collection_name=collection_name,
++                    embedding_function=proxy_embeddings,
++                    persist_directory=os.path.join("store/", collection_name))
+     db.add_documents(texts)
+ 
+     return db

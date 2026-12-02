@@ -1,0 +1,12 @@
+diff --git a/server/utils/prisma/index.js b/server/utils/prisma/index.js
+index 4fd9462..cf94d3c 100644
+--- a/server/utils/prisma/index.js
++++ b/server/utils/prisma/index.js
+@@ -1,4 +1,6 @@
+-const { PrismaClient } = require("@prisma/client");
++const { PrismaClient } = process.env.DATABASE_PROVIDER === "matrixone"
++  ? require("../../generated/matrixone-client")
++  : require("@prisma/client");
+ 
+ // npx prisma introspect
+ // npx prisma generate

@@ -1,0 +1,48 @@
+{
+  "project": "deepset-ai/hayhooks",
+  "key": "hayhooks",
+  "app_commit": "7aa64aaae33ab79e2a63f9c71b371bcb0fb3486c",
+  "matrixone_commit": "85c458ac7b94d7f512087a93ff476e2a9486b49f",
+  "source_checkout": "hayhooks",
+  "workload": "写入和查询持久执行记录",
+  "upstream": "https://github.com/deepset-ai/hayhooks/tree/7aa64aaae33ab79e2a63f9c71b371bcb0fb3486c",
+  "adaptation": "patches/hayhooks.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "pyproject.toml",
+    "src/hayhooks/durable/matrixone.py",
+    "src/hayhooks/server/app.py",
+    "src/hayhooks/settings.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "hayhooks-venv",
+      "overrides": "history/runs/d530a144124d20827026d366ff25a2b72e8451137c85159a001e6342b6c7fb03.json",
+      "arguments": [
+        "hayhooks",
+        "sweep_hayhooks_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "hayhooks-venv",
+      "overrides": "history/runs/d530a144124d20827026d366ff25a2b72e8451137c85159a001e6342b6c7fb03.json",
+      "arguments": [
+        "hayhooks",
+        "sweep_capacity_hayhooks_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_hayhooks.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "hayhooks",
+        "case_hayhooks_<unique>"
+      ]
+    }
+  }
+}

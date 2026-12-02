@@ -1,0 +1,50 @@
+{
+  "project": "andrew-yangy/gru-ai",
+  "key": "gruai",
+  "app_commit": "8fba47928a0fe3fdfda7a31d22b73625c78cbfc4",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "gruai",
+  "workload": "处理 Agent 任务事件并加载最近事件",
+  "upstream": "https://github.com/andrew-yangy/gru-ai/tree/8fba47928a0fe3fdfda7a31d22b73625c78cbfc4",
+  "adaptation": "patches/gruai.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "package-lock.json",
+    "package.json",
+    "server/db.ts",
+    "server/hooks/event-receiver.ts",
+    "server/index.ts",
+    "server/state/aggregator.ts"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "gruai-venv",
+      "overrides": "history/runs/b1e976db4dd7831dda1d558b83d776a28c8b61c72c309b707d2523a021425933.json",
+      "arguments": [
+        "gruai",
+        "sweep_gruai_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "gruai-venv",
+      "overrides": "history/runs/bcc42b075339fffc1d2cbc43c79b81f6c25767d1c8faba5874ea64b433970970.json",
+      "arguments": [
+        "gruai",
+        "sweep_capacity_gruai_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_gruai.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "gruai",
+        "case_gruai_<unique>"
+      ]
+    }
+  }
+}

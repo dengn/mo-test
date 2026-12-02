@@ -1,0 +1,23 @@
+{
+  "main-live-verified.json": {
+    "sha": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+    "binary_sha256": "128e9d47dd642c1cb99b4b824d4d3a738f379c1a5333be87e236eec6723b9655",
+    "port": 16001,
+    "version": "8.0.30-MatrixOne-v1.3.0",
+    "user": "root@localhost",
+    "server_git_commit": "5b42e69a",
+    "server_build_timestamp": "2026-12-02 06:23:01",
+    "server_build_epoch": 1796192581
+  },
+  "batch-start.json": {
+    "remote": "https://github.com/matrixorigin/matrixone.git",
+    "ref": "refs/heads/main",
+    "commit": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+    "checked_at": "2026-12-02T06:05:40.590800+00:00",
+    "source_api": "https://api.github.com/repos/matrixorigin/matrixone/git/ref/heads/main",
+    "previous_batch": "batch-f9d52a3a",
+    "finish_capacity_stage": "sweep_capacity_ogam_f9d52a3a",
+    "previous_required_stage": "sweep_capacity_metagpt_f9d52a3a",
+    "transition_note": "OGAM entered shared load before the new builder acquired the checkpoint. Complete its shared/retained pair on the same binary."
+  }
+}

@@ -1,0 +1,98 @@
+diff --git a/private_gpt/components/persistence/matrixone_client.py b/private_gpt/components/persistence/matrixone_client.py
+new file mode 100644
+index 0000000..66f4f92
+--- /dev/null
++++ b/private_gpt/components/persistence/matrixone_client.py
+@@ -0,0 +1,19 @@
++"""Use one MatrixOne database for both the migration runner and async repositories."""
++from sqlalchemy import URL, create_engine
++from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
++from sqlalchemy.orm import sessionmaker
++
++class MatrixOneClient:
++    def __init__(self, settings):
++        database = settings.database
++        options = {"schema_translate_map": {"app": None}}
++        url = URL.create("matrixone+pymysql", username=database.username, password=database.password,
++                         host=database.host, port=database.port, database=database.database)
++        self.sync_engine = create_engine(url, execution_options=options)
++        self.async_engine = create_async_engine(url.set(drivername="matrixone+asyncmy"), execution_options=options)
++        self.sync_session = sessionmaker(self.sync_engine)
++        self.async_session = async_sessionmaker(self.async_engine)
++
++    async def close(self):
++        await self.async_engine.dispose()
++        self.sync_engine.dispose()
+diff --git a/private_gpt/components/persistence/persistence_component.py b/private_gpt/components/persistence/persistence_component.py
+index 3eff637..e53b017 100644
+--- a/private_gpt/components/persistence/persistence_component.py
++++ b/private_gpt/components/persistence/persistence_component.py
+@@ -30,6 +30,9 @@ class PersistenceComponent:
+ 
+         client: Any | None = None
+         match store:
++            case "matrixone":
++                from private_gpt.components.persistence.matrixone_client import MatrixOneClient
++                client = MatrixOneClient(self._settings)
+             case "postgres":
+                 from private_gpt.components.postgres.postgres_client import (
+                     LazyPostgresFactory,
+@@ -55,7 +58,7 @@ class PersistenceComponent:
+         client: Any,
+     ) -> MigrationBackend:
+         match store:
+-            case "postgres" | "sqlite":
++            case "postgres" | "sqlite" | "matrixone":
+                 from private_gpt.components.migrations.backend.sqlalchemy_backend import (
+                     SQLAlchemyMigrationBackend,
+                 )
+diff --git a/private_gpt/components/skills/migrations.py b/private_gpt/components/skills/migrations.py
+index efd0ad0..faab5e8 100644
+--- a/private_gpt/components/skills/migrations.py
++++ b/private_gpt/components/skills/migrations.py
+@@ -1,4 +1,4 @@
+-from sqlalchemy import text
++from sqlalchemy import inspect, text
+ from sqlalchemy.engine import Connection
+ 
+ from private_gpt.components.migrations.models import Migration
+@@ -39,6 +39,12 @@ def _create_skills_tables(connection: Connection) -> None:
+         """,
+     ]
+     for statement in statements:
++        if connection.engine.url.get_backend_name() == "matrixone" and "CREATE INDEX IF NOT EXISTS" in statement:
++            index = statement.strip().split()[5]
++            table = statement.split(" ON ")[1].split()[0]
++            if any(i["name"] == index for i in inspect(connection).get_indexes(table)):
++                continue
++            statement = statement.replace("CREATE INDEX IF NOT EXISTS", "CREATE INDEX")
+         connection.execute(text(statement))
+ 
+ 
+diff --git a/private_gpt/settings/settings.py b/private_gpt/settings/settings.py
+index 8def535..fe5a4bc 100644
+--- a/private_gpt/settings/settings.py
++++ b/private_gpt/settings/settings.py
+@@ -1342,11 +1342,12 @@ class RabbitMQSettings(BaseModel):
+ 
+ 
+ class DatabaseSettings(BaseModel):
++    port: int = Field(default=6001, description="MatrixOne SQL port")
+     host: str = Field(description="Database host")
+     database: str = Field(description="Database name")
+     username: str = Field(description="Database username")
+     password: str = Field(description="Database password", repr=False)
+-    provider: Literal["sqlite", "postgres"] = Field(
++    provider: Literal["sqlite", "postgres", "matrixone"] = Field(
+         default="sqlite",
+         description="Provider used to persist schema migration state.",
+     )
+@@ -1959,7 +1960,7 @@ class TasksResultsBroker(BaseModel):
+ class SkillSettings(BaseModel):
+     """Skill management configuration."""
+ 
+-    database: Literal["sqlite", "postgres"] = Field(
++    database: Literal["sqlite", "postgres", "matrixone"] = Field(
+         default="sqlite",
+         description="Database backend for skills metadata.",
+     )

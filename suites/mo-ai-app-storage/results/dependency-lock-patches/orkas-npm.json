@@ -1,0 +1,42 @@
+{
+  "project": "Orkas-AI/Orkas",
+  "package_manager": "npm",
+  "lockfile": "package-lock.json",
+  "changed_manifest": "package.json",
+  "declared": {
+    "mysql2": "^3.15.0",
+    "sync-mysql": "^3.0.1"
+  },
+  "missing_from_primary_lock": [
+    "mysql2",
+    "sync-mysql"
+  ],
+  "primary_lock_sha256": "92310a2425f630f33ca205c50ef1dda400840772b257894ba7a02e3823922994",
+  "npm_version": "11.9.0",
+  "application_commit": "ac61f618013532fd265f91a105448effa702a269",
+  "offline_resolver_exit": 1,
+  "offline_resolver_error": "npm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/sync-mysql failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: /workspace/mo-ai-dec/cache/npm/_logs/2026-12-01T15_37_42_215Z-debug-0.log\n",
+  "registry_resolver_exit": 0,
+  "lock_matches_direct_specs": true,
+  "clean_install_dry_run_exit": 0,
+  "dependency_tree_exit": 0,
+  "resolved_dependency_tree": {
+    "version": "2026.11.26",
+    "name": "orkas",
+    "dependencies": {
+      "mysql2": {
+        "version": "3.26.0",
+        "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.26.0.tgz",
+        "overridden": false
+      },
+      "sync-mysql": {
+        "version": "3.0.1",
+        "resolved": "https://registry.npmjs.org/sync-mysql/-/sync-mysql-3.0.1.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "result_lock_sha256": "f36490b4683ce21dc4a8c419f4ebecc7c7add27de71808ad4dd2933b201e211b",
+  "companion_patch": "orkas-npm-lock.patch",
+  "companion_patch_sha256": "0fa4419b69396c7ad544d68184cbb1425dbbfbe0c7c8907991b39b0c99096796"
+}

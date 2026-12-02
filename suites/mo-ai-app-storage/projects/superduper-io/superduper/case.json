@@ -1,0 +1,48 @@
+{
+  "project": "superduper-io/superduper",
+  "key": "superduper",
+  "app_commit": "6d192e7bf255f913b445a44dc9486e7013ddc6bc",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "superduper",
+  "workload": "写入预测表并按 ID 读取",
+  "upstream": "https://github.com/superduper-io/superduper/tree/6d192e7bf255f913b445a44dc9486e7013ddc6bc",
+  "adaptation": "patches/superduper.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "plugins/sql/pyproject.toml",
+    "plugins/sql/superduper_sql/data_backend.py",
+    "superduper/base/build.py",
+    "superduper/misc/schema.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "superduper-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "superduper",
+        "sweep_superduper_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "superduper-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "superduper",
+        "sweep_capacity_superduper_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_superduper.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "superduper",
+        "case_superduper_<unique>"
+      ]
+    }
+  }
+}

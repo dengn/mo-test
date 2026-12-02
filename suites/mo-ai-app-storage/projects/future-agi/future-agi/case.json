@@ -1,0 +1,47 @@
+{
+  "project": "future-agi/future-agi",
+  "key": "futureagi",
+  "app_commit": "7efb6b0e6df13adff277e24ef6b78d3969637d0c",
+  "matrixone_commit": "cb2309da97c39c22c9f99298d15264f242792bba",
+  "source_checkout": "futureagi",
+  "workload": "记录并检索指标提示词验证缓存",
+  "upstream": "https://github.com/future-agi/future-agi/tree/7efb6b0e6df13adff277e24ef6b78d3969637d0c",
+  "adaptation": "patches/futureagi.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "futureagi/model_hub/metric_prompt_checks.py",
+    "futureagi/model_hub/metric_prompt_database.py",
+    "futureagi/model_hub/models/metric_prompt_checker.py",
+    "futureagi/model_hub/views/metric.py",
+    "futureagi/tfc/settings/settings.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/8565b2a139c40718505ddc87c6e8f8b65b65c77199a57647583fa3f9d736955e.json",
+      "arguments": [
+        "futureagi",
+        "sweep_futureagi_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-listed-files",
+      "overrides": "history/runs/1ce2db9115ff362b7fe0a53238258c4fcda1be01ac297753862dbb2eb422d334.json",
+      "arguments": [
+        "futureagi",
+        "sweep_capacity_futureagi_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_futureagi.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "futureagi",
+        "case_futureagi_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "project": "gunthercox/ChatterBot",
+  "key": "chatterbot",
+  "app_commit": "a7d8ec9d54496b5a8723f5f3b1a61172b488eec4",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "chatterbot",
+  "workload": "新增对话语句，检索已训练的匹配回答",
+  "upstream": "https://github.com/gunthercox/ChatterBot/tree/a7d8ec9d54496b5a8723f5f3b1a61172b488eec4",
+  "adaptation": "patches/ChatterBot.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "chatterbot/storage/sql_storage.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "chatterbot-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "chatterbot",
+        "sweep_chatterbot_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "chatterbot-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "chatterbot",
+        "sweep_capacity_chatterbot_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/chatterbot_trial.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "ChatterBot"
+      ]
+    }
+  }
+}

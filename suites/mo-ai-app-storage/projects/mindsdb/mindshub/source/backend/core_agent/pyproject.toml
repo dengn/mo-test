@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anton-agent"
+dynamic = ["version"]
+description = "Autonomous coding copilot"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "MindsDB Inc", email = "admin@mindsdb.com" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "anthropic>=0.42.0",
+    "openai>=1.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "typer>=0.12.4",
+    "rich>=13.0",
+    "prompt-toolkit>=3.0",
+    "packaging>=21.0",
+    "pyyaml>=6.0",
+    "dill==0.3.8",
+    "aiohttp>=3.9",
+]
+
+[project.optional-dependencies]
+matrixone-session = ["SQLAlchemy>=2", "PyMySQL>=1.1"]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-asyncio>=0.24",
+]
+clipboard = [
+    "Pillow>=12.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mindsdb/anton"
+Repository = "https://github.com/mindsdb/anton"
+Issues = "https://github.com/mindsdb/anton/issues"
+
+[project.scripts]
+anton = "anton.cli:app"
+
+[tool.hatch.version]
+source = "regex"
+path = "anton/__init__.py"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+markers = [
+    "stub_only: test requires stub server (skipped when --live is passed)",
+]
+
+ [tool.hatch.build.targets.wheel]
+    packages = ["anton"]

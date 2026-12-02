@@ -1,0 +1,363 @@
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -101,6 +101,9 @@
+       lodash:
+         specifier: ^4.17.21
+         version: 4.17.23
++      mysql2:
++        specifier: ^3.15.0
++        version: 3.24.6(@types/node@20.2.5)
+       ofetch:
+         specifier: ^1.0.1
+         version: 1.5.1
+@@ -3752,6 +3755,7 @@
+   '@opentelemetry/propagator-jaeger@2.0.1':
+     resolution: {integrity: sha512-7PMdPBmGVH2eQNb/AtSJizQNgeNTfh6jQFqys6lfhd6P4r+m/nTh3gKPPpaCXVdRQ+z93vfKk+4UGty390283w==}
+     engines: {node: ^18.19.0 || >=20.6.0}
++    deprecated: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077
+     peerDependencies:
+       '@opentelemetry/api': '>=1.0.0 <1.10.0'
+ 
+@@ -3838,30 +3842,35 @@
+   '@opentelemetry/sdk-trace-base@1.30.1':
+     resolution: {integrity: sha512-jVPgBbH1gCy2Lb7X0AVQ8XAfgg0pJ4nvl8/IiQA6nxOsPvS+0zMJaFSs2ltXe0J6C8dqjcnpyqINDJmU30+uOg==}
+     engines: {node: '>=14'}
++    deprecated: Use @opentelemetry/sdk-trace package
+     peerDependencies:
+       '@opentelemetry/api': '>=1.0.0 <1.10.0'
+ 
+   '@opentelemetry/sdk-trace-base@2.0.1':
+     resolution: {integrity: sha512-xYLlvk/xdScGx1aEqvxLwf6sXQLXCjk3/1SQT9X9AoN5rXRhkdvIFShuNNmtTEPRBqcsMbS4p/gJLNI2wXaDuQ==}
+     engines: {node: ^18.19.0 || >=20.6.0}
++    deprecated: Use @opentelemetry/sdk-trace package
+     peerDependencies:
+       '@opentelemetry/api': '>=1.3.0 <1.10.0'
+ 
+   '@opentelemetry/sdk-trace-base@2.5.0':
+     resolution: {integrity: sha512-VzRf8LzotASEyNDUxTdaJ9IRJ1/h692WyArDBInf5puLCjxbICD6XkHgpuudis56EndyS7LYFmtTMny6UABNdQ==}
+     engines: {node: ^18.19.0 || >=20.6.0}
++    deprecated: Use @opentelemetry/sdk-trace package
+     peerDependencies:
+       '@opentelemetry/api': '>=1.3.0 <1.10.0'
+ 
+   '@opentelemetry/sdk-trace-node@2.0.1':
+     resolution: {integrity: sha512-UhdbPF19pMpBtCWYP5lHbTogLWx9N0EBxtdagvkn5YtsAnCBZzL7SjktG+ZmupRgifsHMjwUaCCaVmqGfSADmA==}
+     engines: {node: ^18.19.0 || >=20.6.0}
++    deprecated: Use @opentelemetry/sdk-trace package
+     peerDependencies:
+       '@opentelemetry/api': '>=1.0.0 <1.10.0'
+ 
+   '@opentelemetry/sdk-trace-node@2.5.0':
+     resolution: {integrity: sha512-O6N/ejzburFm2C84aKNrwJVPpt6HSTSq8T0ZUMq3xT2XmqT4cwxUItcL5UWGThYuq8RTcbH8u1sfj6dmRci0Ow==}
+     engines: {node: ^18.19.0 || >=20.6.0}
++    deprecated: Use @opentelemetry/sdk-trace package
+     peerDependencies:
+       '@opentelemetry/api': '>=1.0.0 <1.10.0'
+ 
+@@ -5248,6 +5257,9 @@
+   '@smithy/core@3.36.2':
+     resolution: {integrity: sha512-oRw0rB9QSUiCZfEs23G5F4Af+b2rQt1lItIICWu5IejFNd+uPM8SWqiKLMpQ6bX1Q7slsLbjuoE2niErFtkVPQ==}
+     engines: {node: '>=18.0.0'}
++    deprecated: |-
++      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
++        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
+ 
+   '@smithy/credential-provider-imds@4.2.8':
+     resolution: {integrity: sha512-FNT0xHS1c/CPN8upqbMFP83+ul5YgdisfCfkZ86Jh2NSmnqw/AJ6x5pEogVCTVvSm7j9MopRU89bmDelxuDMYw==}
+@@ -5336,6 +5348,9 @@
+   '@smithy/smithy-client@4.11.1':
+     resolution: {integrity: sha512-SERgNg5Z1U+jfR6/2xPYjSEHY1t3pyTHC/Ma3YQl6qWtmiL42bvNId3W/oMUWIwu7ekL2FMPdqAmwbQegM7HeQ==}
+     engines: {node: '>=18.0.0'}
++    deprecated: |-
++      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with
++        this version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
+ 
+   '@smithy/types@4.13.1':
+     resolution: {integrity: sha512-787F3yzE2UiJIQ+wYW1CVg2odHjmaWLGksnKQHUrK/lYZSEcy1msuLVvxaR/sI2/aDe9U+TBuLsXnr3vod1g0g==}
+@@ -6209,6 +6224,7 @@
+ 
+   '@ungap/structured-clone@1.3.0':
+     resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
++    deprecated: Potential CWE-502 - Update to 1.3.1 or higher
+ 
+   '@upsetjs/venn.js@2.0.0':
+     resolution: {integrity: sha512-WbBhLrooyePuQ1VZxrJjtLvTc4NVfpOyKx0sKqioq9bX1C1m7Jgykkn8gLrtwumBioXIqam8DLxp88Adbue6Hw==}
+@@ -6375,11 +6391,12 @@
+   '@xmldom/xmldom@0.7.13':
+     resolution: {integrity: sha512-lm2GW5PkosIzccsaZIz7tp8cPADSIlIHWDFTR1N0SzfinhhYgeIQjFMz4rYzanCScr3DqQLeomUDArp6MWKm+g==}
+     engines: {node: '>=10.0.0'}
+-    deprecated: this version is no longer supported, please update to at least 0.8.*
++    deprecated: this version has critical issues, please update to the latest version
+ 
+   '@xmldom/xmldom@0.8.11':
+     resolution: {integrity: sha512-cQzWCtO6C8TQiYl1ruKNn2U6Ao4o4WBBcbL61yJl84x+j5sOWWFU9X7DpND8XZG3daDppSsigMdfAIl2upQBRw==}
+     engines: {node: '>=10.0.0'}
++    deprecated: this version has critical issues, please update to the latest version
+ 
+   '@xtuc/ieee754@1.2.0':
+     resolution: {integrity: sha512-DX8nKgqcGwsc0eJSqYt5lwP4DH5FlHnmuWWBRy7X0NcaGR0ZtuyeESgMwTYVEtxmsNGY+qit4QYT/MIYTOTPeA==}
+@@ -6748,6 +6765,10 @@
+     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
+     engines: {node: '>= 0.4'}
+ 
++  aws-ssl-profiles@1.1.2:
++    resolution: {integrity: sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==}
++    engines: {node: '>= 6.0.0'}
++
+   aws4fetch@1.0.20:
+     resolution: {integrity: sha512-/djoAN709iY65ETD6LKCtyyEI04XIBP5xVvfmNxsEP0uJB5tyaGBztSryRr4HqMStr9R06PisQE7m9zDTXKu6g==}
+ 
+@@ -7429,10 +7450,12 @@
+   conventional-changelog-atom@2.0.8:
+     resolution: {integrity: sha512-xo6v46icsFTK3bb7dY/8m2qvc8sZemRgdqLb/bjpBsH2UyOS8rKNTgcb5025Hri6IpANPApbXMg15QLb1LJpBw==}
+     engines: {node: '>=10'}
++    deprecated: This preset is deprecated. Please use conventional-changelog-conventionalcommits or conventional-changelog-angular instead.
+ 
+   conventional-changelog-codemirror@2.0.8:
+     resolution: {integrity: sha512-z5DAsn3uj1Vfp7po3gpt2Boc+Bdwmw2++ZHa5Ak9k0UKsYAO5mH1UBTN0qSCuJZREIhX6WU4E1p3IW2oRCNzQw==}
+     engines: {node: '>=10'}
++    deprecated: This preset is deprecated. Please use conventional-changelog-conventionalcommits or conventional-changelog-angular instead.
+ 
+   conventional-changelog-conventionalcommits@4.6.3:
+     resolution: {integrity: sha512-LTTQV4fwOM4oLPad317V/QNQ1FY4Hju5qeBIM1uTHbrnCE+Eg4CdRZ3gO2pUeR+tzWdp80M2j3qFFEDWVqOV4g==}
+@@ -7441,26 +7464,32 @@
+   conventional-changelog-core@4.2.4:
+     resolution: {integrity: sha512-gDVS+zVJHE2v4SLc6B0sLsPiloR0ygU7HaDW14aNJE1v4SlqJPILPl/aJC7YdtRE4CybBf8gDwObBvKha8Xlyg==}
+     engines: {node: '>=10'}
++    deprecated: Deprecated and no longer maintained. Please use conventional-changelog instead.
+ 
+   conventional-changelog-ember@2.0.9:
+     resolution: {integrity: sha512-ulzIReoZEvZCBDhcNYfDIsLTHzYHc7awh+eI44ZtV5cx6LVxLlVtEmcO+2/kGIHGtw+qVabJYjdI5cJOQgXh1A==}
+     engines: {node: '>=10'}
++    deprecated: This preset is deprecated. Please use conventional-changelog-conventionalcommits or conventional-changelog-angular instead.
+ 
+   conventional-changelog-eslint@3.0.9:
+     resolution: {integrity: sha512-6NpUCMgU8qmWmyAMSZO5NrRd7rTgErjrm4VASam2u5jrZS0n38V7Y9CzTtLT2qwz5xEChDR4BduoWIr8TfwvXA==}
+     engines: {node: '>=10'}
++    deprecated: This preset is deprecated. Please use conventional-changelog-conventionalcommits or conventional-changelog-angular instead.
+ 
+   conventional-changelog-express@2.0.6:
+     resolution: {integrity: sha512-SDez2f3iVJw6V563O3pRtNwXtQaSmEfTCaTBPCqn0oG0mfkq0rX4hHBq5P7De2MncoRixrALj3u3oQsNK+Q0pQ==}
+     engines: {node: '>=10'}
++    deprecated: This preset is deprecated. Please use conventional-changelog-conventionalcommits or conventional-changelog-angular instead.
+ 
+   conventional-changelog-jquery@3.0.11:
+     resolution: {integrity: sha512-x8AWz5/Td55F7+o/9LQ6cQIPwrCjfJQ5Zmfqi8thwUEKHstEn4kTIofXub7plf1xvFA2TqhZlq7fy5OmV6BOMw==}
+     engines: {node: '>=10'}
++    deprecated: This preset is deprecated. Please use conventional-changelog-conventionalcommits or conventional-changelog-angular instead.
+ 
+   conventional-changelog-jshint@2.0.9:
+     resolution: {integrity: sha512-wMLdaIzq6TNnMHMy31hql02OEQ8nCQfExw1SE0hYL5KvU+JCTuPaDO+7JiogGT2gJAxiUGATdtYYfh+nT+6riA==}
+     engines: {node: '>=10'}
++    deprecated: This preset is deprecated. Please use conventional-changelog-conventionalcommits or conventional-changelog-angular instead.
+ 
+   conventional-changelog-preset-loader@2.3.4:
+     resolution: {integrity: sha512-GEKRWkrSAZeTq5+YjUZOYxdHq+ci4dNwHvpaBC3+ENalzFWuCWa9EZXSuZBpkr72sMdKB+1fyDV4takK1Lf58g==}
+@@ -8873,6 +8902,9 @@
+     resolution: {integrity: sha512-a4tiq7E0/5fTjxPAaH4jpjkSv/uCaU2p5KC6HVGrvl0cDjA8iBZv4vv1gyzlmK0ZUKqwpOyQMKzZQe3lTit77A==}
+     engines: {node: '>=14'}
+ 
++  generate-function@2.3.1:
++    resolution: {integrity: sha512-eeB5GfMNeevm/GRYq20ShmsaGcmI81kIX2K9XQx5miC8KdHaC6Jm0qQ8ZNeGOi7wYB8OsdxKs+Y2oVuTFuVwKQ==}
++
+   generator-function@2.0.1:
+     resolution: {integrity: sha512-SFdFmIJi+ybC0vjlHN0ZGVGHc3lgE0DxPAT0djjVg+kjOnSqclqmj0KQ7ykTOLP6YxoqOvuAODGdcHJn+43q3g==}
+     engines: {node: '>= 0.4'}
+@@ -8931,6 +8963,7 @@
+   git-raw-commits@2.0.11:
+     resolution: {integrity: sha512-VnctFhw+xfj8Va1xtfEqCUD2XDrbAPSJx+hSrE5K7fGdjZruW7XV+QOrN7LF/RJyvspRiD2I0asWsxFp0ya26A==}
+     engines: {node: '>=10'}
++    deprecated: Deprecated and no longer maintained. Use @conventional-changelog/git-client instead.
+     hasBin: true
+ 
+   git-remote-origin-url@2.0.0:
+@@ -8940,7 +8973,7 @@
+   git-semver-tags@4.1.1:
+     resolution: {integrity: sha512-OWyMt5zBe7xFs8vglMmhM9lRQzCWL3WjHtxNNfJTMngGym7pC1kh8sP6jevfydJ6LP3ZvGxfb6ABYgPUM0mtsA==}
+     engines: {node: '>=10'}
+-    deprecated: This package is no longer maintained. For the JavaScript API, please use @conventional-changelog/git-client instead.
++    deprecated: Deprecated and no longer maintained. Use @conventional-changelog/git-client instead.
+     hasBin: true
+ 
+   gitconfiglocal@1.0.0:
+@@ -8979,7 +9012,7 @@
+ 
+   glob@7.2.3:
+     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
+-    deprecated: Glob versions prior to v9 are no longer supported
++    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+ 
+   glob@9.3.5:
+     resolution: {integrity: sha512-e1LleDykUz2Iu+MTYdkSsuWX8lvAjAcs0Xef0lNIu0S2wOAzuTxCJtcd9S3cijlwYF18EsU3rzb8jPVobxDh9Q==}
+@@ -9369,6 +9402,10 @@
+     resolution: {integrity: sha512-im9DjEDQ55s9fL4EYzOAv0yMqmMBSZp6G0VvFyTMPKWxiSBHUj9NW/qqLmXUwXrrM7AvqSlTCfvqRb0cM8yYqw==}
+     engines: {node: '>=0.10.0'}
+ 
++  iconv-lite@0.7.3:
++    resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
++    engines: {node: '>=0.10.0'}
++
+   icss-utils@5.1.0:
+     resolution: {integrity: sha512-soFhflCVWLfRNOPU3iv5Z9VUdT44xFRbzjLsEzSr5AQmgqPMTHdU3PMT1Cf1ssx8fLNJDA1juftYl+PUcv3MqA==}
+     engines: {node: ^10 || ^12 || >= 14}
+@@ -9673,6 +9710,9 @@
+ 
+   is-promise@4.0.0:
+     resolution: {integrity: sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==}
++
++  is-property@1.0.2:
++    resolution: {integrity: sha512-Ks/IoX00TtClbGQr4TWXemAnktAQvYB7HzcCxDGqEZU6oCmb2INHuOoKxbtR+HFkmYWBKv/dOZtGRiAjDhj92g==}
+ 
+   is-regex@1.2.1:
+     resolution: {integrity: sha512-MjYsKHO5O7mCsmRGxWcLWheFqN9DJ/2TmngvjKXihe6efViPqc274+Fx/4fYj/r03+ESvBdTXK0V6tA3rgez1g==}
+@@ -10225,6 +10265,10 @@
+     resolution: {integrity: sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==}
+     engines: {node: '>=10'}
+ 
++  lru.min@1.1.5:
++    resolution: {integrity: sha512-5J9ysMYUpYIg9RF2vJpy9SinEmSviFSe0GyPpCQ4L5QSkLAgeLXlTAOu2ZwWUU5m+0SBl6gUU1R1ZQB3aKypfA==}
++    engines: {bun: '>=1.0.0', deno: '>=1.30.0', node: '>=8.0.0'}
++
+   lru_map@0.4.1:
+     resolution: {integrity: sha512-I+lBvqMMFfqaV8CJCISjI3wbjmwVu/VyOoU7+qtu9d7ioW5klMgsTTiUOUp+DJvfTTzKXoPbyC6YfgkNcyPSOg==}
+ 
+@@ -10782,8 +10826,18 @@
+     resolution: {integrity: sha512-WWdIxpyjEn+FhQJQQv9aQAYlHoNVdzIzUySNV1gHUPDSdZJ3yZn7pAAbQcV7B56Mvu881q9FZV+0Vx2xC44VWA==}
+     engines: {node: ^18.17.0 || >=20.5.0}
+ 
++  mysql2@3.24.6:
++    resolution: {integrity: sha512-enu73KhbAua2L3dIxjc6qg6ZJ7H3pt1BImZASWNWY5xSsmJ1ZuUPULTDGXgmJbI61vb+nJAG19IZclIq19UidQ==}
++    engines: {node: '>= 8.0'}
++    peerDependencies:
++      '@types/node': '>= 8'
++
+   mz@2.7.0:
+     resolution: {integrity: sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==}
++
++  named-placeholders@1.1.6:
++    resolution: {integrity: sha512-Tz09sEL2EEuv5fFowm419c1+a/jSMiBjI9gHxVLrVdbUkkNUUfjsVYs9pVZu5oCon/kmRh9TfLEObFtkVxmY0w==}
++    engines: {node: '>=8.0.0'}
+ 
+   nano-spawn@2.0.0:
+     resolution: {integrity: sha512-tacvGzUY5o2D8CBh2rrwxyNojUsZNU2zjNTzKQrkgGJQTbGAfArVWXSKMBokBeeg6C7OLRGUEyoFlYbfeWQIqw==}
+@@ -10835,6 +10889,7 @@
+ 
+   node-abort-controller@3.1.1:
+     resolution: {integrity: sha512-AGK2yQKIjRuqnc6VkX2Xj5d+QW8xZ87pa1UK6yA6ouUyuxfHuMP6umE5QK7UmTeOAymo+Zx1Fxiuw9rVx8taHQ==}
++    deprecated: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+ 
+   node-addon-api@1.7.2:
+     resolution: {integrity: sha512-ibPK3iA+vaY1eEjESkQkM0BbCqFOaZMiXRTtdB0u7b4djtY6JnsjvPdUHVMg6xQt3B8fpTTWHI9A+ADjM9frzg==}
+@@ -11721,6 +11776,7 @@
+     engines: {node: '>=0.6.0', teleport: '>=0.2.0'}
+     deprecated: |-
+       You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
++
+       (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+ 
+   qs@6.14.1:
+@@ -12876,6 +12932,10 @@
+   sprintf-js@1.1.3:
+     resolution: {integrity: sha512-Oo+0REFV59/rz3gfJNKQiBlwfHaSESl1pcGyABQsnnIfWOFt6JNj5gCog2U6MLZ//IGYD+nA8nI+mTShREReaA==}
+ 
++  sql-escaper@1.9.1:
++    resolution: {integrity: sha512-4p522TVYaJXTbMlYgAwacjyg3EJyYe9KYWYlYJVwZG1YjtzxU5m5iSzsZoGI69Po7j3i/2tKlpZQi7uvhTL+WA==}
++    engines: {bun: '>=1.0.0', deno: '>=2.0.0', node: '>=12.0.0'}
++
+   sql.js@1.13.0:
+     resolution: {integrity: sha512-RJbVP1HRDlUUXahJ7VMTcu9Rm1Nzw+EBpoPr94vnbD4LwR715F3CcxE2G2k45PewcaZ57pjetYa+LoSJLAASgA==}
+ 
+@@ -13393,6 +13453,7 @@
+   tsconfck@3.1.6:
+     resolution: {integrity: sha512-ks6Vjr/jEw0P1gmOVwutM3B7fWxoWBL2KRDb1JfqGVawBmO5UsvmWOQFGHBPl5yxYz4eERr19E6L7NMv+Fej4w==}
+     engines: {node: ^18 || >=20}
++    deprecated: unmaintained
+     hasBin: true
+     peerDependencies:
+       typescript: ^5.0.0
+@@ -22175,6 +22236,8 @@
+     dependencies:
+       possible-typed-array-names: 1.1.0
+ 
++  aws-ssl-profiles@1.1.2: {}
++
+   aws4fetch@1.0.20: {}
+ 
+   axe-core@4.11.1: {}
+@@ -24763,6 +24826,10 @@
+       - encoding
+       - supports-color
+ 
++  generate-function@2.3.1:
++    dependencies:
++      is-property: 1.0.2
++
+   generator-function@2.0.1: {}
+ 
+   gensync@1.0.0-beta.2: {}
+@@ -25404,6 +25471,10 @@
+     dependencies:
+       safer-buffer: 2.1.2
+ 
++  iconv-lite@0.7.3:
++    dependencies:
++      safer-buffer: 2.1.2
++
+   icss-utils@5.1.0(postcss@8.5.21):
+     dependencies:
+       postcss: 8.5.21
+@@ -25657,6 +25728,8 @@
+   is-potential-custom-element-name@1.0.1: {}
+ 
+   is-promise@4.0.0: {}
++
++  is-property@1.0.2: {}
+ 
+   is-regex@1.2.1:
+     dependencies:
+@@ -26233,6 +26306,8 @@
+     dependencies:
+       yallist: 4.0.0
+ 
++  lru.min@1.1.5: {}
++
+   lru_map@0.4.1: {}
+ 
+   lucide-react@0.419.0(react@18.3.1):
+@@ -27085,11 +27160,26 @@
+ 
+   mute-stream@2.0.0: {}
+ 
++  mysql2@3.24.6(@types/node@20.2.5):
++    dependencies:
++      '@types/node': 20.2.5
++      aws-ssl-profiles: 1.1.2
++      generate-function: 2.3.1
++      iconv-lite: 0.7.3
++      long: 5.3.2
++      lru.min: 1.1.5
++      named-placeholders: 1.1.6
++      sql-escaper: 1.9.1
++
+   mz@2.7.0:
+     dependencies:
+       any-promise: 1.3.0
+       object-assign: 4.1.1
+       thenify-all: 1.6.0
++
++  named-placeholders@1.1.6:
++    dependencies:
++      lru.min: 1.1.5
+ 
+   nano-spawn@2.0.0: {}
+ 
+@@ -29458,6 +29548,8 @@
+   sprintf-js@1.0.3: {}
+ 
+   sprintf-js@1.1.3: {}
++
++  sql-escaper@1.9.1: {}
+ 
+   sql.js@1.13.0: {}
+ 

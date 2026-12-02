@@ -1,0 +1,43 @@
+{
+  "project": "langchain-ai/langgraph",
+  "key": "graph",
+  "app_commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+  "matrixone_commit": "f9d52a3a39edb57f33723ed8979084d0f60eda43",
+  "source_checkout": "langgraph",
+  "workload": "执行状态图并重新加载检查点",
+  "upstream": "https://github.com/langchain-ai/langgraph/tree/3e3dbd42c5329dd404669ccd923c005c814bee3a",
+  "adaptation": "bench/matrixone_graph.py",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "graph-venv",
+      "overrides": "history/runs/edacbd5210d6787023f051481d6dfd8c1a6ef00368e8f68f68a358d613a6326e.json",
+      "arguments": [
+        "graph",
+        "sweep_graph_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "graph-venv",
+      "overrides": "history/runs/405f654b8cae45ce54f3db9b6f791ab66eaea82fc48d36c2d7e9913a2a890252.json",
+      "arguments": [
+        "graph",
+        "sweep_capacity_graph_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_graph.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "graph",
+        "case_graph_<unique>"
+      ]
+    }
+  }
+}

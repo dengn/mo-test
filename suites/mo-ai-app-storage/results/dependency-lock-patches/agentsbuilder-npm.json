@@ -1,0 +1,35 @@
+{
+  "project": "CatchTheTornado/open-agents-builder",
+  "package_manager": "npm",
+  "lockfile": "src/packages/oab-vector-store/package-lock.json",
+  "changed_manifest": "src/packages/oab-vector-store/package.json",
+  "declared": {
+    "mysql2": "^3.15.0"
+  },
+  "missing_from_primary_lock": [
+    "mysql2"
+  ],
+  "primary_lock_sha256": "72dbcf6f597bc3eee0277748024b7d14134c4c1de83fd33623a6122782ea1f76",
+  "npm_version": "11.9.0",
+  "application_commit": "a26afcee12475ad31f2136db4088e5f200bb4644",
+  "offline_resolver_exit": 1,
+  "offline_resolver_error": "npm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/@types%2fbetter-sqlite3 failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: /workspace/mo-ai-dec/cache/npm/_logs/2026-12-01T15_36_44_205Z-debug-0.log\n",
+  "registry_resolver_exit": 0,
+  "lock_matches_direct_specs": true,
+  "clean_install_dry_run_exit": 0,
+  "dependency_tree_exit": 0,
+  "resolved_dependency_tree": {
+    "version": "0.1.0",
+    "name": "oab-vector-store",
+    "dependencies": {
+      "mysql2": {
+        "version": "3.26.0",
+        "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.26.0.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "result_lock_sha256": "b8b892119c8cf334a8f0906f2f06a5ab939853f8ee4e6f09b4cf49ff914bb7fd",
+  "companion_patch": "agentsbuilder-npm-lock.patch",
+  "companion_patch_sha256": "949b072bf823fc9652c35747e996e717292233eadf7946a0c5a4ac21d1027723"
+}

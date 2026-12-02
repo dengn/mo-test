@@ -1,0 +1,45 @@
+{
+  "project": "openlit/openlit",
+  "key": "openlit",
+  "app_commit": "e27e2bf64b4c50e8e716d9330d4963efa62f2208",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "openlit",
+  "workload": "写入规则样本，清除应用缓存并加载实时规则",
+  "upstream": "https://github.com/openlit/openlit/tree/e27e2bf64b4c50e8e716d9330d4963efa62f2208",
+  "adaptation": "patches/openlit.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "src/client/prisma/matrixone-schema.mjs"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "openlit-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "openlit",
+        "sweep_openlit_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "openlit-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "openlit",
+        "sweep_capacity_openlit_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_openlit.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "openlit",
+        "case_openlit_<unique>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/langroid/agent/special/sql/utils/description_extractors.py b/langroid/agent/special/sql/utils/description_extractors.py
+index 8f32350..e39f4bc 100644
+--- a/langroid/agent/special/sql/utils/description_extractors.py
++++ b/langroid/agent/special/sql/utils/description_extractors.py
+@@ -124,7 +124,7 @@ def extract_mysql_descriptions(
+ 
+                 columns = {}
+                 for col in inspector.get_columns(table, schema=schema):
+-                    columns[col["name"]] = col.get("comment", "")
++                    columns[col["name"]] = col.get("comment") or ""
+ 
+                 result[table_name] = {"description": table_comment, "columns": columns}
+ 

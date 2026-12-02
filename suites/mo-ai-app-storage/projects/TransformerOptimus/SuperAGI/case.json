@@ -1,0 +1,46 @@
+{
+  "project": "TransformerOptimus/SuperAGI",
+  "key": "superagi",
+  "app_commit": "c3c1982e7bd6a11cfed53c5a193ea502f924b1b6",
+  "matrixone_commit": "5b42e69ad5b608ca099aad87bdb8b7f78a58d73a",
+  "source_checkout": "superagi",
+  "workload": "Agent 执行记录与执行消息",
+  "upstream": "https://github.com/TransformerOptimus/SuperAGI/tree/c3c1982e7bd6a11cfed53c5a193ea502f924b1b6",
+  "adaptation": "patches/superagi.patch",
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [
+    "migrations/versions/6e9c013e68bb_widen_agent_execution_feed.py",
+    "superagi/models/agent_execution_feed.py"
+  ],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "superagi-venv",
+      "overrides": "history/runs/4f76bbb8a253841c8cd61312e5fd22a61902cd9cc7a1103c5c2d1e7533d9e36c.json",
+      "arguments": [
+        "superagi",
+        "sweep_superagi_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "superagi-venv",
+      "overrides": "history/runs/c94dc594c1f5b3410e58141fb543d09be56a3f53f23e1af93cc5058bb2b095c2.json",
+      "arguments": [
+        "superagi",
+        "sweep_capacity_superagi_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/component_superagi.py",
+      "runner": "bench/component_trial.py",
+      "arguments": [
+        "superagi",
+        "case_superagi_<unique>"
+      ]
+    }
+  }
+}

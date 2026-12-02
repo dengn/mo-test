@@ -1,0 +1,117 @@
+diff --git a/package.json b/package.json
+index 866e706..c23b4ae 100644
+--- a/package.json
++++ b/package.json
+@@ -112,6 +112,9 @@
+     "whisper.rn": "^0.7.4",
+     "zustand": "^5.0.10"
+   },
++  "optionalDependencies": {
++    "sync-mysql": "^3.0.1"
++  },
+   "devDependencies": {
+     "@babel/core": "^7.25.2",
+     "@babel/preset-env": "^7.25.3",
+diff --git a/src/services/rag/database.node.ts b/src/services/rag/database.node.ts
+new file mode 100644
+index 0000000..bf8fd6a
+--- /dev/null
++++ b/src/services/rag/database.node.ts
+@@ -0,0 +1,31 @@
++// Node-side SQLite and MatrixOne connections for the public knowledge-document repository.
++import { createRequire } from 'node:module';
++import { RagDatabase, type RagConnection } from './database';
++const requireFromHere=createRequire(import.meta.url);
++
++export function openKnowledgeDatabase(target: URL): RagDatabase {
++  if (target.protocol === 'file:') {
++    const { DatabaseSync }=requireFromHere('node:sqlite');
++    const db=new DatabaseSync(decodeURIComponent(target.pathname));
++    return new RagDatabase(()=>({
++      getDbPath:()=>target.pathname,
++      executeSync(sql:string,params:unknown[]=[]) {
++        const statement=db.prepare(sql);
++        if (/^\s*(SELECT|WITH|PRAGMA)\b/i.test(sql))return {rows:statement.all(...params)};
++        const result=statement.run(...params);
++        return {rows:[],insertId:Number(result.lastInsertRowid),rowsAffected:Number(result.changes)};
++      },
++    } as RagConnection));
++  }
++  if(target.protocol!=='matrixone:')throw new Error('Expected a local SQLite file or MatrixOne endpoint');
++  const SyncMysql=requireFromHere('sync-mysql');
++  const db=new SyncMysql({host:target.hostname,port:Number(target.port||6001),
++    user:decodeURIComponent(target.username),password:decodeURIComponent(target.password),database:decodeURIComponent(target.pathname.slice(1)),charset:'UTF8MB4'});
++  return new RagDatabase(()=>({
++    getDbPath:()=>null,
++    executeSync(sql:string,params:unknown[]=[]) {
++      const result=db.query(sql,params);
++      return Array.isArray(result) ? {rows:result} : {rows:[],insertId:result.insertId,rowsAffected:result.affectedRows};
++    },
++  } as RagConnection),'matrixone');
++}
+diff --git a/src/services/rag/database.ts b/src/services/rag/database.ts
+index 879d651..0630436 100644
+--- a/src/services/rag/database.ts
++++ b/src/services/rag/database.ts
+@@ -3,7 +3,6 @@
+ // vectors and search live in the shared document index (services/documents), the same one chat
+ // attachments use.
+ 
+-import { open } from '@op-engineering/op-sqlite';
+ import type { DB } from '@op-engineering/op-sqlite';
+ import logger from '../../utils/logger';
+ import { generateId } from '../../utils/generateId';
+@@ -24,8 +23,13 @@ export interface KnowledgeDocument {
+ const COLUMNS =
+   'id, sync_id, project_id, name, path, size, created_at, enabled, document_id';
+ 
+-class RagDatabase {
+-  private db: DB | null = null;
++export type RagConnection = Pick<DB, 'executeSync' | 'getDbPath'>;
++
++export class RagDatabase {
++  constructor(private readonly connect: () => RagConnection = () =>
++    require('@op-engineering/op-sqlite').open({ name:'rag.db' }),
++    private readonly dialect: 'sqlite' | 'matrixone' = 'sqlite') {}
++  private db: RagConnection | null = null;
+   private ready = false;
+ 
+   /** Where the document index lives on disk, once it is open (Storage shows its size). */
+@@ -36,8 +40,18 @@ class RagDatabase {
+   async ensureReady(): Promise<void> {
+     if (this.ready) return;
+     try {
+-      const db = open({ name: 'rag.db' });
++      const db = this.connect();
+       this.db = db;
++      if (this.dialect === 'matrixone') {
++        db.executeSync(`CREATE TABLE IF NOT EXISTS rag_documents (
++          id BIGINT AUTO_INCREMENT PRIMARY KEY, sync_id VARCHAR(255) NOT NULL UNIQUE,
++          project_id VARCHAR(255) NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL,
++          size BIGINT NOT NULL, created_at VARCHAR(40) NOT NULL, enabled TINYINT NOT NULL DEFAULT 1,
++          document_id VARCHAR(128), INDEX idx_project_enabled(project_id,enabled),
++          INDEX idx_doc_id(document_id))`);
++        this.ready = true;
++        return;
++      }
+       db.executeSync(
+         `CREATE TABLE IF NOT EXISTS rag_documents (
+           id INTEGER PRIMARY KEY AUTOINCREMENT,
+@@ -91,7 +105,7 @@ class RagDatabase {
+   }
+ 
+   /** The old engine's chunks and vectors: the document index replaced them. Freed once. */
+-  private dropOldIndex(db: DB): void {
++  private dropOldIndex(db: RagConnection): void {
+     const old = (db.executeSync(
+       "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('rag_chunks', 'rag_embeddings')",
+     ).rows ?? []) as unknown as { name: string }[];
+@@ -100,7 +114,7 @@ class RagDatabase {
+     db.executeSync('DROP TABLE IF EXISTS rag_chunks');
+   }
+ 
+-  private getDb(): DB {
++  private getDb(): RagConnection {
+     if (!this.db)
+       throw new Error('RagDatabase not initialized. Call ensureReady() first.');
+     return this.db;

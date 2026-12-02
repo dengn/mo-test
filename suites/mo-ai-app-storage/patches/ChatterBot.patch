@@ -1,0 +1,33 @@
+diff --git a/chatterbot/storage/sql_storage.py b/chatterbot/storage/sql_storage.py
+index 17c4ae2..95d2fc6 100644
+--- a/chatterbot/storage/sql_storage.py
++++ b/chatterbot/storage/sql_storage.py
+@@ -22,7 +22,6 @@ class SQLStorageAdapter(StorageAdapter):
+ 
+         from sqlalchemy import create_engine, inspect, event
+         from sqlalchemy import Index
+-        from sqlalchemy.engine import Engine
+         from sqlalchemy.engine.url import make_url
+         from sqlalchemy.orm import sessionmaker, scoped_session
+ 
+@@ -41,9 +40,9 @@ class SQLStorageAdapter(StorageAdapter):
+         # PostgreSQL, MySQL, etc. use QueuePool which does support them
+         pool_config = {}
+ 
+-        if make_url(self.database_uri).get_backend_name() == 'sqlite':
++        is_sqlite = make_url(self.database_uri).get_backend_name() == 'sqlite'
++        if is_sqlite:
+ 
+-            @event.listens_for(Engine, 'connect')
+             def set_sqlite_pragma(dbapi_connection, connection_record):
+                 """
+                 Set SQLite PRAGMA settings.
+@@ -86,6 +85,8 @@ class SQLStorageAdapter(StorageAdapter):
+             }
+ 
+         self.engine = create_engine(self.database_uri, **pool_config)
++        if is_sqlite:
++            event.listen(self.engine, 'connect', set_sqlite_pragma)
+ 
+         if not inspect(self.engine).has_table('statement'):
+             self.create_database()

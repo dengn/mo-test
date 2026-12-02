@@ -1,0 +1,44 @@
+{
+  "project": "openai/openai-agents-python",
+  "key": "openai",
+  "app_commit": "47d03529ca0a1a37cece47022e50b73029c0ca26",
+  "matrixone_commit": "ec945a6323d4e505a8445bfd129f02a70073c301",
+  "source_checkout": "openai-agents-python",
+  "workload": "会话追加及读取消息",
+  "upstream": "https://github.com/openai/openai-agents-python/tree/47d03529ca0a1a37cece47022e50b73029c0ca26",
+  "adaptation": null,
+  "dependency_patches": [],
+  "patch_subdirectory": ".",
+  "adapted_source_files": [],
+  "tests": {
+    "shared": {
+      "entry": "bench/app_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "agents-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "openai",
+        "sweep_openai_<unique>"
+      ]
+    },
+    "capacity": {
+      "entry": "bench/capacity_sweep.py",
+      "source_basis": "run-manifest",
+      "python_environment": "agents-venv",
+      "overrides": "history/runs/8ebe34c15448d4b420db4b5303d8df9c5df59e785ef71021a0b4527037b1b840.json",
+      "arguments": [
+        "openai",
+        "sweep_capacity_openai_<unique>"
+      ]
+    },
+    "functional": {
+      "entry": "bench/async_sessions.py",
+      "runner": "bench/verified_batch.py",
+      "arguments": [
+        "--functional",
+        "--case",
+        "OpenAI-Agents"
+      ]
+    }
+  }
+}
