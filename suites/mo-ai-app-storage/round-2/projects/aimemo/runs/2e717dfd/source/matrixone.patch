@@ -1,0 +1,110 @@
+--- a/backend/app/rag/vector_store.py
++++ b/backend/app/rag/vector_store.py
+@@ -1,6 +1,7 @@
++import json
+ import importlib.util
+ import re
+-import sqlite3
++import mo_dbapi as sqlite3
+ import time
+ from pathlib import Path
+ from struct import pack
+@@ -34,8 +35,8 @@
+ 
+     with connect_vector_store() as connection:
+         connection.execute(
+-            f"CREATE VIRTUAL TABLE IF NOT EXISTS {VECTOR_TABLE_NAME} "
+-            f"USING vec0(embedding float[{get_embedding_dimensions()}])"
++            f"CREATE TABLE IF NOT EXISTS {VECTOR_TABLE_NAME} "
++            f"(rowid BIGINT PRIMARY KEY, embedding VECF32({get_embedding_dimensions()}))"
+         )
+         connection.commit()
+ 
+@@ -45,8 +46,8 @@
+ 
+     with connect_vector_store() as connection:
+         connection.execute(
+-            f"CREATE VIRTUAL TABLE IF NOT EXISTS {KNOWLEDGE_VECTOR_TABLE_NAME} "
+-            f"USING vec0(embedding float[{get_embedding_dimensions()}])"
++            f"CREATE TABLE IF NOT EXISTS {KNOWLEDGE_VECTOR_TABLE_NAME} "
++            f"(rowid BIGINT PRIMARY KEY, embedding VECF32({get_embedding_dimensions()}))"
+         )
+         connection.commit()
+ 
+@@ -62,7 +63,7 @@
+         _validate_embedding(embedding)
+     ensure_vector_store()
+     with connect_vector_store() as connection:
+-        connection.execute("BEGIN IMMEDIATE")
++        connection.execute("START TRANSACTION")
+         try:
+             connection.executemany(
+                 f"DELETE FROM {VECTOR_TABLE_NAME} WHERE rowid = ?",
+@@ -85,7 +86,7 @@
+         _validate_embedding(embedding)
+     ensure_knowledge_vector_store()
+     with connect_vector_store() as connection:
+-        connection.execute("BEGIN IMMEDIATE")
++        connection.execute("START TRANSACTION")
+         try:
+             connection.executemany(
+                 f"DELETE FROM {KNOWLEDGE_VECTOR_TABLE_NAME} WHERE rowid = ?",
+@@ -167,9 +168,8 @@
+         query_started_at = now_counter()
+         # sqlite-vec 使用 MATCH 做近邻检索，rowid 与 notechunk.id 保持一致。
+         rows = connection.execute(
+-            f"SELECT rowid, distance FROM {VECTOR_TABLE_NAME} "
+-            "WHERE embedding MATCH ? AND k = ? "
+-            "ORDER BY distance",
++            f"SELECT rowid, l2_distance(embedding,?) AS distance FROM {VECTOR_TABLE_NAME} "
++            "ORDER BY distance LIMIT ?",
+             (serialized_embedding, limit),
+         ).fetchall()
+         query_ms = elapsed_ms(query_started_at)
+@@ -201,30 +201,15 @@
+     with connect_vector_store() as connection:
+         serialized_embedding = serialize_float32(query_embedding)
+         rows = connection.execute(
+-            f"SELECT rowid, distance FROM {KNOWLEDGE_VECTOR_TABLE_NAME} "
+-            "WHERE embedding MATCH ? AND k = ? "
+-            "ORDER BY distance",
++            f"SELECT rowid, l2_distance(embedding,?) AS distance FROM {KNOWLEDGE_VECTOR_TABLE_NAME} "
++            "ORDER BY distance LIMIT ?",
+             (serialized_embedding, limit),
+         ).fetchall()
+     return [(int(row[0]), float(row[1])) for row in rows]
+ 
+ 
+ def connect_vector_store():
+-    """创建已加载 sqlite-vec 扩展的 sqlite3 连接。
+-
+-    SQLModel 使用的 engine 不能直接启用扩展；sqlite-vec 查询和写入使用单独连接。
+-    """
+-
+-    database_path = get_sqlite_database_path()
+-    database_path.parent.mkdir(parents=True, exist_ok=True)
+-    connection = sqlite3.connect(database_path, timeout=SQLITE_BUSY_TIMEOUT_MS / 1000)
+-    connection.execute(f"PRAGMA busy_timeout = {SQLITE_BUSY_TIMEOUT_MS}")
+-    _enable_wal_if_possible(connection)
+-    connection.execute("PRAGMA synchronous = NORMAL")
+-    connection.enable_load_extension(True)
+-    connection.load_extension(str(_sqlite_vec_extension_path()))
+-    connection.enable_load_extension(False)
+-    return connection
++    return sqlite3.connect("matrixone")
+ 
+ 
+ def get_embedding_dimensions() -> int:
+@@ -304,10 +289,8 @@
+     return "database is locked" in message or "database table is locked" in message or "database is busy" in message
+ 
+ 
+-def serialize_float32(vector: list[float]) -> bytes:
+-    """sqlite-vec 接收 float32 二进制 blob，这里把 Python float list 打包为 float32。"""
+-
+-    return pack(f"{len(vector)}f", *vector)
++def serialize_float32(vector):
++    return json.dumps(vector)
+ 
+ 
+ def _validate_embedding(embedding: list[float]) -> None:

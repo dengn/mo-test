@@ -1,0 +1,34 @@
+--- a/src/backend/src/kg/llm/conversation.py
++++ b/src/backend/src/kg/llm/conversation.py
+@@ -1,19 +1,20 @@
+ from langchain_community.chat_message_histories import SQLChatMessageHistory
+ from langchain_core.chat_history import BaseChatMessageHistory
++import os
+ import shutil
+ import sqlite3
+ 
+ def clear_conversation_history(session_id: str = "default"):
+     history = SQLChatMessageHistory(
+         session_id=session_id,
+-        connection_string="sqlite:////data/chat_conversations.db"
++        connection_string=os.getenv("X50_URL","sqlite:////data/chat_conversations.db")
+     )
+     history.clear()
+ 
+ def get_conversation_history(session_id: str):
+     history = SQLChatMessageHistory(
+         session_id=session_id,
+-        connection_string="sqlite:////data/chat_conversations.db"
++        connection_string=os.getenv("X50_URL","sqlite:////data/chat_conversations.db")
+     )
+     return history.messages
+ 
+@@ -31,7 +32,7 @@
+ def get_session_history(session_id: str) -> BaseChatMessageHistory:
+     return SQLChatMessageHistory(
+         session_id=session_id,
+-        connection_string="sqlite:////data/chat_conversations.db"
++        connection_string=os.getenv("X50_URL","sqlite:////data/chat_conversations.db")
+     )
+ 
+ def get_session_summary(session_id: str):

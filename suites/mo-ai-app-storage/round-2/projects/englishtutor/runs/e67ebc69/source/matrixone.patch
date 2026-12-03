@@ -1,0 +1,21 @@
+--- a/src/database.py
++++ b/src/database.py
+@@ -1,15 +1,15 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ import os
+ from datetime import datetime
+ from constants import get_resource_path, get_data_path
+ 
+ 
+ class Database:
+-    def __init__(self):
++    def __init__(self, initialize=True):
+         # Use persistent data path for the database
+         db_path = get_data_path("conversations.db")
+         self.conn = sqlite3.connect(db_path, check_same_thread=False)
+-        self.create_tables()
++        if initialize:self.create_tables()
+ 
+ 
+     def create_tables(self):

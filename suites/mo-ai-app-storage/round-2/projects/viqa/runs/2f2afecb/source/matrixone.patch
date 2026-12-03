@@ -1,0 +1,8 @@
+--- a/App/app/database.py
++++ b/App/app/database.py
+@@ -1,4 +1,4 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ from datetime import datetime
+ 
+ def get_db_connection():

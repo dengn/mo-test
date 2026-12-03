@@ -1,0 +1,135 @@
+--- a/src/mindroom/call_transcripts/store.py
++++ b/src/mindroom/call_transcripts/store.py
+@@ -7,7 +7,7 @@
+ 
+ from __future__ import annotations
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import uuid
+ from contextlib import closing, contextmanager
+ from dataclasses import dataclass
+@@ -26,7 +26,7 @@
+     """
+     CREATE TABLE IF NOT EXISTS calls (
+         id TEXT PRIMARY KEY,
+-        room_id TEXT NOT NULL,
++        room_id TEXT NOT NULL, live_room_id VARCHAR(512),
+         started_at REAL NOT NULL,
+         ended_at REAL,
+         row_event_id TEXT,
+@@ -39,10 +39,11 @@
+         paused_by TEXT
+     )
+     """,
+-    "CREATE UNIQUE INDEX IF NOT EXISTS calls_one_live_call_per_room ON calls(room_id) WHERE ended_at IS NULL",
++    "CREATE UNIQUE INDEX IF NOT EXISTS calls_one_live_call_per_room ON calls(live_room_id)",
+     """
+-    CREATE TABLE IF NOT EXISTS lines (
+-        id TEXT PRIMARY KEY,
++    CREATE TABLE IF NOT EXISTS `lines` (
++        line_sequence BIGINT AUTO_INCREMENT PRIMARY KEY,
++        id VARCHAR(512) NOT NULL UNIQUE,
+         call_id TEXT NOT NULL REFERENCES calls(id) ON DELETE CASCADE,
+         user_id TEXT NOT NULL,
+         said_at REAL NOT NULL,
+@@ -56,7 +57,7 @@
+         )
+     )
+     """,
+-    "CREATE INDEX IF NOT EXISTS lines_by_call ON lines(call_id, said_at)",
++    "CREATE INDEX IF NOT EXISTS lines_by_call ON `lines`(call_id, said_at)",
+     """
+     CREATE TABLE IF NOT EXISTS presence (
+         call_id TEXT NOT NULL REFERENCES calls(id) ON DELETE CASCADE,
+@@ -130,7 +131,7 @@
+         with self._transaction() as connection:
+             for statement in _SCHEMA:
+                 connection.execute(statement)
+-        self.path.chmod(0o600)
++        # MatrixOne manages its own data files.
+ 
+     def ensure_live_call(self, room_id: str, *, at: float) -> tuple[StoredCall, bool]:
+         """Return the room's live call, starting one at ``at`` if there is none, and whether it started now."""
+@@ -152,7 +153,7 @@
+                 paused_since=None,
+                 paused_by=None,
+             )
+-            connection.execute("INSERT INTO calls (id, room_id, started_at) VALUES (?, ?, ?)", (call.id, room_id, at))
++            connection.execute("INSERT INTO calls (id, room_id, live_room_id, started_at) VALUES (?, ?, ?, ?)", (call.id, room_id, room_id, at))
+             return call, True
+ 
+     def live_call(self, room_id: str) -> StoredCall | None:
+@@ -178,7 +179,7 @@
+             _end_pause(connection, call_id, at=at)
+             return (
+                 connection.execute(
+-                    "UPDATE calls SET ended_at = ? WHERE id = ? AND ended_at IS NULL",
++                    "UPDATE calls SET live_room_id = NULL, ended_at = ? WHERE id = ? AND ended_at IS NULL",
+                     (at, call_id),
+                 ).rowcount
+                 == 1
+@@ -210,10 +211,10 @@
+             ).rowcount:
+                 return None
+             (speech_seconds,) = connection.execute(
+-                "SELECT coalesce(sum(seconds), 0.0) FROM lines WHERE call_id = ? AND reason IS NOT 'paused'",
++                "SELECT coalesce(sum(seconds), 0.0) FROM `lines` WHERE call_id = ? AND reason IS NOT 'paused'",
+                 (call_id,),
+             ).fetchone()
+-            connection.execute("DELETE FROM lines WHERE call_id = ?", (call_id,))
++            connection.execute("DELETE FROM `lines` WHERE call_id = ?", (call_id,))
+             return speech_seconds
+ 
+     def record_row_edit(self, call_id: str, edit: RowEdit) -> None:
+@@ -300,7 +301,7 @@
+         """Return whether a stretch said from ``start`` to ``end`` overlaps one of the call's ended pauses."""
+         with closing(self._connect()) as connection:
+             row = connection.execute(
+-                "SELECT 1 FROM lines WHERE call_id = ? AND kind = 'gap' AND reason = 'paused'"
++                "SELECT 1 FROM `lines` WHERE call_id = ? AND kind = 'gap' AND reason = 'paused'"
+                 " AND said_at < ? AND said_at + seconds > ?",
+                 (call_id, end, start),
+             ).fetchone()
+@@ -313,8 +314,8 @@
+         """
+         with closing(self._connect()) as connection:
+             rows = connection.execute(
+-                "SELECT * FROM lines WHERE call_id = ?"
+-                " AND rowid > coalesce((SELECT rowid FROM lines WHERE id = ? AND call_id = ?), 0) ORDER BY rowid",
++                "SELECT * FROM `lines` WHERE call_id = ?"
++                " AND line_sequence > coalesce((SELECT line_sequence FROM `lines` WHERE id = ? AND call_id = ?), 0) ORDER BY line_sequence",
+                 (call_id, after, call_id),
+             ).fetchall()
+         return [_line(row) for row in rows]
+@@ -326,9 +327,9 @@
+         """
+         self._write(
+             "INSERT INTO presence (call_id, user_id, present_at, has_left) VALUES (?, ?, ?, ?)"
+-            " ON CONFLICT (call_id, user_id) DO UPDATE"
+-            " SET present_at = excluded.present_at, has_left = excluded.has_left"
+-            " WHERE excluded.present_at >= presence.present_at",
++            " ON DUPLICATE KEY UPDATE"
++            " has_left = IF(VALUES(present_at)>=present_at,VALUES(has_left),has_left),"
++            " present_at = GREATEST(present_at,VALUES(present_at))",
+             (call_id, user_id, at, left),
+         )
+ 
+@@ -354,7 +355,7 @@
+     def _transaction(self) -> Iterator[sqlite3.Connection]:
+         """Run the block as one write transaction, committing when it exits normally."""
+         with closing(self._connect()) as connection:
+-            connection.execute("BEGIN IMMEDIATE")
++            connection.execute("START TRANSACTION")
+             try:
+                 yield connection
+             except BaseException:
+@@ -403,7 +404,7 @@
+     """Add a line unless its call's transcript message is done or the call is gone; return whether it was added."""
+     return (
+         connection.execute(
+-            "INSERT INTO lines (id, call_id, user_id, said_at, seconds, kind, text, reason)"
++            "INSERT INTO `lines` (id, call_id, user_id, said_at, seconds, kind, text, reason)"
+             " SELECT ?, ?, ?, ?, ?, ?, ?, ?"
+             " WHERE EXISTS (SELECT 1 FROM calls WHERE id = ? AND transcript_done_at IS NULL)",
+             (

@@ -1,0 +1,11 @@
+--- a/ai_chat_tools/database.py
++++ b/ai_chat_tools/database.py
+@@ -1,7 +1,7 @@
+ """
+ SQLite数据库管理
+ """
+-import sqlite3
++import mo_dbapi as sqlite3
+ import json
+ import uuid
+ from datetime import datetime

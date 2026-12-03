@@ -1,0 +1,1 @@
+ALTER TABLE `messages` MODIFY COLUMN `message_text` MEDIUMTEXT DEFAULT NULL;

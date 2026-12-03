@@ -1,0 +1,146 @@
+--- a/backend/services/tools/geocoding/tag_vector_store.py
++++ b/backend/services/tools/geocoding/tag_vector_store.py
+@@ -7,10 +7,11 @@
+ 
+ from __future__ import annotations
+ 
++import json
+ import logging
+ import os
+ import re
+-import sqlite3
++import mo_dbapi as sqlite3
+ import struct
+ import threading
+ from pathlib import Path
+@@ -48,25 +49,10 @@
+             self._local.conn = self._open_connection()
+         return self._local.conn
+ 
+-    def _open_connection(self) -> sqlite3.Connection:
+-        Path(self._db_path).parent.mkdir(parents=True, exist_ok=True)
+-
+-        try:
+-            # Try SQLiteVec helper first (handles extension loading portably)
+-            from langchain_community.vectorstores import SQLiteVec
+-
+-            conn = SQLiteVec.create_connection(str(self._db_path))
+-        except Exception:
+-            # Fallback: load sqlite-vec manually
+-            import sqlite_vec  # type: ignore
+-
+-            conn = sqlite3.connect(str(self._db_path), check_same_thread=False)
+-            conn.enable_load_extension(True)
+-            sqlite_vec.load(conn)
+-            conn.enable_load_extension(False)
+-
+-        conn.isolation_level = None  # autocommit
+-        conn.row_factory = sqlite3.Row
++    def _open_connection(self):
++        conn=sqlite3.connect(self._db_path)
++        conn.raw.autocommit(True)
++        conn.row_factory=sqlite3.Row
+         self._ensure_table(conn)
+         return conn
+ 
+@@ -74,22 +60,12 @@
+     # Schema
+     # ------------------------------------------------------------------
+ 
+-    def _get_existing_vec_dim(self, conn: sqlite3.Connection) -> int | None:
+-        """Return the dimension of the existing vec0 table, or None if it doesn't exist."""
+-        try:
+-            row = conn.execute(
+-                "SELECT sql FROM sqlite_master WHERE name=?",
+-                (f"{OSM_TAG_VECTOR_TABLE}_vec",),
+-            ).fetchone()
+-            if row is None:
+-                return None
+-            # Parse "float[768]" from the CREATE VIRTUAL TABLE statement
+-            match = re.search(r"float\[(\d+)\]", row["sql"])
+-            if match:
+-                return int(match.group(1))
+-        except Exception:
+-            pass
+-        return None
++    def _get_existing_vec_dim(self, conn):
++        row=conn.execute("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=database() AND table_name=?", (OSM_TAG_VECTOR_TABLE+'_vec',)).fetchone()
++        if not row[0]:return None
++        ddl=conn.execute(f"SHOW CREATE TABLE {OSM_TAG_VECTOR_TABLE}_vec").fetchone()[1]
++        match=re.search(r'vecf32\s*\((\d+)\)',ddl,re.I)
++        return int(match[1]) if match else None
+ 
+     def _get_embedding_dim(self) -> int:
+         """Detect embedding dimension from the configured model."""
+@@ -109,7 +85,7 @@
+         """
+         conn.execute(f"""
+             CREATE TABLE IF NOT EXISTS {OSM_TAG_VECTOR_TABLE} (
+-                key TEXT NOT NULL,
++                rowid BIGINT AUTO_INCREMENT PRIMARY KEY, `key` VARCHAR(512) NOT NULL,
+                 value TEXT NOT NULL,
+                 tag TEXT NOT NULL,
+                 description TEXT DEFAULT '',
+@@ -118,7 +94,7 @@
+                 count_ways INTEGER DEFAULT 0,
+                 count_relations INTEGER DEFAULT 0,
+                 text TEXT NOT NULL,
+-                updated_at TEXT DEFAULT (datetime('now'))
++                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+             )
+             """)
+ 
+@@ -131,8 +107,8 @@
+         # Vec table missing — probe the model to learn the dimension
+         dim = self._get_embedding_dim()
+         conn.execute(f"""
+-            CREATE VIRTUAL TABLE IF NOT EXISTS {OSM_TAG_VECTOR_TABLE}_vec
+-            USING vec0(embedding float[{dim}])
++            CREATE TABLE IF NOT EXISTS {OSM_TAG_VECTOR_TABLE}_vec
++            (rowid BIGINT PRIMARY KEY, embedding VECF32({dim}))
+             """)
+ 
+     # ------------------------------------------------------------------
+@@ -167,8 +143,8 @@
+             conn.execute(f"DELETE FROM {OSM_TAG_VECTOR_TABLE}")
+ 
+         conn.execute(f"""
+-            CREATE VIRTUAL TABLE IF NOT EXISTS {OSM_TAG_VECTOR_TABLE}_vec
+-            USING vec0(embedding float[{dim}])
++            CREATE TABLE IF NOT EXISTS {OSM_TAG_VECTOR_TABLE}_vec
++            (rowid BIGINT PRIMARY KEY, embedding VECF32({dim}))
+             """)
+ 
+     # ------------------------------------------------------------------
+@@ -199,7 +175,7 @@
+             cursor = conn.execute(
+                 f"""
+                 INSERT INTO {OSM_TAG_VECTOR_TABLE}
+-                    (key, value, tag, description, count_all,
++                    (`key`, value, tag, description, count_all,
+                      count_nodes, count_ways, count_relations, text)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 """,
+@@ -256,13 +232,12 @@
+         # sqlite-vec KNN: ORDER BY distance is implicit for MATCH queries
+         rows = conn.execute(
+             f"""
+-            SELECT m.key, m.value, m.tag, m.description,
++            SELECT m.`key`, m.value, m.tag, m.description,
+                    m.count_all, m.count_nodes, m.count_ways, m.count_relations,
+                    v.distance
+-            FROM {OSM_TAG_VECTOR_TABLE}_vec v
++            FROM (SELECT rowid,l2_distance(embedding,?) AS distance FROM {OSM_TAG_VECTOR_TABLE}_vec ORDER BY distance LIMIT ?) v
+             JOIN {OSM_TAG_VECTOR_TABLE} m ON v.rowid = m.rowid
+-            WHERE v.embedding MATCH ? AND k = ?
+-              AND m.count_all >= ?
++            WHERE m.count_all >= ?
+             ORDER BY v.distance
+             LIMIT ?
+             """,
+@@ -335,4 +310,4 @@
+ 
+ def _pack_vector(vec: List[float]) -> bytes:
+     """Serialize a float list as little-endian float32 bytes for sqlite-vec."""
+-    return struct.pack(f"{len(vec)}f", *vec)
++    return json.dumps(vec)

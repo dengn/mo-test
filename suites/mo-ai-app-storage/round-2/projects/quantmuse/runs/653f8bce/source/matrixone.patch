@@ -1,0 +1,20 @@
+--- a/data_service/vector_db/vector_store.py
++++ b/data_service/vector_db/vector_store.py
+@@ -6,7 +6,7 @@
+ import json
+ import pickle
+ from pathlib import Path
+-import sqlite3
++import mo_dbapi as sqlite3
+ from dataclasses import dataclass
+ 
+ @dataclass
+@@ -74,7 +74,7 @@
+         cursor.execute('''
+             CREATE TABLE IF NOT EXISTS document_collections (
+                 document_id TEXT,
+-                collection_name TEXT,
++                collection_name VARCHAR(512),
+                 FOREIGN KEY (document_id) REFERENCES documents (id),
+                 FOREIGN KEY (collection_name) REFERENCES collections (name),
+                 PRIMARY KEY (document_id, collection_name)

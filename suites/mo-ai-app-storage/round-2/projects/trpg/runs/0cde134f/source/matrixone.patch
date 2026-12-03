@@ -1,0 +1,59 @@
+--- a/backend/local_vector_store.py
++++ b/backend/local_vector_store.py
+@@ -13,7 +13,7 @@
+ from __future__ import annotations
+ 
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from pathlib import Path
+ from typing import Any
+@@ -27,14 +27,14 @@
+     conn = sqlite3.connect(VECTOR_DB)
+     conn.execute("""
+         CREATE TABLE IF NOT EXISTS document_vectors (
+-            provider TEXT NOT NULL,
++            provider VARCHAR(128) NOT NULL,
+             doc_id TEXT NOT NULL,
+             chunk_index INTEGER NOT NULL,
+-            content_md5 TEXT NOT NULL,
++            content_md5 VARCHAR(64) NOT NULL,
+             block_type TEXT NOT NULL DEFAULT 'text',
+             dense TEXT,
+             sparse TEXT,
+-            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
++            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+             PRIMARY KEY (provider, doc_id, chunk_index, content_md5)
+         )
+     """)
+@@ -58,10 +58,10 @@
+                 INSERT INTO document_vectors
+                     (provider, doc_id, chunk_index, content_md5, block_type, dense, sparse, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+-                ON CONFLICT(provider, doc_id, chunk_index, content_md5) DO UPDATE SET
+-                    block_type = excluded.block_type,
+-                    dense = COALESCE(excluded.dense, document_vectors.dense),
+-                    sparse = COALESCE(excluded.sparse, document_vectors.sparse),
++                ON DUPLICATE KEY UPDATE
++                    block_type = VALUES(block_type),
++                    dense = COALESCE(VALUES(dense), dense),
++                    sparse = COALESCE(VALUES(sparse), sparse),
+                     updated_at = CURRENT_TIMESTAMP
+                 """,
+                 (
+@@ -94,10 +94,10 @@
+                     INSERT INTO document_vectors
+                         (provider, doc_id, chunk_index, content_md5, block_type, dense, sparse, updated_at)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+-                    ON CONFLICT(provider, doc_id, chunk_index, content_md5) DO UPDATE SET
+-                        block_type = excluded.block_type,
+-                        dense = COALESCE(excluded.dense, document_vectors.dense),
+-                        sparse = COALESCE(excluded.sparse, document_vectors.sparse),
++                    ON DUPLICATE KEY UPDATE
++                        block_type = VALUES(block_type),
++                        dense = COALESCE(VALUES(dense), dense),
++                        sparse = COALESCE(VALUES(sparse), sparse),
+                         updated_at = CURRENT_TIMESTAMP
+                     """,
+                     (

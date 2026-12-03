@@ -1,0 +1,1 @@
+ALTER TABLE `derivations` MODIFY COLUMN `payload` MEDIUMBLOB NOT NULL;

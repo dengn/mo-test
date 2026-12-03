@@ -1,0 +1,8 @@
+--- a/database.py
++++ b/database.py
+@@ -1,4 +1,4 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ from datetime import datetime
+ from typing import List, Dict, Any
+ 

@@ -1,0 +1,11 @@
+--- a/core/database.py
++++ b/core/database.py
+@@ -2,7 +2,7 @@
+ 数据库管理器 - 处理SQLite数据库操作和数据持久化
+ """
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import json
+ import uuid
+ from datetime import datetime

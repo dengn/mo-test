@@ -1,0 +1,11 @@
+--- a/database.py
++++ b/database.py
+@@ -22,7 +22,7 @@
+ 
+ # Database file path
+ DB_PATH = config.BASE_DIR / "halcyon_sessions.db"
+-DATABASE_URL = f"sqlite:///{DB_PATH}"
++DATABASE_URL = os.getenv("X50_URL", f"sqlite:///{DB_PATH}")
+ 
+ # ============================================================================
+ # DATABASE MODELS

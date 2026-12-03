@@ -1,0 +1,17 @@
+--- a/chat_history.py
++++ b/chat_history.py
+@@ -1,4 +1,5 @@
+ from langchain_community.chat_message_histories import SQLChatMessageHistory
++import os
+ from dotenv import load_dotenv
+ from langchain_openai import ChatOpenAI
+ 
+@@ -8,7 +9,7 @@
+ from langchain_core.runnables.history import RunnableWithMessageHistory
+ 
+ def get_session_history(session_id):
+-    return SQLChatMessageHistory(session_id, "sqlite:///memory.db")
++    return SQLChatMessageHistory(session_id, os.getenv("X50_URL", "sqlite:///memory.db"))
+ 
+ if __name__ == "__main__":
+     llm = ChatOpenAI(model="gpt-3.5-turbo-0125")

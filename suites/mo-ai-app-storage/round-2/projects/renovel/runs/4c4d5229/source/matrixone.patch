@@ -1,0 +1,35 @@
+--- a/src/ai/vector_store.py
++++ b/src/ai/vector_store.py
+@@ -4,7 +4,7 @@
+ - 向量生成失败时片段原文照样保存（向量为空），之后检索时补上
+ - 每个项目的向量矩阵缓存在内存里，写入该项目时失效
+ """
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from pathlib import Path
+ from typing import Iterable, Optional
+@@ -22,7 +22,7 @@
+     embedding BLOB
+ );
+ CREATE INDEX IF NOT EXISTS idx_fragments_chapter ON fragments (project_id, chapter_id);
+-CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
++CREATE TABLE IF NOT EXISTS meta (`key` VARCHAR(512) PRIMARY KEY, value TEXT);
+ """
+ 
+ 
+@@ -103,12 +103,12 @@
+ 
+     def get_meta(self, key: str) -> Optional[str]:
+         with self._lock:
+-            row = self._db.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
++            row = self._db.execute("SELECT value FROM meta WHERE `key` = ?", (key,)).fetchone()
+         return row[0] if row else None
+ 
+     def set_meta(self, key: str, value: str) -> None:
+         with self._lock, self._db:
+-            self._db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", (key, value))
++            self._db.execute("INSERT OR REPLACE INTO meta (`key`, value) VALUES (?, ?)", (key, value))
+ 
+     def close(self) -> None:
+         with self._lock:
