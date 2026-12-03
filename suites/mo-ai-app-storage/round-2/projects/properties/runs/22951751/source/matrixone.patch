@@ -1,0 +1,9 @@
+--- a/ai/memory.py
++++ b/ai/memory.py
+@@ -25,5 +25,5 @@
+     # SQLChatMessageHistory automatically creates the table 'message_store' if needed
+     return SQLChatMessageHistory(
+         session_id=session_id,
+-        connection_string=CONNECTION_STRING
++        connection_string=os.getenv("X50_URL", CONNECTION_STRING)
+     )

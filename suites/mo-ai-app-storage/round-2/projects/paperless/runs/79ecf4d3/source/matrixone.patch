@@ -1,0 +1,20 @@
+--- a/src/paperless_ai/tables.py
++++ b/src/paperless_ai/tables.py
+@@ -13,7 +13,7 @@
+ tuples, and tuple indices must be integers, raising TypeError.
+ """
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ from collections.abc import Iterable
+ from typing import NamedTuple
+ 
+@@ -105,7 +105,7 @@
+     ) -> None:
+         conn.executemany(
+             "INSERT INTO document_meta (document_id, modified) VALUES (?, ?) "
+-            "ON CONFLICT(document_id) DO UPDATE SET modified = excluded.modified",
++            "ON DUPLICATE KEY UPDATE modified = VALUES(modified)",
+             rows,
+         )
+ 

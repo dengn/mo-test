@@ -1,0 +1,1 @@
+ALTER TABLE `news_titles` MODIFY COLUMN `title` MEDIUMTEXT NOT NULL;

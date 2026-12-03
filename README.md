@@ -152,6 +152,8 @@ python3 tools/ecosystem_materialize.py --output work/ecosystem-session
 13 个归档及逐成员/逐文件 SHA256 清单、冻结源码和可配置的核心/读取重跑入口在独立目录内。校验工具核对索引与原始记录及计划唯一性，恢复拒绝覆盖既有目录，不执行服务生命周期脚本。该组实际 MO 提交为 `652c643666428f1c434e03369834f2a9bead7c27`，与前述数据科学批次版本不同；不代表当前 main、完整长稳或跨系统 exactly-once 已认证。
 
 
-## 100 个 AI 项目的 MatrixOne 存储适配与压测
+## 150 个 AI 项目的 MatrixOne 存储适配与压测
 
-本批通过 100 个项目的实际业务接口验证存储适配，逐项保留上游提交、适配源码、功能对照、并发读写、容量和重连用例。可从项目索引查看单个应用，或按套件说明还原当次测试的代码与依赖。[测试套件](suites/mo-ai-app-storage/README.md) · [项目索引](suites/mo-ai-app-storage/PROJECTS.md) · [逐项目实测指标](suites/mo-ai-app-storage/results/verified-source-load-results.csv)
+第一轮通过 100 个项目的实际业务接口验证存储适配，逐项保留上游提交、适配源码、功能对照、并发读写、容量和重连用例。[第一轮测试套件](suites/mo-ai-app-storage/README.md) · [项目索引](suites/mo-ai-app-storage/PROJECTS.md) · [实测指标](suites/mo-ai-app-storage/results/verified-source-load-results.csv)
+
+第二轮新增 50 个仓库，共记录 1,318 个负载档位。逐项目提供应用代码、测试驱动、迁移 SQL 和独立重连结果。[第二轮测试套件](suites/mo-ai-app-storage/round-2/README.md) · [逐项目报告](suites/mo-ai-app-storage/round-2/results/report-zh.md)

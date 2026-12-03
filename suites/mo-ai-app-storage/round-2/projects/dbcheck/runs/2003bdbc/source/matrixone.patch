@@ -1,0 +1,29 @@
+--- a/modules/rag/vector_store.py
++++ b/modules/rag/vector_store.py
+@@ -12,7 +12,7 @@
+ """
+ 
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import os
+ import math
+ 
+@@ -79,7 +79,7 @@
+                 CREATE TABLE IF NOT EXISTS rag_documents (
+                     id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     doc_id TEXT UNIQUE NOT NULL,
+-                    db_type TEXT NOT NULL,
++                    db_type VARCHAR(255) NOT NULL,
+                     title TEXT NOT NULL,
+                     file_path TEXT,
+                     file_size INTEGER,
+@@ -97,7 +97,7 @@
+                     content TEXT NOT NULL,
+                     source TEXT,
+                     title TEXT,
+-                    db_type TEXT NOT NULL,
++                    db_type VARCHAR(255) NOT NULL,
+                     embedding TEXT NOT NULL,
+                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                     UNIQUE(doc_id, chunk_index)

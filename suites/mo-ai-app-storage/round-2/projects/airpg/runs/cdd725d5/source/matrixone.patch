@@ -1,0 +1,17 @@
+--- a/server/src/database.py
++++ b/server/src/database.py
+@@ -1,4 +1,4 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ import json
+ 
+ def init_db():
+@@ -10,7 +10,7 @@
+     cursor.execute('''
+         CREATE TABLE IF NOT EXISTS users (
+             id INTEGER PRIMARY KEY AUTOINCREMENT,
+-            username TEXT UNIQUE NOT NULL,
++            username VARCHAR(255) UNIQUE NOT NULL,
+             password TEXT NOT NULL,
+             api_key TEXT,
+             vector_store_id TEXT,

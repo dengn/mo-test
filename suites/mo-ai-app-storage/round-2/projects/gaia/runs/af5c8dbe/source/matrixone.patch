@@ -1,0 +1,52 @@
+--- a/src/gaia/agents/base/goal_store.py
++++ b/src/gaia/agents/base/goal_store.py
+@@ -30,7 +30,7 @@
+ 
+ import json
+ import logging
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import time
+ from dataclasses import dataclass, field
+@@ -218,11 +218,11 @@
+     id                TEXT    PRIMARY KEY,
+     title             TEXT    NOT NULL,
+     description       TEXT    NOT NULL,
+-    status            TEXT    NOT NULL DEFAULT 'pending_approval',
++    status            VARCHAR(80)    NOT NULL DEFAULT 'pending_approval',
+     source            TEXT    NOT NULL DEFAULT 'user',
+     mode_required     TEXT    NOT NULL DEFAULT 'goal_driven',
+     approved_for_auto INTEGER NOT NULL DEFAULT 0,
+-    priority          TEXT    NOT NULL DEFAULT 'medium',
++    priority          VARCHAR(64)    NOT NULL DEFAULT 'medium',
+     progress_notes    TEXT    NOT NULL DEFAULT '',
+     created_at        TEXT    NOT NULL,
+     updated_at        TEXT    NOT NULL,
+@@ -240,7 +240,7 @@
+     id          TEXT    PRIMARY KEY,
+     goal_id     TEXT    NOT NULL REFERENCES goals(id) ON DELETE CASCADE,
+     description TEXT    NOT NULL,
+-    status      TEXT    NOT NULL DEFAULT 'queued',
++    status      VARCHAR(80)    NOT NULL DEFAULT 'queued',
+     order_index INTEGER NOT NULL DEFAULT 0,
+     result      TEXT,
+     created_at  TEXT    NOT NULL,
+@@ -317,7 +317,7 @@
+                 detect_types=sqlite3.PARSE_DECLTYPES,
+             )
+             self._conn.row_factory = sqlite3.Row
+-            enable_wal(self._conn)
++            # WAL is configured by the MatrixOne server.
+             self._conn.execute("PRAGMA foreign_keys=ON")
+         return self._conn
+ 
+@@ -325,7 +325,7 @@
+         with self._lock:
+             conn = self._get_conn()
+             conn.executescript(_SCHEMA_SQL)
+-            have = {r["name"] for r in conn.execute("PRAGMA table_info(goals)")}
++            have = {r["name"] for r in conn.execute("SELECT COLUMN_NAME AS name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='goals'")}
+             for column, ddl in _ADDED_GOAL_COLUMNS.items():
+                 if column not in have:
+                     conn.execute(ddl)

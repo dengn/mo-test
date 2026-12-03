@@ -1,0 +1,1 @@
+ALTER TABLE `document_vectors` MODIFY COLUMN `sparse` MEDIUMTEXT DEFAULT NULL;

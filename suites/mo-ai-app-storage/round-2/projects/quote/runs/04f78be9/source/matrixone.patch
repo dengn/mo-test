@@ -1,0 +1,8 @@
+--- a/src/database.py
++++ b/src/database.py
+@@ -1,4 +1,4 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ import json
+ from datetime import datetime
+ from typing import List, Dict, Optional, Any

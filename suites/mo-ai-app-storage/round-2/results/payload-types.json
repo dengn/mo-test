@@ -1,0 +1,226 @@
+{
+  "engine": {
+    "commit": "6302cd4e33f0fb61eb99ea1ddc6e698ccdc6825d",
+    "sql_commit": "6302cd4e",
+    "build_epoch": 1796225703,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "5a376838e4b0b7e52923eda697df177ccc6c8cf70bf2cc903152a0cf62572776",
+    "pid": 2118388,
+    "host": "127.0.0.1",
+    "port": 16051,
+    "verified": "2026-12-02T15:47:02.813067+00:00"
+  },
+  "db": "x50_types_90ee38ab",
+  "rows": [
+    {
+      "type": "TEXT",
+      "bytes": 65534,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "72ab0b8a57f27927ef1bcf29b96df1e54893765dc65ac7e2ae5b3b4897d8d912"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 65534,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "3641f5f5ac24cf51c1e0f42689e05101262eb2d93c525a7bc385a6a4b26e00bb"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 65535,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "6e1bebca6a8229364a162a72ef064826c4cd7457bf54f190ef782bd9deff3e42"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 65535,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "0fd8f24f1fa522691d655e543383b138ec1fc0d48674528967078f660f3aec49"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 65536,
+      "encoding": "ascii",
+      "match": false,
+      "error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 65536 is larger than Dest length 65535\")"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 65536,
+      "encoding": "utf8",
+      "match": false,
+      "error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 65536 is larger than Dest length 65535\")"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 131087,
+      "encoding": "ascii",
+      "match": false,
+      "error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 131087,
+      "encoding": "utf8",
+      "match": false,
+      "error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 1048576,
+      "encoding": "ascii",
+      "match": false,
+      "error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 1048576 is larger than Dest length 65535\")"
+    },
+    {
+      "type": "TEXT",
+      "bytes": 1048576,
+      "encoding": "utf8",
+      "match": false,
+      "error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 1048576 is larger than Dest length 65535\")"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 65534,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "72ab0b8a57f27927ef1bcf29b96df1e54893765dc65ac7e2ae5b3b4897d8d912"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 65534,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "3641f5f5ac24cf51c1e0f42689e05101262eb2d93c525a7bc385a6a4b26e00bb"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 65535,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "6e1bebca6a8229364a162a72ef064826c4cd7457bf54f190ef782bd9deff3e42"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 65535,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "0fd8f24f1fa522691d655e543383b138ec1fc0d48674528967078f660f3aec49"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 65536,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "bf718b6f653bebc184e1479f1935b8da974d701b893afcf49e701f3e2f9f9c5a"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 65536,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "28727b70e0c2fb51ecd555044408051e1abca8df5048947488c8d29220e059e1"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 131087,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "b1c0df29538d4fd585b4b01f4abdf764f602a503dd00d700458eefd153ff05c5"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 131087,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "ba051c88662dbc896573eeec4d6b63f7d018630f824b4cd43e39ead39716fb7b"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 1048576,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "9bc1b2a288b26af7257a36277ae3816a7d4f16e89c1e7e77d0a5c48bad62b360"
+    },
+    {
+      "type": "MEDIUMTEXT",
+      "bytes": 1048576,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "c311cec636c9ddd8711094e12657dd4f18b0ab2cd5109e268cd559b8a9d4f8d2"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 65534,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "72ab0b8a57f27927ef1bcf29b96df1e54893765dc65ac7e2ae5b3b4897d8d912"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 65534,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "3641f5f5ac24cf51c1e0f42689e05101262eb2d93c525a7bc385a6a4b26e00bb"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 65535,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "6e1bebca6a8229364a162a72ef064826c4cd7457bf54f190ef782bd9deff3e42"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 65535,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "0fd8f24f1fa522691d655e543383b138ec1fc0d48674528967078f660f3aec49"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 65536,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "bf718b6f653bebc184e1479f1935b8da974d701b893afcf49e701f3e2f9f9c5a"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 65536,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "28727b70e0c2fb51ecd555044408051e1abca8df5048947488c8d29220e059e1"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 131087,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "b1c0df29538d4fd585b4b01f4abdf764f602a503dd00d700458eefd153ff05c5"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 131087,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "ba051c88662dbc896573eeec4d6b63f7d018630f824b4cd43e39ead39716fb7b"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 1048576,
+      "encoding": "ascii",
+      "match": true,
+      "sha256": "9bc1b2a288b26af7257a36277ae3816a7d4f16e89c1e7e77d0a5c48bad62b360"
+    },
+    {
+      "type": "LONGTEXT",
+      "bytes": 1048576,
+      "encoding": "utf8",
+      "match": true,
+      "sha256": "c311cec636c9ddd8711094e12657dd4f18b0ab2cd5109e268cd559b8a9d4f8d2"
+    }
+  ]
+}

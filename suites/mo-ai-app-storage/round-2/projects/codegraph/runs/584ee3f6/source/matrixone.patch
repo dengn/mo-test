@@ -1,0 +1,28 @@
+--- a/src/context_engine/storage/graph_store.py
++++ b/src/context_engine/storage/graph_store.py
+@@ -2,7 +2,7 @@
+ 
+ import asyncio
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ from threading import RLock
+ 
+ from context_engine.models import GraphNode, GraphEdge, NodeType, EdgeType
+@@ -12,14 +12,14 @@
+     id          TEXT PRIMARY KEY,
+     node_type   TEXT NOT NULL,
+     name        TEXT NOT NULL,
+-    file_path   TEXT NOT NULL,
++    file_path   VARCHAR(512) NOT NULL,
+     properties  TEXT NOT NULL DEFAULT '{}'
+ );
+ 
+ CREATE TABLE IF NOT EXISTS edges (
+     source_id   TEXT NOT NULL,
+     target_id   TEXT NOT NULL,
+-    edge_type   TEXT NOT NULL,
++    edge_type   VARCHAR(80) NOT NULL,
+     properties  TEXT NOT NULL DEFAULT '{}',
+     PRIMARY KEY (source_id, target_id, edge_type)
+ );

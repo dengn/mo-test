@@ -1,0 +1,41 @@
+--- a/semantic_search/vector_store.py
++++ b/semantic_search/vector_store.py
+@@ -1,6 +1,6 @@
+ """Vector storage with FAISS and SQLite with SHA1 change detection"""
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import numpy as np
+ import hashlib
+ from pathlib import Path
+@@ -32,15 +32,15 @@
+             """
+             CREATE TABLE IF NOT EXISTS chunks (
+                 chunk_id TEXT PRIMARY KEY,
+-                file_path TEXT NOT NULL,
+-                chunk_type TEXT NOT NULL,
+-                symbol_name TEXT,
++                file_path VARCHAR(512) NOT NULL,
++                chunk_type VARCHAR(512) NOT NULL,
++                symbol_name VARCHAR(512),
+                 line_start INTEGER NOT NULL,
+                 line_end INTEGER NOT NULL,
+                 signature TEXT,
+                 docstring TEXT,
+                 content TEXT NOT NULL,
+-                file_hash TEXT NOT NULL,
++                file_hash VARCHAR(512) NOT NULL,
+                 faiss_index INTEGER,
+                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+@@ -59,8 +59,8 @@
+             
+             -- Create file_hashes table for tracking file changes
+             CREATE TABLE IF NOT EXISTS file_hashes (
+-                file_path TEXT PRIMARY KEY,
+-                file_hash TEXT NOT NULL,
++                file_path VARCHAR(512) PRIMARY KEY,
++                file_hash VARCHAR(512) NOT NULL,
+                 last_indexed TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                 chunk_count INTEGER DEFAULT 0
+             );

@@ -1,0 +1,124 @@
+{
+  "case": "kevinArgueta96/documentation-llm",
+  "app_commit": "6f02571aa04b316aff15cde3e011aedc773af9fc",
+  "engine": {
+    "commit": "6302cd4e33f0fb61eb99ea1ddc6e698ccdc6825d",
+    "sql_commit": "6302cd4e",
+    "build_epoch": 1796225703,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "5a376838e4b0b7e52923eda697df177ccc6c8cf70bf2cc903152a0cf62572776",
+    "pid": 2118388,
+    "host": "127.0.0.1",
+    "port": 16051,
+    "verified": "2026-12-02T15:47:02.813067+00:00"
+  },
+  "rows": [
+    {
+      "backend": "sqlite",
+      "initialization": "cold",
+      "trial": 1,
+      "clients": 8,
+      "checked": 1,
+      "pid": 2132286,
+      "errors": [
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')"
+      ],
+      "artifact": "results/schema-startup-comparison/sqlite-cold-1/fb9dd12e"
+    },
+    {
+      "backend": "sqlite",
+      "initialization": "warm",
+      "trial": 1,
+      "clients": 8,
+      "checked": 8,
+      "pid": 2132296,
+      "errors": [],
+      "artifact": "results/schema-startup-comparison/sqlite-warm-1/1ef9dadd"
+    },
+    {
+      "backend": "matrixone",
+      "initialization": "cold",
+      "trial": 1,
+      "clients": 8,
+      "checked": 1,
+      "pid": 2132306,
+      "errors": [
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+      ],
+      "artifact": "results/schema-startup-comparison/matrixone-cold-1/4bfd1926"
+    },
+    {
+      "backend": "matrixone",
+      "initialization": "warm",
+      "trial": 1,
+      "clients": 8,
+      "checked": 8,
+      "pid": 2132316,
+      "errors": [],
+      "artifact": "results/schema-startup-comparison/matrixone-warm-1/c3d186bd"
+    },
+    {
+      "backend": "sqlite",
+      "initialization": "cold",
+      "trial": 2,
+      "clients": 8,
+      "checked": 4,
+      "pid": 2132326,
+      "errors": [
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')",
+        "OperationalError('(sqlite3.OperationalError) table message_store already exists')"
+      ],
+      "artifact": "results/schema-startup-comparison/sqlite-cold-2/63d9a362"
+    },
+    {
+      "backend": "sqlite",
+      "initialization": "warm",
+      "trial": 2,
+      "clients": 8,
+      "checked": 8,
+      "pid": 2132336,
+      "errors": [],
+      "artifact": "results/schema-startup-comparison/sqlite-warm-2/b43e527f"
+    },
+    {
+      "backend": "matrixone",
+      "initialization": "cold",
+      "trial": 2,
+      "clients": 8,
+      "checked": 3,
+      "pid": 2132346,
+      "errors": [
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")",
+        "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+      ],
+      "artifact": "results/schema-startup-comparison/matrixone-cold-2/d378cc91"
+    },
+    {
+      "backend": "matrixone",
+      "initialization": "warm",
+      "trial": 2,
+      "clients": 8,
+      "checked": 8,
+      "pid": 2132365,
+      "errors": [],
+      "artifact": "results/schema-startup-comparison/matrixone-warm-2/9baa485a"
+    }
+  ]
+}

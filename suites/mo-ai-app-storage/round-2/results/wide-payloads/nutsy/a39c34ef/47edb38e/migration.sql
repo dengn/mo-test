@@ -1,0 +1,1 @@
+ALTER TABLE `chat_history` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;

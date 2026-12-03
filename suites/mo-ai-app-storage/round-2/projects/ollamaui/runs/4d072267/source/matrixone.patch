@@ -1,0 +1,11 @@
+--- a/app/database.py
++++ b/app/database.py
+@@ -6,7 +6,7 @@
+ All data stored in AIUI/chats.db — fully portable.
+ """
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import os
+ import json
+ from datetime import datetime

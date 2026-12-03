@@ -1,0 +1,72 @@
+--- a/app/conversation/store.py
++++ b/app/conversation/store.py
+@@ -29,19 +29,19 @@
+ def ensure_conversations_table(connection) -> None:
+     connection.execute("""
+         CREATE TABLE IF NOT EXISTS conversations (
+-            conversation_id  TEXT NOT NULL,
++            conversation_id  VARCHAR(512) NOT NULL,
+             turn_index       INTEGER NOT NULL,
+             role             TEXT NOT NULL,
+             content          TEXT NOT NULL,
+             owner_subject    TEXT,
+-            created_at       TIMESTAMPTZ DEFAULT NOW(),
++            created_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+             PRIMARY KEY (conversation_id, turn_index)
+         )
+     """)
+     # Add owner_subject column to existing tables (idempotent)
+-    connection.execute("""
++    if not connection.execute("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=database() AND table_name='conversations' AND column_name='owner_subject'").fetchone()[0]:connection.execute("""
+         ALTER TABLE conversations
+-        ADD COLUMN IF NOT EXISTS owner_subject TEXT
++        ADD COLUMN owner_subject TEXT
+     """)
+     connection.execute("""
+         CREATE INDEX IF NOT EXISTS conversations_id_idx
+@@ -58,7 +58,7 @@
+     rows = connection.execute(
+         """
+         SELECT role, content FROM conversations
+-        WHERE conversation_id = %s
++        WHERE conversation_id = ?
+         ORDER BY turn_index ASC
+         """,
+         (conversation_id,),
+@@ -69,7 +69,7 @@
+ def get_owner(connection, conversation_id: str) -> str | None:
+     """Return the owner_subject of the first turn, or None if conversation doesn't exist."""
+     row = connection.execute(
+-        "SELECT owner_subject FROM conversations WHERE conversation_id = %s LIMIT 1",
++        "SELECT owner_subject FROM conversations WHERE conversation_id = ? LIMIT 1",
+         (conversation_id,),
+     ).fetchone()
+     return row[0] if row else None
+@@ -87,12 +87,12 @@
+         """
+         INSERT INTO conversations (conversation_id, turn_index, role, content, owner_subject)
+         VALUES (
+-            %s,
++            ?,
+             COALESCE(
+-                (SELECT MAX(turn_index) + 1 FROM conversations WHERE conversation_id = %s),
++                (SELECT MAX(turn_index) + 1 FROM conversations WHERE conversation_id = ?),
+                 0
+             ),
+-            %s, %s, %s
++            ?, ?, ?
+         )
+         """,
+         (conversation_id, conversation_id, role, content, owner_subject),
+@@ -104,9 +104,9 @@
+     rows = connection.execute(
+         """
+         SELECT role, content FROM conversations
+-        WHERE conversation_id = %s
++        WHERE conversation_id = ?
+         ORDER BY turn_index DESC
+-        LIMIT %s
++        LIMIT ?
+         """,
+         (conversation_id, MAX_HISTORY_TURNS),
+     ).fetchall()

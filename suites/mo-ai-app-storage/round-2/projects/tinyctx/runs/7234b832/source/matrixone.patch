@@ -1,0 +1,97 @@
+--- a/TinyCTX/tool_handling/vector_store.py
++++ b/TinyCTX/tool_handling/vector_store.py
+@@ -27,7 +27,7 @@
+ 
+ import hashlib
+ import math
+-import sqlite3
++import mo_dbapi as sqlite3
+ import struct
+ import time
+ from pathlib import Path
+@@ -43,7 +43,7 @@
+ 
+ 
+ _SCHEMA = """
+-PRAGMA journal_mode = WAL;
++SET experimental_fulltext_index=1;
+ 
+ CREATE TABLE IF NOT EXISTS tools (
+     name            TEXT PRIMARY KEY,
+@@ -51,25 +51,10 @@
+     embedding_model TEXT NOT NULL DEFAULT '',
+     text            TEXT NOT NULL,   -- the exact string that was embedded/hashed
+     embedding       BLOB,            -- little-endian float32 array, NULL if no embedder
+-    indexed_at      REAL NOT NULL DEFAULT 0
++    indexed_at      REAL NOT NULL DEFAULT 0,
++    FULLTEXT INDEX tools_fts (text)
+ );
+ 
+-CREATE VIRTUAL TABLE IF NOT EXISTS tools_fts USING fts5(
+-    text,
+-    content       = 'tools',
+-    content_rowid = 'rowid'
+-);
+-
+-CREATE TRIGGER IF NOT EXISTS tools_ai AFTER INSERT ON tools BEGIN
+-    INSERT INTO tools_fts(rowid, text) VALUES (new.rowid, new.text);
+-END;
+-CREATE TRIGGER IF NOT EXISTS tools_ad AFTER DELETE ON tools BEGIN
+-    INSERT INTO tools_fts(tools_fts, rowid, text) VALUES ('delete', old.rowid, old.text);
+-END;
+-CREATE TRIGGER IF NOT EXISTS tools_au AFTER UPDATE OF text ON tools BEGIN
+-    INSERT INTO tools_fts(tools_fts, rowid, text) VALUES ('delete', old.rowid, old.text);
+-    INSERT INTO tools_fts(rowid, text) VALUES (new.rowid, new.text);
+-END;
+ """
+ 
+ 
+@@ -132,12 +117,12 @@
+             """
+             INSERT INTO tools(name, content_hash, embedding_model, text, embedding, indexed_at)
+             VALUES (?, ?, ?, ?, ?, ?)
+-            ON CONFLICT(name) DO UPDATE SET
+-                content_hash    = excluded.content_hash,
+-                embedding_model = excluded.embedding_model,
+-                text            = excluded.text,
+-                embedding       = excluded.embedding,
+-                indexed_at      = excluded.indexed_at
++            ON DUPLICATE KEY UPDATE
++                content_hash    = VALUES(content_hash),
++                embedding_model = VALUES(embedding_model),
++                text            = VALUES(text),
++                embedding       = VALUES(embedding),
++                indexed_at      = VALUES(indexed_at)
+             """,
+             (name, text_hash, embedding_model, text, blob, time.time()),
+         )
+@@ -157,23 +142,12 @@
+     # Search primitives — kept separate from fusion logic (see search.py)
+     # ------------------------------------------------------------------
+ 
+-    def bm25_search(self, query: str, limit: int) -> list[tuple[str, float]]:
+-        """FTS5 BM25 search. Returns [(name, score)], higher = better."""
+-        fts_query = self._to_fts_query(query)
+-        if not fts_query:
+-            return []
+-        rows = self._conn.execute(
+-            """
+-            SELECT t.name, -bm25(tools_fts)
+-            FROM   tools_fts
+-            JOIN   tools t ON tools_fts.rowid = t.rowid
+-            WHERE  tools_fts MATCH ?
+-            ORDER  BY bm25(tools_fts)
+-            LIMIT  ?
+-            """,
+-            (fts_query, limit),
+-        ).fetchall()
+-        return [(r[0], r[1]) for r in rows]
++    def bm25_search(self, query: str, limit: int) -> list[tuple[str,float]]:
++        if not self._to_fts_query(query):return []
++        terms = query.split()
++        query = ' '.join(terms)
++        rows=self._conn.execute('SELECT name, MATCH (text) AGAINST (? IN NATURAL LANGUAGE MODE) AS score FROM tools WHERE MATCH (text) AGAINST (? IN NATURAL LANGUAGE MODE) ORDER BY score DESC LIMIT ?', (query,query,limit)).fetchall()
++        return [(r[0],float(r[1])) for r in rows]
+ 
+     def vector_search(self, query_vec: list[float], limit: int) -> list[tuple[str, float]]:
+         """Cosine similarity over every embedded row. Returns [(name, score)]

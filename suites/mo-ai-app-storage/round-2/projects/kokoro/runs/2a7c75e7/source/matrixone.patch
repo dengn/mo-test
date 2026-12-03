@@ -1,0 +1,37 @@
+--- a/app/storage/sqlite_vector_store.py
++++ b/app/storage/sqlite_vector_store.py
+@@ -4,7 +4,7 @@
+ 
+ import logging
+ import re
+-import sqlite3
++import mo_dbapi as sqlite3
+ from pathlib import Path
+ from typing import Any
+ 
+@@ -90,10 +90,10 @@
+         conn = self._ensure_conn()
+         cols = _META_COLUMNS + ["vector"]
+         placeholders = ", ".join(["?"] * len(cols))
+-        updates = ", ".join(f"{c}=excluded.{c}" for c in cols if c != "memory_id")
++        updates = ", ".join(f"{c}=VALUES({c})" for c in cols if c != "memory_id")
+         sql = (
+             f"INSERT INTO {self.table_name} ({', '.join(cols)}) VALUES ({placeholders}) "
+-            f"ON CONFLICT(memory_id) DO UPDATE SET {updates}"
++            f"ON DUPLICATE KEY UPDATE {updates}"
+         )
+         for row in rows:
+             values = [row.get(c) for c in _META_COLUMNS]
+@@ -171,10 +171,10 @@
+         conn = self._ensure_conn()
+         cols = _META_COLUMNS + ["vector"]
+         placeholders = ", ".join(["?"] * len(cols))
+-        updates = ", ".join(f"{c}=excluded.{c}" for c in cols if c != "memory_id")
++        updates = ", ".join(f"{c}=VALUES({c})" for c in cols if c != "memory_id")
+         sql = (
+             f"INSERT INTO {staging_name} ({', '.join(cols)}) VALUES ({placeholders}) "
+-            f"ON CONFLICT(memory_id) DO UPDATE SET {updates}"
++            f"ON DUPLICATE KEY UPDATE {updates}"
+         )
+         for row in rows:
+             values = [row.get(c) for c in _META_COLUMNS]

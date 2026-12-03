@@ -1,0 +1,4749 @@
+{
+  "verified": 50,
+  "prepared": 50,
+  "target": 50,
+  "engine": {
+    "commit": "6302cd4e33f0fb61eb99ea1ddc6e698ccdc6825d",
+    "sql_commit": "6302cd4e",
+    "build_epoch": 1796225703,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "5a376838e4b0b7e52923eda697df177ccc6c8cf70bf2cc903152a0cf62572776",
+    "pid": 2118388,
+    "host": "127.0.0.1",
+    "port": 16051,
+    "verified": "2026-12-02T15:47:02.813067+00:00"
+  },
+  "audit_failures": [],
+  "updated_utc": "2026-12-02T18:37:32.010103+00:00",
+  "cases": [
+    {
+      "repository": "leotangcw/AIE",
+      "github_id": 1171208366,
+      "commit": "337842b029884f5906c0e6e43dd583b1fad1f77e",
+      "source_files": {
+        "backend/modules/agent/vector_store.py": "f248179e71db186a7b5ebdb168d3e42d16ea2e21",
+        "backend/utils/paths.py": "0b6474ab186c5c4f4538de7afd4153429ba1ec80"
+      },
+      "scope": "存储旧版向量接口的文本、两维离线嵌入及元数据，按来源检索并复核相似度。",
+      "evidence": "projects/aie/runs/188483e0",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:29:29.731274+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1277,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 99.37,
+          "read": 195.11,
+          "write": 87.57
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "vectors": 2554
+        },
+        "journal": "67b7f24248f14918da1e76512f8fc716ddbe185cd9c04271af4cd303d86ebc46"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 75.53
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "vectors": 8192
+        },
+        "journal": "4ac296d004d1e6d6fe2a087c449a9be0785c62f555d84ba085e0db7ab4d80514"
+      }
+    },
+    {
+      "repository": "LiuJiaxuan1024/AiMemo",
+      "github_id": 1241353600,
+      "commit": "2655aa73b1cb350699918a7f8c3907783b425ec0",
+      "source_files": {
+        "backend/app/core/config.py": "b4320377c51eddd3353ecc5a9be8a85dc0e23154",
+        "backend/app/core/timing.py": "e1c6647b922443b46b5314f5a042fa38260c5883",
+        "backend/app/rag/vector_store.py": "130b62dfc8989e3ec4c99fc37094f1038e594014"
+      },
+      "scope": "笔记分块的 16 维嵌入批量 upsert 和原生 L2 最近邻查询，检查零距离、命中 ID 及重连一致性。",
+      "evidence": "projects/aimemo/runs/2e717dfd",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:56:35.355313+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 992,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 77.58,
+          "read": 84.12,
+          "write": 67.28
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "vec_note_chunks": 992
+        },
+        "journal": "a85029d9056c373fbfe5c73cc69a5978678d883e2c5a02f016316c6eee7cbbe5"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 71.79
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "vec_note_chunks": 4096
+        },
+        "journal": "1f252a10b08cdaed124f62e3eaf62da86e667cef192dc8a21995f39d23ab8acc"
+      }
+    },
+    {
+      "repository": "aidanvidal/AI-RPG-Game",
+      "github_id": 911310745,
+      "commit": "cc2ebd1f7c9fa13a590efa53fb10e501da9cfe98",
+      "source_files": {
+        "server/src/database.py": "fae7161716b19774247f1760062193e7a7d84c00"
+      },
+      "scope": "创建游戏用户及角色，持久化叙事助手消息，检查角色和发言标记。",
+      "evidence": "projects/airpg/runs/cdd725d5",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:31:38.575211+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "AssertionError()"
+        }
+      ],
+      "shared": {
+        "recovered": 878,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 62.75,
+          "read": 95.11,
+          "write": 42.47
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 878,
+          "users": 878
+        },
+        "journal": "e8c732dde60642ddf9279295afb2bef228faebce9ad3217f3751b47a1d04cba0"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 40.28
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 2048,
+          "users": 2048
+        },
+        "journal": "77daaa80f1cc11ebea99f41e2906a82d368d21118ae780f6b27ed582e45d2ed8"
+      }
+    },
+    {
+      "repository": "Ebimsv/AITutorAgent",
+      "github_id": 995286333,
+      "commit": "09fdd6722f1e73f1179c997b2a9433a44758ee44",
+      "source_files": {
+        "database.py": "14588978c9f33411579499deb73e9f074b83b95e"
+      },
+      "scope": "创建学习会话，追加学习消息，按会话读取角色、消息类型和文本。",
+      "evidence": "projects/aitutor/runs/908d6bcd",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:06:05.646537+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1413,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 109.05,
+          "read": 192.31,
+          "write": 81.31
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1413,
+          "messages": 1413
+        },
+        "journal": "2c5eb7b53db1dcc0bd1b18c1a39d2c12cf2035a84839d6b6facef48f3e83089c"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 76.68
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 4096
+        },
+        "journal": "236d8a1732dace5dcdc00dd76967e6b1f724ee5124c80dad9122a2ef19476c58"
+      }
+    },
+    {
+      "repository": "itshen/alice_ai",
+      "github_id": 1009783584,
+      "commit": "b63ef2fb21977c3af81d6e83edacef65a241903b",
+      "source_files": {
+        "ai_chat_tools/config.py": "1e448cb05e6c4b06737c4750060d6015bfcb83da",
+        "ai_chat_tools/database.py": "cbb0361948cce2e872ad0089c8ba6762de61fcc4"
+      },
+      "scope": "模型会话工具调用记录的创建和 JSON 参数回读。",
+      "evidence": "projects/alice/runs/1da6adbe",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:18:42.138352+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1304,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "mixed": 106.09,
+          "read": 211.93,
+          "write": 78.45
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 1304,
+          "sessions": 1304
+        },
+        "journal": "b0ec91baabdb1adfcd22d9cbf1c4692f88e8f41bd07e9a6b7a1a4fcf5e302503"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 71.19
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 4096,
+          "sessions": 4096
+        },
+        "journal": "0a828cc8130a805f9bf2ea8667c5d65774e44d8472808fc34488df5789a80a09"
+      }
+    },
+    {
+      "repository": "bludnov/AuraMind_bot",
+      "github_id": 994560996,
+      "commit": "f71bdbb8a4c78a12123f1f0f64931d683b0f743c",
+      "source_files": {
+        "database.py": "31cbfdf218660109e317298c1475b014d7ce6241"
+      },
+      "scope": "持久化聊天用户和机器人回应并核对历史记录。",
+      "evidence": "projects/auramind/runs/90616543",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T15:56:48.388268+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "ValueError('not enough values to unpack (expected 1, got 0)')"
+        }
+      ],
+      "shared": {
+        "recovered": 945,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 78.75,
+          "read": 193.12,
+          "write": 76.29
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 945,
+          "users": 945
+        },
+        "journal": "8ddbafd57d92a502d29aff151ae161057884828d64086b5133c8f480c3be4069"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 81.89
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 4096,
+          "users": 4096
+        },
+        "journal": "d6274203540f7fb5dd55fcd6664244cf18a8e95add475053ac034c9eb5d7d64e"
+      }
+    },
+    {
+      "repository": "Jzy258/canteen-recommendation-agent",
+      "github_id": 1319015686,
+      "commit": "13cbf44a4ae5f6b97de484b626a756852ac49321",
+      "source_files": {
+        "backend/db/db.py": "36a5a104bf6c5e00c79fea013db2aedf202d1bf5",
+        "backend/db/schema.sql": "143f7bd7e0025a677eb4508064f8ae86677206c2"
+      },
+      "scope": "餐食推荐的菜品目录 DAO；新建菜品、按主键和名称检索，重连核查营养值、菜价和口味描述。",
+      "evidence": "projects/canteen/runs/58d35355",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:03:38.122059+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 2047,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "mixed": 95.4,
+          "read": 87.78,
+          "write": 139.88
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "dish": 2047
+        },
+        "journal": "d448ffdd5f89987047c96501e04fd1e2c037c5e8af24e29afc957dd30c3fba59"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 133.28
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "dish": 8192
+        },
+        "journal": "b1f076decf0126646148bf2b90062dbdc46bf71f060a524bb61624e22deb6a87"
+      }
+    },
+    {
+      "repository": "danyQe/codebase-mcp",
+      "github_id": 1018988421,
+      "commit": "9622399ba2b4ae90c66c2095009dbe789cc9354b",
+      "source_files": {
+        "semantic_search/models.py": "c0031e20552c4bd2283e294add9c5cf4d64d0186",
+        "semantic_search/vector_store.py": "17fdb3382661248bea3647d8b05b6f752f678cfb"
+      },
+      "scope": "经 FAISS 检索 384 维代码向量；经数据库按命中的索引读回函数签名、行号和 docstring。",
+      "evidence": "projects/codebasemcp/runs/a7079e61",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:59:17.942427+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 651,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 39.27,
+          "read": 51.99,
+          "write": 35.09
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 651,
+          "file_hashes": 651
+        },
+        "journal": "16a8f81ab43db062e1a6ee515e350c42939457f5e683cb5d66a5aedff9822dc0"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 33.61
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 2048,
+          "file_hashes": 2048
+        },
+        "journal": "f784f04e241bb8661bea6e7e42338ff91780a66d4772068ecd9f712bd77e0f7c"
+      }
+    },
+    {
+      "repository": "elara-labs/code-context-engine",
+      "github_id": 1222444230,
+      "commit": "75071156e08a145fab17c8ce30bb5f418286f434",
+      "source_files": {
+        "src/context_engine/models.py": "181f4a84d758db1479dc0c567eb42094769bacad",
+        "src/context_engine/storage/graph_store.py": "21270f1320e2657b695605e2255b024a357b27db"
+      },
+      "scope": "一次事务写入两个函数节点和调用边，使用项目的邻居查询验证边类型及目标属性。",
+      "evidence": "projects/codegraph/runs/584ee3f6",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:23:15.879702+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131110 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1648,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "mixed": 135.38,
+          "read": 494.34,
+          "write": 80.92
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "edges": 1648,
+          "nodes": 3296
+        },
+        "journal": "7adc1b1995ccb48066363a5dfec2c156d301e22631901e7e29eee0620451bbe1"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 82.32
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "edges": 4096,
+          "nodes": 8192
+        },
+        "journal": "7a15054e4d58e0cf31344eb3fcb197147b79f6fc33eef5b90e8e3f90f4d1fcde"
+      }
+    },
+    {
+      "repository": "Julez071/Confidant",
+      "github_id": 1223844344,
+      "commit": "9339644ae99ccf53b6ae67395e0a3b8a580021ca",
+      "source_files": {
+        "crypto.py": "a13448e7d37095ca6496a6d0abb828becf1a3e6d",
+        "database.py": "6955d60c86060155bfe33da35f464a18834bfe22"
+      },
+      "scope": "助手文件库用合成密钥加密、覆写并解密读回文档。",
+      "evidence": "projects/confidant/runs/3151ec14",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:33:56.206710+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 174860 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1702,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "mixed": 108.9,
+          "read": 208.24,
+          "write": 80.29
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "config": 0,
+          "conversation_summaries": 0,
+          "dreams": 0,
+          "files": 1706,
+          "messages": 0,
+          "security": 0,
+          "vault_cards": 0
+        },
+        "journal": "f8f6dae2af54ed3dff05083e21db347a9f4f29bac2591820d59792410aa7ac69"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 74.95
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "config": 0,
+          "conversation_summaries": 0,
+          "dreams": 0,
+          "files": 4100,
+          "messages": 0,
+          "security": 0,
+          "vault_cards": 0
+        },
+        "journal": "53489c38e572ae7a6154d3b11cfb0a8459ac80536cc18114db157703466fc00b"
+      }
+    },
+    {
+      "repository": "Ant1-dote/Corsie",
+      "github_id": 1006142927,
+      "commit": "ffc7eef5bb5919dd94028626b64d56a3e3f0ccdd",
+      "source_files": {
+        "core/database.py": "d0b7f64a0d98000c08d858c73328783ff9423ecb"
+      },
+      "scope": "创建桌面对话，保存带元数据的消息，重新查询会话。",
+      "evidence": "projects/corsie/runs/a10c8dd4",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:02:49.748015+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1202,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "mixed": 95.62,
+          "read": 157.52,
+          "write": 70.32
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 1202,
+          "sessions": 1202
+        },
+        "journal": "00ad37138b9deb627230de70a7601e6e65118a7c9930d1bd24f1cbb2a2e42c0a"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 68.08
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 4096,
+          "sessions": 4096
+        },
+        "journal": "73f9871ea1ee2813567ae70476a1ff443deb67963eff3859175b1e8d8ae8051e"
+      }
+    },
+    {
+      "repository": "fiyo/DBCheck",
+      "github_id": 1206037305,
+      "commit": "9c8cac4ca3d8cb25eec4102cab4bcf12e0492915",
+      "source_files": {
+        "modules/rag/vector_store.py": "f41124a6d3d413a0fb7dee47564a59855c1b804b"
+      },
+      "scope": "写入文档的两个分块，按领域过滤并验证相似度、分块来源和顺序。",
+      "evidence": "projects/dbcheck/runs/2003bdbc",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:05:07.720592+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1417,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "mixed": 98.34,
+          "read": 196.64,
+          "write": 55.16
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "rag_documents": 0,
+          "rag_embeddings": 2834
+        },
+        "journal": "6609f8be2446e5c8a547cb42cf49e6f320080cecf9eed27a8b8471bf81c56ca7"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 81.42
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "rag_documents": 0,
+          "rag_embeddings": 8192
+        },
+        "journal": "1289c1c614f9bb12f26b37583a621fcd7b43fa2e573f8123811e2d0cc4a03409"
+      }
+    },
+    {
+      "repository": "Gsn00/api-chatbot-devcareer",
+      "github_id": 1254102462,
+      "commit": "0cae737d0a35da500a21d9ac4e3c62a4a3979dca",
+      "source_files": {
+        "history_manager.py": "761133cb2a32c075d36827f6be580519d38bf30f"
+      },
+      "scope": "异步会话工厂写入用户消息，并通过独立事件循环读取。",
+      "evidence": "projects/devcareer/runs/2429092d",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:21:26.036040+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(asyncmy.errors.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131233 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 968,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "mixed": 61.07,
+          "read": 67.29,
+          "write": 63.79
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 968
+        },
+        "journal": "064112155ad0333a2b883b720150fba7676dd344bd230faabd9295806d96e41f"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 3,
+        "levels": 8,
+        "ops_s": {
+          "write": 37.69
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 2,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(\"(asyncmy.errors.OperationalError) (1050, 'table message_store already exists')\")"
+        ],
+        "tables": {
+          "message_store": 2048
+        },
+        "journal": "270548b666dcab29509b64dd72dbd86541e05b2c70e7e1a8be78f8c50ccd19cf"
+      }
+    },
+    {
+      "repository": "kevinArgueta96/documentation-llm",
+      "github_id": 801383454,
+      "commit": "6f02571aa04b316aff15cde3e011aedc773af9fc",
+      "source_files": {
+        "chat_history.py": "e0411c70eb3338631453ecef5182c7f340111822"
+      },
+      "scope": "通过文档助手会话工厂追加并检索人类消息。",
+      "evidence": "projects/docllm/runs/d3802ad5",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:26:02.961440+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131251 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 801,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 62.89,
+          "read": 60.73,
+          "write": 57.51
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 801
+        },
+        "journal": "6a470b14023d15053c640f75d66aab19aac385af99085598c0d30d76440b50f2"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 3,
+        "levels": 8,
+        "ops_s": {
+          "write": 33.44
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 2,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+        ],
+        "tables": {
+          "message_store": 2048
+        },
+        "journal": "cb1a7e4155b733c482565fe1c66a4e2f249261f7f1905182c518617a03354114"
+      }
+    },
+    {
+      "repository": "Iodine98/dora-back",
+      "github_id": 734373426,
+      "commit": "e190c022d1894b48b8b516ba7b636842eb22742a",
+      "source_files": {
+        "chatdoc/chat_history.py": "8c3d1c14423655239f73ac5883ad53bcfb6b1bc9",
+        "server_modules/models.py": "e88dbc9243f741f4170f23c7a30386e1a82c4e07"
+      },
+      "scope": "自定义持久化模型存储带时间戳的结构化消息，按会话读取消息类型和正文。",
+      "evidence": "projects/dora/runs/350bdc1e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:36:09.738103+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1237,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "mixed": 82.06,
+          "read": 82.94,
+          "write": 85.41
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 1237
+        },
+        "journal": "001bc29a6ec0fa98d209e4ecedb1c95fe65824a3e06d0c6b342c24cb8018dd18"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 3,
+        "levels": 8,
+        "ops_s": {
+          "write": 47.09
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 2,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+        ],
+        "tables": {
+          "message_store": 2048
+        },
+        "journal": "38ce9fa7429b72b183b5096f711153ae0d614b8f341be0e9df64b8e098759208"
+      }
+    },
+    {
+      "repository": "VictorLopes/LocalEnglishTutor",
+      "github_id": 1229425922,
+      "commit": "6cd697b05b0d56112c5c92ea1d1cd7f17a6d9dee",
+      "source_files": {
+        "src/constants.py": "75ef8746675358b99135e5b985da403451c622e0",
+        "src/database.py": "c6ad21d9d763afb5336b19aaef866285f275e5b0"
+      },
+      "scope": "按英语水平创建练习会话并核对学员角色和原文。",
+      "evidence": "projects/englishtutor/runs/e67ebc69",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:08:55.934700+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 4348,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 350.56,
+          "read": 1737.82,
+          "write": 246.41
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4348,
+          "messages": 4348
+        },
+        "journal": "843e2387eaa720d57b1f7a65a4284e65600182a45758ff35512876aade1efec3"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 228.89
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 8192,
+          "messages": 8192
+        },
+        "journal": "f507d2706e5dc5f1a46b664b908dea75094307f736176c980b80a59286a657f6"
+      }
+    },
+    {
+      "repository": "RakeshGanapathy/enterprise-rag-assistant",
+      "github_id": 1282076786,
+      "commit": "b9a5597a904d56d974b4ada5c9eb1e88bd57abb3",
+      "source_files": {
+        "app/config.py": "28062438be7f1c1efce1ac356d7b8c2c2982bd15",
+        "app/conversation/store.py": "c6fa25a1be607605100503d3aef1f6cd9eb37109"
+      },
+      "scope": "PostgreSQL 原版与 MatrixOne 逐轮对照，核对对话顺序、问答角色、所有者和最近上下文窗口。",
+      "evidence": "projects/enterpriserag/runs/099eb374",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:12:48.360186+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast '3 / 茶 🪶 / abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl...' to TEXT type. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1591,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "mixed": 125.04,
+          "read": 138.98,
+          "write": 127.26
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 3182
+        },
+        "journal": "cd97f1d3569c6e2dddbfdf48deb858a5a2e63a6eca7f3dc77464d128f4765544"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 119.26
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 16384
+        },
+        "journal": "46e2c7c41d15cddb0908b42d888ff2ac96b96afcd8b761cb32bf04038b3c622f"
+      }
+    },
+    {
+      "repository": "amd/gaia",
+      "github_id": 903960898,
+      "commit": "8aee4b80d88a29aedddcd9ebfc1285b4dabf0623",
+      "source_files": {
+        "src/gaia/agents/base/goal_store.py": "d1d88556e3d2d4e1a34159b883365a449b446d11",
+        "src/gaia/utils/sqlite_wal.py": "2f20abb4dd5e2d142c45f6182f3c7ddbca6aea16"
+      },
+      "scope": "创建用户目标、加入子任务，独立重连校验目标状态、优先级、子任务关系和描述。",
+      "evidence": "projects/gaia/runs/af5c8dbe",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:38:57.516510+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1128,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 91.27,
+          "read": 400.07,
+          "write": 58.33
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "goals": 1128,
+          "schema_version": 1,
+          "tasks": 1128
+        },
+        "journal": "d991967acb986df3df00310ce45d51c70eb795a16fd099ecd459284c01404a57"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 53.2
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "goals": 4096,
+          "schema_version": 1,
+          "tasks": 4096
+        },
+        "journal": "421960187855577fe6f28d09d27eb11d00daddf4fd9716688601acca23630373"
+      }
+    },
+    {
+      "repository": "cosmiciron/GPT4People",
+      "github_id": 870447543,
+      "commit": "090af2bc247260c2de52b93ab629ad8c575ce7dd",
+      "source_files": {
+        "memory/storage.py": "ab1e48e4f4598ac580dcafa02e4a161d2fb836bc"
+      },
+      "scope": "助手记忆变更历史保留修改前内容、修改后内容、事件和时间。",
+      "evidence": "projects/gpt4people/runs/c0d00cae",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:55:33.861409+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 3036,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 224.42,
+          "read": 797.22,
+          "write": 219.42
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "history": 3036
+        },
+        "journal": "acec5d4c69d0085e84c1ae5da2d6b8fd2dc1b5e8a5611e0d2bee3f12872eaaa3"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 221.36
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "history": 8192
+        },
+        "journal": "36eed403a470f4eb97bbf8a9f239d7988a82d70021da33674b2b5b185e3291d9"
+      }
+    },
+    {
+      "repository": "SuleymanKilincc/Halcyon",
+      "github_id": 1360652873,
+      "commit": "3bb439c89f5c57d5269714c99d0303987b8f4f27",
+      "source_files": {
+        "config.py": "9860d7d6714a9104ecee99e77a13482435ba5784",
+        "database.py": "1d77ff6b4bb4f971893eeaa17ea6fc6051e24ce7"
+      },
+      "scope": "通过离线语音助手的会话管理器保存消息并按会话回查。",
+      "evidence": "projects/halcyon/runs/b5de4be2",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:44:57.672311+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 2965,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "mixed": 207.14,
+          "read": 730.31,
+          "write": 133.96
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_messages": 2965,
+          "chat_sessions": 2965
+        },
+        "journal": "12a9342821dd8e4e958393a50c96cad6d687237e3977ad5d21b27dafa1226c72"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 111.45
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_messages": 8192,
+          "chat_sessions": 8192
+        },
+        "journal": "1a242c0031f5a2ec70da56b39c74b9f351045eb58a9a74acd2197684b24ddae7"
+      }
+    },
+    {
+      "repository": "UKGovernmentBEIS/inspect_ai",
+      "github_id": 718665019,
+      "commit": "a1057c1b3ade0a1ffe60b9f697da5fb5a4a20dc1",
+      "source_files": {
+        "src/inspect_ai/_util/appdirs.py": "dee897d4e2500e73a465b8352335d395abc18091",
+        "src/inspect_ai/_util/constants.py": "8c3a1bacbb0c5a5099d0bc584140cc1b044400a3",
+        "src/inspect_ai/_util/kvstore.py": "183ea529952e5d01c257b9c33adfb4863ced66fa"
+      },
+      "scope": "通过评测工具原生键值存储对同一评测状态连续写入、覆盖并重连读取。",
+      "evidence": "projects/inspecteval/runs/b1015523",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:47:16.955425+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 8122,
+        "errors": 14,
+        "levels": 21,
+        "ops_s": {
+          "mixed": 751.46,
+          "read": 3880.66,
+          "write": 403.35
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "observed application/DB error"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(2013, 'Lost connection to MySQL server during query (timed out)')"
+        ],
+        "tables": {
+          "kv_store": 8122
+        },
+        "journal": "c57ea2c802089a7eb1cd3eac3833abe1ab6f8bce8c859de8c79eb8e6a4915abb"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 340.09
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "kv_store": 8192
+        },
+        "journal": "ecb8d57524c672f317b6008b9669ca5047ecde52566e3684c0afb6794c1c96af"
+      }
+    },
+    {
+      "repository": "yo-WASSUP/Good-Interpreter",
+      "github_id": 1135394267,
+      "commit": "8341bfa1ab6bebd0c3f9a4542814d9832941fc36",
+      "source_files": {
+        "backend/app/database.py": "cefbc286ab30d87e914dd2601380112b474cfa19"
+      },
+      "scope": "写入并读取双语会议翻译，核对方向、序号和译文。",
+      "evidence": "projects/interpreter/runs/9b7515ea",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:49:48.120074+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 932,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 93.85,
+          "read": 196.16,
+          "write": 62.79
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 932,
+          "sessions": 932
+        },
+        "journal": "2f8b6ea25dedb5ac7cb13473bb478bcbca98056cbe111e16f92575ffce2869ca"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 67.03
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 4096,
+          "sessions": 4096
+        },
+        "journal": "a8d623c3686cf850cadaa294c3c9839e5432c3bb8de35a48d8a7fbb106a220d5"
+      }
+    },
+    {
+      "repository": "CyrilPeng/KokoroMemo",
+      "github_id": 1222072017,
+      "commit": "63d183df35efe6d1ab20714f25b2b85125619e04",
+      "source_files": {
+        "app/storage/sqlite_vector_store.py": "11616d69caa4ad515973ffea862619c41372746f"
+      },
+      "scope": "记忆 upsert 两条正交向量，按用户过滤并对照余弦距离、正文与 ID。",
+      "evidence": "projects/kokoro/runs/2a7c75e7",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:53:14.483530+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1776,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 139.44,
+          "read": 702.08,
+          "write": 116.79
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "memories": 3552
+        },
+        "journal": "efbb9c9b7c5cf88343e4abd5f516f6445f07b8d0ac529b2763cebe0610db937b"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 119.41
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "memories": 8192
+        },
+        "journal": "2114ddd12853ddf73f9f591f4063aa9b1f5b14b39bec040f0925c6416a772133"
+      }
+    },
+    {
+      "repository": "PromtEngineer/localGPT",
+      "github_id": 644715009,
+      "commit": "34f3107f56a88203859092312231b945a711c619",
+      "source_files": {
+        "backend/database.py": "4e1f145e2c2b3a0203b4742d264f88f5dd825388"
+      },
+      "scope": "持久化文档问答消息，校验会话消息数与检索来源元数据。",
+      "evidence": "projects/localgpt/runs/4ba3c25f",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:15:02.654578+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1118,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 74.72,
+          "read": 73.89,
+          "write": 68.73
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "indexes": 0,
+          "index_documents": 0,
+          "messages": 1118,
+          "sessions": 1118,
+          "session_documents": 0,
+          "session_indexes": 0
+        },
+        "journal": "053cde91d92873a06a1c23efa9e689faf7cba87f7cf041b46124fe8b8dbfd477"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 55.77
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "indexes": 0,
+          "index_documents": 0,
+          "messages": 2048,
+          "sessions": 2048,
+          "session_documents": 0,
+          "session_indexes": 0
+        },
+        "journal": "1434eee2781bafe980716df8ee3577b65443607ed154737a3f329adfeee209ea"
+      }
+    },
+    {
+      "repository": "lee-fuhr/memeta",
+      "github_id": 1148395638,
+      "commit": "610fff2df6dbcd11aecd19f54faaba74e453ef65",
+      "source_files": {
+        "src/memory_feedback.py": "1186fd4051294152e7b7c6dbf0cf364ff0b9793f"
+      },
+      "scope": "写入记忆质量反馈，按会话上下文查询并复核记忆 ID、评价与原文。",
+      "evidence": "projects/memeta/runs/6635e778",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:17:23.678670+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 800,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 51.86,
+          "read": 60.73,
+          "write": 45.29
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "feedback_trigger_state": 1,
+          "memory_feedback": 800
+        },
+        "journal": "7dd9a35c9547bab5ccff0ca90e8e51fe120da81f24ac3892e883457d534a67ea"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 47.53
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "feedback_trigger_state": 1,
+          "memory_feedback": 2048
+        },
+        "journal": "da6dadca23f3415220ff025163c114d490c8aa11b4def1df0e80aaaa00406404"
+      }
+    },
+    {
+      "repository": "alibaizhanov/mengram",
+      "github_id": 1154785536,
+      "commit": "691ab00107ca326a18e53ea078c4c53e6600c956",
+      "source_files": {
+        "engine/parser/markdown_parser.py": "e34d32bfbfcf46279ce597131cea0f00b44907f2",
+        "engine/vector/embedder.py": "f545b2d2c71346c6fc9b5c78948a8b6c59eb1703",
+        "engine/vector/vector_store.py": "4678aaae8aaf0fff9208d2b3ca6b226f8245a3d1"
+      },
+      "scope": "离线嵌入 Markdown 块，核查一个实体内两个分块的排序、内容以及真实存储的向量。",
+      "evidence": "projects/mengram/runs/09a2bbe6",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:19:09.609510+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 3158,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "mixed": 346.61,
+          "read": 1568.98,
+          "write": 133.42
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 6316
+        },
+        "journal": "6b40da4cac581e5692dfed65a04047885629965e1c5e8efc6ec60a9338ba09f6"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 231.34
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 16384
+        },
+        "journal": "4cc2448e96b53fa005633d2ea70784da0f867afcee40f26900f9100f8b64f884"
+      }
+    },
+    {
+      "repository": "mindroom-ai/mindroom",
+      "github_id": 1137843985,
+      "commit": "37a7ee80ac97391ccd683c4f4c812f9b28a852de",
+      "source_files": {
+        "src/mindroom/call_transcripts/store.py": "04e019effb3774ddb7697bc133d65fc140e1814e"
+      },
+      "scope": "创建房间通话、记录语音、结束通话后重连核查语音文本和说话人。",
+      "evidence": "projects/mindroom/runs/137fad23",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:21:36.024481+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast '3 / 茶 🪶 / abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijkl...' to TEXT type. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 874,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "mixed": 52.46,
+          "read": 79.63,
+          "write": 38.49
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "calls": 874,
+          "lines": 874,
+          "presence": 0
+        },
+        "journal": "4a11de18a488eb75f60013163ad49d54520ef5b6d075fb12cc1686c4c9e6c96d"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 41.37
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "calls": 2048,
+          "lines": 2048,
+          "presence": 0
+        },
+        "journal": "bb67888975e1001a6eeb64567f05cefd34977bf5b8e6098361037dfb95dbee26"
+      }
+    },
+    {
+      "repository": "domhofer/mlx-runner",
+      "github_id": 1170154774,
+      "commit": "abab42d87e7fc8dd0e94599de95df1051d621339",
+      "source_files": {
+        "database.py": "f6a7f51af64d6ca34d8fef5b8baeafabb9070f5c"
+      },
+      "scope": "保存本地模型应答与推理元数据，重新加载会话。",
+      "evidence": "projects/mlxrunner/runs/dcf269d2",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:24:12.559697+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1389,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 94.14,
+          "read": 161.09,
+          "write": 72.02
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 1389,
+          "messages": 1389
+        },
+        "journal": "51396bb2aafb8d1d375ded29e943ef5d98b0be3d173fa744b2313f6658480b04"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 69.77
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 4096,
+          "messages": 4096
+        },
+        "journal": "d7c1e3aa9d5c1f3664a98920464ffa87e872dba24904c77da9342560f39805bb"
+      }
+    },
+    {
+      "repository": "nalamap/nalamap",
+      "github_id": 929534239,
+      "commit": "1a82c581cbe447d3fdbdc53bfaef3be45c3e2eab",
+      "source_files": {
+        "backend/services/tools/geocoding/tag_vector_store.py": "c02b70556082ee74d2b6d9a011f65c59987adcea"
+      },
+      "scope": "存储地理标签和离线嵌入，按 L2 最近邻与最小使用次数查询并核对地图标签说明。",
+      "evidence": "projects/nalamap/runs/793bb325",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:27:38.245619+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 789,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 65.63,
+          "read": 64.83,
+          "write": 52.7
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "osm_tag_embeddings": 789,
+          "osm_tag_embeddings_vec": 789
+        },
+        "journal": "f3e263fca59c85c2374b84561678344e6e6f54b255a25bb2d80e4358a3acd7d3"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 65.41
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "osm_tag_embeddings": 4096,
+          "osm_tag_embeddings_vec": 4096
+        },
+        "journal": "e179f11f85c4d325f527665b66f6fd2d1ee66b4fcfd5635fb296f89b9fa466ab"
+      }
+    },
+    {
+      "repository": "KevinMoonLab/Nexarag",
+      "github_id": 924930751,
+      "commit": "0aab230712e182ded75f7190d4b8af2199c10313",
+      "source_files": {
+        "src/backend/src/kg/llm/conversation.py": "6246406ef0db84562b8a61990525e908143e8420"
+      },
+      "scope": "通过项目会话工厂记录两轮问答，再从摘要 API 核实会话、条数和首末发言。原版 SQLite 仅重定向其绝对文件路径。",
+      "evidence": "projects/nexarag/runs/4af416a7",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:30:50.251985+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131251 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 808,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "mixed": 47.86,
+          "read": 46.18,
+          "write": 46.44
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 1616
+        },
+        "journal": "0846110b74426fdaa16e102580e20b2eb807ca8660c59ab41de9e855fa675097"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 3,
+        "levels": 8,
+        "ops_s": {
+          "write": 29.25
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 2,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+        ],
+        "tables": {
+          "message_store": 4096
+        },
+        "journal": "0fa77df25e44609f3d8edce0f7bc4244799121e71ba8cda00986a1435ab8008f"
+      }
+    },
+    {
+      "repository": "msranjana/Nutsy_VA",
+      "github_id": 1036611234,
+      "commit": "b241e74768b743bc8f346a8e7b4c4e11e69776ee",
+      "source_files": {
+        "database.py": "774f9f4e48e23896f9d316f501bc7e7b07d941a9"
+      },
+      "scope": "语音助手消息写入及按会话读取角色、原文。",
+      "evidence": "projects/nutsy/runs/a39c34ef",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T16:00:19.531284+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 2304,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "mixed": 170.81,
+          "read": 198.31,
+          "write": 168.25
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_history": 2304
+        },
+        "journal": "414c5959eb228fc2251cf7f630f3fd8420fc105602865dc699be3843a13beda2"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 166.51
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_history": 8192
+        },
+        "journal": "5ad7949fe580b0bbd01ea86d68d69a12c7e45630565d61c9b680a6d4a03c05cd"
+      }
+    },
+    {
+      "repository": "ashser004/Ollama-UI",
+      "github_id": 1201097228,
+      "commit": "083d23eb20f51d7a30b9e426b3f6d8e30c240ff7",
+      "source_files": {
+        "app/config.py": "6ec70dc1bff183e778d6f85cbf9482ab776d2da9",
+        "app/database.py": "da529175cc13c88c6c79654a5438e56bc6e300a9"
+      },
+      "scope": "对话、模型标签和图像附件索引的持久化与重连查询。",
+      "evidence": "projects/ollamaui/runs/4d072267",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:33:29.117132+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1161,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 87.41,
+          "read": 164.88,
+          "write": 69.27
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1161,
+          "messages": 1161
+        },
+        "journal": "731540399feb70cdd2c393ffcde93e10993f674fa0ee60716aa62540717d5ebe"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 56.12
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 4096
+        },
+        "journal": "c347ad2227cc34b9206774f62b8ecaeac1f6e5a9c5cf35f2daf51bd706e30fef"
+      }
+    },
+    {
+      "repository": "paperless-ngx/paperless-ngx",
+      "github_id": 458648791,
+      "commit": "fc2c32d2b2654318d52a0262d2cb6f3a7e56f7c3",
+      "source_files": {
+        "src/paperless_ai/tables.py": "621a73f03b69dd1cc7fcbbabf10504ec4ed07ff8"
+      },
+      "scope": "文档 AI 索引的关系表层；按文档批量插入两个基于内容的分块 ID，验证文档归属、变更标记和重连回读。",
+      "evidence": "projects/paperless/runs/79ecf4d3",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:36:35.618112+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1685,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 144.5,
+          "read": 194.35,
+          "write": 117.5
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "document_chunks": 3370,
+          "document_meta": 1685
+        },
+        "journal": "d843cc4355b2cf3ec4be36bb94760376f74573fcebb232d91d7176db91170f33"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 128.66
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "document_chunks": 16384,
+          "document_meta": 8192
+        },
+        "journal": "4af391b6e4feb7ae95a831b901888075e53d3e687bd06875dc8fc3969b38c5cb"
+      }
+    },
+    {
+      "repository": "dragon1086/prism-insight",
+      "github_id": 1038434342,
+      "commit": "373b448f40adace254c34bcd45c7eabc048416aa",
+      "source_files": {
+        "prism_core/kr_news_store.py": "14f089e74ce082383328395b5fe1e2f4f6b1655b"
+      },
+      "scope": "写入行情助手合成新闻标题与证券标签，按标签、字面关键词和时间检索并核对标签顺序。",
+      "evidence": "projects/prism/runs/22741a01",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:38:12.096821+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "AssertionError()"
+        }
+      ],
+      "shared": {
+        "recovered": 577,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 49.47,
+          "read": 153.77,
+          "write": 25.13
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "news_titles": 577,
+          "news_title_tickers": 1154
+        },
+        "journal": "34e6fac49996665dfb627c270719ba548aed120c38d6f310d1259a8eac8228a0"
+      },
+      "capacity": {
+        "recovered": 1024,
+        "errors": 0,
+        "levels": 6,
+        "ops_s": {
+          "write": 26.24
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "news_titles": 1024,
+          "news_title_tickers": 2048
+        },
+        "journal": "7eeb547d857ce03fc867f1ec05ab3fa568e94b94e456ac9492b2b2bf23244104"
+      }
+    },
+    {
+      "repository": "raoankitdev/properties.ai",
+      "github_id": 1061982609,
+      "commit": "fe4946bf53750986f9ca4ad960e68c06a769c3f1",
+      "source_files": {
+        "ai/memory.py": "bb5d0e0eb6cf504b0ec14616bce8f020265a1586"
+      },
+      "scope": "通过房产助手原有会话工厂追加和读取聊天历史。",
+      "evidence": "projects/properties/runs/22951751",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:40:57.963820+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131251 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 812,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "mixed": 53.33,
+          "read": 55.72,
+          "write": 57.89
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 812
+        },
+        "journal": "7d5eb6b6410a40564453a7af5633adaf9a3cd1dbfad4eda9e97fa3ed3916279c"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 3,
+        "levels": 8,
+        "ops_s": {
+          "write": 34.07
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 2,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+        ],
+        "tables": {
+          "message_store": 2048
+        },
+        "journal": "d1aaa4db600f0bd4ba75f695c601135b973430b384ed24b1505ec0ea627c37c7"
+      }
+    },
+    {
+      "repository": "0xemmkty/QuantMuse",
+      "github_id": 916945194,
+      "commit": "f86ede35a81830ab6aded9dc745eb291ccd3efe1",
+      "source_files": {
+        "data_service/vector_db/vector_store.py": "814e325892d01630d00ec511fbba88615cd16600"
+      },
+      "scope": "写入研究文档及嵌入，核对正文、元数据、向量维度以及集合内相似度。",
+      "evidence": "projects/quantmuse/runs/653f8bce",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:44:45.127533+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "AssertionError()"
+        }
+      ],
+      "shared": {
+        "recovered": 943,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 85.95,
+          "read": 262.95,
+          "write": 51.7
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "collections": 943,
+          "documents": 943,
+          "document_collections": 943,
+          "embeddings": 943
+        },
+        "journal": "6f429c6f42c4f8bfed0f7a6be41403b9e1a5a2940b14cd84697a996e96cf6c98"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 68.88
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "collections": 4096,
+          "documents": 4096,
+          "document_collections": 4096,
+          "embeddings": 4096
+        },
+        "journal": "fd4ac7e93c6ec36b6f0e55d162bb2a07c8c4e795086b59a8d9df3acd9ae0ea08"
+      }
+    },
+    {
+      "repository": "Paul-Appleby/Quote-Agent",
+      "github_id": 987353246,
+      "commit": "3138af1efaf97a86f2fd37853e52eea46d97f1ca",
+      "source_files": {
+        "src/database.py": "cc8b281af05862be7f922d2cd2120abd560e1755"
+      },
+      "scope": "创建合成客户报价会话并按客户查询销售助手的消息。",
+      "evidence": "projects/quote/runs/04f78be9",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:47:26.000962+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1417,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 100.39,
+          "read": 174.62,
+          "write": 76.08
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1417,
+          "messages": 1417
+        },
+        "journal": "7b86fce5f306d0ce80c89c575b87695c136a3020591bb6aa6e75c3a23e597e66"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 73.5
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 4096
+        },
+        "journal": "8add9bd758b4b6d445af34daad63e8ac2d416bc5571aba3c13ba56e0976b1bcb"
+      }
+    },
+    {
+      "repository": "vardhin/RagAI",
+      "github_id": 997449732,
+      "commit": "0a0db1635ace9adca2d88216928a1a5228315878",
+      "source_files": {
+        "backend/vector_store.py": "d4ba3d45b81124783206579ec407e771fc5e1c68"
+      },
+      "scope": "按用户写入两个文档分块，验证向量检索结果、归属、正文与排序。",
+      "evidence": "projects/ragai/runs/1b9f3ebc",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:50:56.830094+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1575,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 103.26,
+          "read": 177.18,
+          "write": 109.2
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 3150,
+          "documents": 1575
+        },
+        "journal": "b73e13d793564efbc8a84b944094017c74275534411a83cca04acaad349a6358"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 107.88
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 8192,
+          "documents": 4096
+        },
+        "journal": "7c89d849874c204d7b37639f146371953e7e3ca87d531436f430e51693f02fd8"
+      }
+    },
+    {
+      "repository": "tcabrera23/rag-programming-tutor",
+      "github_id": 1130406500,
+      "commit": "b3f0d0e7d05948f157080b68c610418d0db83f2f",
+      "source_files": {
+        "app/infra/database.py": "a82543c774bb222f7b92a7255b8ba399bf37560a"
+      },
+      "scope": "创建编程辅导会话，保存附件属性和对话正文，按会话回读。",
+      "evidence": "projects/ragtutor/runs/bd3485c6",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T17:58:01.624357+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "AssertionError()"
+        }
+      ],
+      "shared": {
+        "recovered": 1094,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "mixed": 101.43,
+          "read": 188.9,
+          "write": 68.22
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1094,
+          "messages": 1094
+        },
+        "journal": "299de6d087cb0c20e2a154170203a0d117dde60ce2b9f5ba06022fe24028dca3"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 64.47
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 4096
+        },
+        "journal": "e46bbb54b340defed90e79da97d4338a4a96e998486e85ca207608124b730b8b"
+      }
+    },
+    {
+      "repository": "BiranSama/ReNovel-AI",
+      "github_id": 1100808230,
+      "commit": "eb990dbfca35a9b11a1fc08b74fa87a92c60d376",
+      "source_files": {
+        "src/ai/vector_store.py": "fd80aefb75e2434eb5dd85d38ca4ec68c5f6082d"
+      },
+      "scope": "按章节保存两条正文和正交向量；通过项目实际内积排序和章节过滤核查首条结果。",
+      "evidence": "projects/renovel/runs/4c4d5229",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:01:07.110846+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 2016,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 163.3,
+          "read": 684.95,
+          "write": 100.96
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "fragments": 4032,
+          "meta": 0
+        },
+        "journal": "c3cc761c41c6af840b7e0d9083aea501c704cf6c0a070e84303d08ee76bb14e8"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 116.96
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "fragments": 16384,
+          "meta": 0
+        },
+        "journal": "ceda87f27057dc4437d674d496c67e8c43c4cb928e3483b4d2dec8eef1a45e34"
+      }
+    },
+    {
+      "repository": "ferariz/skygent",
+      "github_id": 1212828126,
+      "commit": "8565ef7e9609982a421a18967f6665b096905571",
+      "source_files": {
+        "skygent/api/database.py": "3b1c5bd165bcf42e0ef02ff28c18ddae014df192",
+        "skygent/core/models.py": "4b6c37920cb09c159a597b3ee0577f57d5178412"
+      },
+      "scope": "保存天气助手注册步骤与结构化参数，重连读取步骤、键和数据。",
+      "evidence": "projects/skygent/runs/4fb9b848",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:03:12.039742+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 7141,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 526.26,
+          "read": 800.35,
+          "write": 379.81
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversation_states": 7141
+        },
+        "journal": "42513721b47113a2ea8d53c6113f8534013df60130e182c46a3841086f7e0b8c"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 358.26
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversation_states": 8192
+        },
+        "journal": "0cc433043bc81f9b77cfa11bc84979f7b9dfb6220dbd5206c4ab982bb59df6f9"
+      }
+    },
+    {
+      "repository": "MustansirZia/slack-beam",
+      "github_id": 880647325,
+      "commit": "6c893cb29b95d29446886544193679fb706f5038",
+      "source_files": {
+        "app/language_models/history/sqlite.py": "ddbf427461d2d19c0f880d2fb1051f372aa25338",
+        "app/storage/engines/sqlite.py": "36127fde25fb7fdb59f9a852cb982de1c83c05c9"
+      },
+      "scope": "Slack 助手会话工厂的消息保存和重载。",
+      "evidence": "projects/slackbeam/runs/264c69bd",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:05:48.842489+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131233 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 716,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 49.64,
+          "read": 57.02,
+          "write": 54.11
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 716
+        },
+        "journal": "e582fa8cd5553169ae166256560c8ddacaa033cf78b8b0d3635bb0c7c76daf3e"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 3,
+        "levels": 8,
+        "ops_s": {
+          "write": 38.53
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 2,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+        ],
+        "tables": {
+          "message_store": 2048
+        },
+        "journal": "3ad909dd7ea42b9695b9a33c37612e5fcc726f0c5136b75c453837df627a9186"
+      }
+    },
+    {
+      "repository": "junyang168/smart-answer",
+      "github_id": 743881876,
+      "commit": "5cf1a858d0335ca3b750e349f2d451e7b1b7bb33",
+      "source_files": {
+        "src/smart_answer_core/LLMWrapper.py": "202c9b69d085cdd2661ea3d5e799e6185b72dddf",
+        "src/smart_answer_core/chat_memory.py": "ae54f540d4cf778fd673daff5c428ca9146e6ca3",
+        "src/smart_answer_core/util.py": "af3036b72ce933b4c1b9efa6f2799393ca8214a7"
+      },
+      "scope": "经问答助手的短期窗口写入问题和答案，重新构造业务对象后核对顺序和角色。",
+      "evidence": "projects/smartanswer/runs/b2035274",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:08:06.568327+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131251 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 756,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 47.14,
+          "read": 56.82,
+          "write": 44.95
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 1512
+        },
+        "journal": "782494c0bc561bbdbdd21184bd881f61ce54fc4ffc59388d70b7765dfdcf3dd5"
+      },
+      "capacity": {
+        "recovered": 1024,
+        "errors": 3,
+        "levels": 7,
+        "ops_s": {
+          "write": 26.1
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 2,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [
+          "OperationalError(\"(pymysql.err.OperationalError) (1050, 'table message_store already exists')\")"
+        ],
+        "tables": {
+          "message_store": 2048
+        },
+        "journal": "bc339c26312366a6e1e10cba39bb65e82eefc56f71d6c7a61bb8f7b67d214e21"
+      }
+    },
+    {
+      "repository": "li-xiu-qi/Smartlmager",
+      "github_id": 976731009,
+      "commit": "106e70b515ee17ca20d4941ccfb99174c92f5bd4",
+      "source_files": {
+        "inference_service/vector_store.py": "fca4b6e6a5378d6c9740e495f4c22d1c9d7e508e"
+      },
+      "scope": "为合成图像写入 16 维浮点嵌入，通过原生余弦检索核实最近邻 image_id 和分数。参照后端为 sqlite-vec。",
+      "evidence": "projects/smartimager/runs/b5470f3c",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:11:43.671391+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 2291,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 162.93,
+          "read": 202.55,
+          "write": 152.97
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "description_vectors": 0,
+          "image_vectors": 2291,
+          "title_vectors": 0
+        },
+        "journal": "c6b3a1fce6f9b5020a6d7c07b7e5d8cf6c6e553fe2a2bf5e68839d41853e949c"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 137.33
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "description_vectors": 0,
+          "image_vectors": 8192,
+          "title_vectors": 0
+        },
+        "journal": "7dc67e2d5ab4ebb21e45a0e20e8a5308eb46ed1c1123f8e947d458a9caaebf03"
+      }
+    },
+    {
+      "repository": "qualixar/superlocalmemory",
+      "github_id": 1150546081,
+      "commit": "865a6df33ff9a12a18cb016943764e4dc48c2b09",
+      "source_files": {
+        "src/superlocalmemory/cache/keys.py": "2a697420d3282ed3de04adebcdb422afd6110539",
+        "src/superlocalmemory/cache/port.py": "9cd5fd2c5e3f5e327904cbb27cb063ec1014f99f",
+        "src/superlocalmemory/cache/sqlite_store.py": "7dc557cb6b12d1665fcbb039ce7172cf9e2db617"
+      },
+      "scope": "以内容、模型和参数组成的键覆写派生缓存，校验模型间隔离及原始字节。",
+      "evidence": "projects/supermemory/runs/6889bab3",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:16:05.415391+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from BLOB type to BLOB type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 2238,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "mixed": 206.35,
+          "read": 1415.65,
+          "write": 122.74
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "cache_meta": 1,
+          "derivations": 2238
+        },
+        "journal": "62ab8a0419884cda34770b82443fc2135e03cf82fa4a48a5979b170040655510"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 113.62
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "cache_meta": 1,
+          "derivations": 8192
+        },
+        "journal": "6c42c25dbf2e45e2ff09519d47bfdce57f8e0e2eb7b3bf53f0be82c86a2e29ce"
+      }
+    },
+    {
+      "repository": "itzpingcat/TinyCTX",
+      "github_id": 1172227481,
+      "commit": "f1b27e12cc93397b66408b30501d7df058263483",
+      "source_files": {
+        "TinyCTX/tool_handling/vector_store.py": "ab0062652563394cc7c5b86b97aca441ef89c318"
+      },
+      "scope": "通过工具注册表写入嵌入和帮助文本；结合内容摘要失效检测和全文检索唯一词核对工具名。",
+      "evidence": "projects/tinyctx/runs/7234b832",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:18:55.124480+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131110 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1639,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 93.38,
+          "read": 151.86,
+          "write": 145.12
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "tools": 1643
+        },
+        "journal": "301eaeea3734ba7fde5cea3414e3219896b1d3f9d3881f1c2bdd91709f946110"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 156.14
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "tools": 4100
+        },
+        "journal": "43fc195ad69665fb1461df6088d9c4acd68ccda23ac94da9aad9352dd7e99731"
+      }
+    },
+    {
+      "repository": "homelab-00/TranscriptionSuite",
+      "github_id": 972441995,
+      "commit": "541bde94cbd38b51ca79d01faddec0ba9764809c",
+      "source_files": {
+        "server/backend/database/database.py": "21b6115c318bc8dd1a9d95d300fbce0933fcd218",
+        "server/backend/database/migrations/versions/008_add_profiles_table.py": "28a9daec506463c9e544c65494575a3a52266eac",
+        "server/backend/database/profile_repository.py": "af1476bef4421d9c17a489e8d6d556ca0beb8116"
+      },
+      "scope": "音频笔记的配置档案 DAO，按上游迁移 008 建表，核查配置字段、描述及对外投影。",
+      "evidence": "projects/transcription/runs/60e913fe",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:21:59.367085+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 2018,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "mixed": 178.38,
+          "read": 180.6,
+          "write": 154.62
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "profiles": 2018
+        },
+        "journal": "99a86b74e553aa2ec5b5fa3cf4c6edb33d4631a8218bc24d82d9946d0be17a8f"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 152.58
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "profiles": 8192
+        },
+        "journal": "c846bb5c252e1cda5c89cfd8a9caed7b2d155436c61b906418a51f7c0335810c"
+      }
+    },
+    {
+      "repository": "ACDD49967/TRPG-AI-DM",
+      "github_id": 1336128599,
+      "commit": "4dd09a552b5801be5570bd3cec374c0a24d084ec",
+      "source_files": {
+        "backend/local_vector_store.py": "dc16c9ab1fc4107d520d0f8fe2a9453e3f6537b3"
+      },
+      "scope": "通过知识库向量缓存合并同一分块的稠密和稀疏嵌入并核对两个分量。",
+      "evidence": "projects/trpg/runs/0cde134f",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:24:10.577100+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131096 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 386,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "mixed": 26.94,
+          "read": 45.78,
+          "write": 18.37
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "document_vectors": 386
+        },
+        "journal": "9d6dad2c63c127f0d9a9c7d1aa4140aefa44469173ec9f12d158c47786519454"
+      },
+      "capacity": {
+        "recovered": 1024,
+        "errors": 0,
+        "levels": 6,
+        "ops_s": {
+          "write": 18.74
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "document_vectors": 1024
+        },
+        "journal": "c0996bb0c37d75b9dd33508692b40d2ac6db0b23df1b8e41966175f2193d753c"
+      }
+    },
+    {
+      "repository": "Namronaldo08102004/CSC15105-ViInfographicsVQA",
+      "github_id": 928751325,
+      "commit": "c60b3c4237cab1cc50de695c6ea333afb8daf93c",
+      "source_files": {
+        "App/app/database.py": "1ed76d94591977a4f6546e0d7c955d26b4152368"
+      },
+      "scope": "视觉问答记录中写入合成图像字节并校验问句及原图。",
+      "evidence": "projects/viqa/runs/2f2afecb",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:26:42.551112+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1745,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "mixed": 113.34,
+          "read": 209.23,
+          "write": 89.7
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1745,
+          "messages": 1745
+        },
+        "journal": "58f13fc7a55145db95e3a52db9a51895260966303c77ed7cd3cd3cab71cfeff0"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 81.55
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 4096
+        },
+        "journal": "3d11598edcef57ea55e445b32c9f07b141e609f327d0ffef071ca6bbcdf58800"
+      }
+    },
+    {
+      "repository": "zlvnt/z3-Agent",
+      "github_id": 953766468,
+      "commit": "6ec280d47fb4b0c567fff7b7883584688877d6b0",
+      "source_files": {
+        "app/channels/telegram/memory.py": "6d5b4629576e6aae9a2f24f163138aba8ba2d42b",
+        "app/config.py": "eb2462fbb389a2928e76d838a8ec52fc0baf8367"
+      },
+      "scope": "通过 Telegram 记忆服务保存问答对，重连核对上下文中用户和机器人的角色。",
+      "evidence": "projects/z3agent/runs/0212620a",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-02T18:37:03.438162+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131233 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 1489,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "mixed": 121.54,
+          "read": 128.06,
+          "write": 108.56
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 2978
+        },
+        "journal": "fba0acb03ff7c23f3be86879c8a59ab637c568e2520c0cdbe143802e8be67c8b"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 119.8
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 16384
+        },
+        "journal": "a34b6e4f5437f22df4bfef72685f3341355affdd642702f63f9aa26d22d55797"
+      }
+    }
+  ]
+}

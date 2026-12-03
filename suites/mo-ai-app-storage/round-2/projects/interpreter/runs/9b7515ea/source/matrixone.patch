@@ -1,0 +1,11 @@
+--- a/backend/app/database.py
++++ b/backend/app/database.py
+@@ -2,7 +2,7 @@
+ Database models and utilities for storing translation sessions and messages.
+ """
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import json
+ import logging
+ from datetime import datetime

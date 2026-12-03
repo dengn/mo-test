@@ -1,0 +1,41 @@
+--- a/skygent/api/database.py
++++ b/skygent/api/database.py
+@@ -73,7 +73,7 @@
+ # Database engine
+ # ---------------------------------------------------------------------------
+ 
+-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///skygent.db")
++DATABASE_URL = os.getenv("X50_URL", os.getenv("DATABASE_URL", "sqlite:///skygent.db"))
+ 
+ def _set_wal_mode(dbapi_conn, connection_record):
+     """Enable WAL journal mode for better concurrent read/write performance.
+@@ -90,12 +90,14 @@
+ engine = create_engine(
+     DATABASE_URL,
+     echo=False,                    # set True to log SQL for debugging
+-    connect_args={"check_same_thread": False},  # required for SQLite + FastAPI
++    connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {},  # required for SQLite + FastAPI
+ )
+ 
+ # Register WAL mode — fires once per new connection
+-from sqlalchemy import event as sa_event
+-sa_event.listen(engine, "connect", _set_wal_mode)
++from sqlalchemy import event as sa_event, Column, Text
++from sqlalchemy.dialects.mysql import LONGTEXT
++if DATABASE_URL.startswith("sqlite"):
++    sa_event.listen(engine, "connect", _set_wal_mode)
+ 
+ 
+ def create_db_and_tables() -> None:
+@@ -188,9 +190,9 @@
+     """
+     __tablename__ = "conversation_states"
+ 
+-    chat_id: str = Field(primary_key=True)   # Telegram chat ID as string
++    chat_id: str = Field(primary_key=True, max_length=192)   # Telegram chat ID as string
+     step: str                                  # current Step class value (see telegram_bot.py)
+-    data: str = Field(default="{}")           # JSON blob of accumulated inputs
++    data: str = Field(default="{}", sa_column=Column(Text().with_variant(LONGTEXT(),"mysql"), nullable=False))           # JSON blob of accumulated inputs
+     updated_at: datetime = Field(
+         default_factory=lambda: datetime.now(timezone.utc)
+     )

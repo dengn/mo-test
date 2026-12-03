@@ -1,0 +1,67 @@
+--- a/app/channels/telegram/memory.py
++++ b/app/channels/telegram/memory.py
+@@ -7,6 +7,8 @@
+ """
+ 
+ from typing import Optional
++from sqlalchemy import create_engine
++from langchain_core.messages import HumanMessage, AIMessage
+ from pathlib import Path
+ 
+ from langchain_community.chat_message_histories import SQLChatMessageHistory
+@@ -40,7 +42,14 @@
+         # Check for PostgreSQL connection string
+         self.database_url = database_url or getattr(settings, 'DATABASE_URL', None)
+ 
+-        if self.database_url:
++        self.engine = None
++        if self.database_url and self.database_url.startswith('mysql+pymysql:'):
++            self.db_type = 'matrixone'
++            self.connection_string = self.database_url
++            self.engine = create_engine(self.database_url, pool_pre_ping=True)
++            # Initialize the history table before this instance can accept messages.
++            self._get_session_history('__schema_init__')
++        elif self.database_url:
+             # PostgreSQL mode
+             self.connection_string = self.database_url
+             self.db_type = "postgresql"
+@@ -70,7 +79,7 @@
+         """
+         return SQLChatMessageHistory(
+             session_id=session_id,
+-            connection=self.connection_string
++            connection=self.engine or self.connection_string
+         )
+     
+     def get_history(self, session_id: str) -> str:
+@@ -100,6 +109,8 @@
+             return "\n".join(formatted_history)
+             
+         except Exception as e:
++            if self.engine is not None:
++                raise
+             print(f"⚠️ Failed to get conversation history for {session_id}: {e}")
+             return ""
+     
+@@ -115,6 +126,10 @@
+         try:
+             history = self._get_session_history(session_id)
+             
++            if self.engine is not None:
++                history.add_messages([HumanMessage(content=user_message), AIMessage(content=bot_reply)])
++                return
++
+             # Add user message and bot reply
+             history.add_user_message(user_message)
+             history.add_ai_message(bot_reply)
+@@ -123,7 +138,9 @@
+                 
+         except Exception as e:
+             print(f"❌ Error saving interaction for {session_id}: {e}")
+-            # Don't raise - memory failures shouldn't break message processing
++            if self.engine is not None:
++                raise
++            # Preserve the existing best-effort behavior on other backends.
+ 
+ 
+ # Simple factory function

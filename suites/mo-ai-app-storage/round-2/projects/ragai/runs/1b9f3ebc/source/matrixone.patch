@@ -1,0 +1,17 @@
+--- a/backend/vector_store.py
++++ b/backend/vector_store.py
+@@ -1,4 +1,4 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ import numpy as np
+ import pickle
+ from typing import List, Dict, Optional
+@@ -18,7 +18,7 @@
+             cursor.execute("""
+                 CREATE TABLE IF NOT EXISTS documents (
+                     id TEXT PRIMARY KEY,
+-                    document_hash TEXT NOT NULL,
++                    document_hash VARCHAR(512) NOT NULL,
+                     filename TEXT NOT NULL,
+                     user_id INTEGER,
+                     upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

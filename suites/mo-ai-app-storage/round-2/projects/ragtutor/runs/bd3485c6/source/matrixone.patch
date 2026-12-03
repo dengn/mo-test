@@ -1,0 +1,11 @@
+--- a/app/infra/database.py
++++ b/app/infra/database.py
+@@ -4,7 +4,7 @@
+ """
+ 
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ from typing import Dict, List, Optional
+ 
+ 

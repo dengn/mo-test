@@ -1,0 +1,64 @@
+--- a/server/backend/database/profile_repository.py
++++ b/server/backend/database/profile_repository.py
+@@ -45,7 +45,7 @@
+ 
+ def _now_iso() -> str:
+     """ISO-8601 UTC timestamp. Honours `frozen_clock` in tests."""
+-    return datetime.now(UTC).isoformat()
++    return datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S.%f")
+ 
+ 
+ def _row_to_dict(row: Any) -> dict[str, Any]:
+@@ -60,8 +60,8 @@
+         "schema_version": row["schema_version"],
+         "public_fields": json.loads(row["public_fields_json"]),
+         "private_field_refs": json.loads(row["private_field_refs_json"] or "{}"),
+-        "created_at": row["created_at"],
+-        "updated_at": row["updated_at"],
++        "created_at": datetime.fromisoformat(str(row["created_at"])).replace(tzinfo=UTC).isoformat(),
++        "updated_at": datetime.fromisoformat(str(row["updated_at"])).replace(tzinfo=UTC).isoformat(),
+     }
+ 
+ 
+@@ -73,7 +73,7 @@
+ 
+ def list_profiles() -> list[dict[str, Any]]:
+     with get_connection() as conn:
+-        rows = conn.execute("SELECT * FROM profiles ORDER BY name COLLATE NOCASE").fetchall()
++        rows = conn.execute("SELECT * FROM profiles ORDER BY LOWER(name)").fetchall()
+     return [_row_to_dict(row) for row in rows]
+ 
+ 
+--- a/server/backend/database/database.py
++++ b/server/backend/database/database.py
+@@ -11,7 +11,7 @@
+ 
+ import logging
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ import subprocess
+ import tempfile
+ import wave
+@@ -90,7 +90,7 @@
+         check_same_thread=False,  # Allow multi-thread access
+     )
+     conn.row_factory = sqlite3.Row
+-    conn.execute("PRAGMA busy_timeout=5000")  # 5s retry on SQLITE_BUSY
++    # Client timeout is configured on the MatrixOne connection.  # 5s retry on SQLITE_BUSY
+     conn.execute("PRAGMA foreign_keys=ON")
+     try:
+         yield conn
+--- a/server/backend/database/migrations/versions/008_add_profiles_table.py
++++ b/server/backend/database/migrations/versions/008_add_profiles_table.py
+@@ -46,8 +46,8 @@
+                 schema_version TEXT NOT NULL,
+                 public_fields_json TEXT NOT NULL,
+                 private_field_refs_json TEXT,
+-                created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+-                updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
++                created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
++                updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+             )
+             """
+         )

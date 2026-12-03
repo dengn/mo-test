@@ -1,0 +1,24 @@
+--- a/memory/storage.py
++++ b/memory/storage.py
+@@ -1,4 +1,4 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ import uuid
+ 
+ 
+@@ -13,13 +13,13 @@
+             cursor = self.connection.cursor()
+ 
+             cursor.execute(
+-                "SELECT name FROM sqlite_master WHERE type='table' AND name='history'"
++                "SELECT table_name FROM information_schema.tables WHERE table_schema=database() AND table_name='history'"
+             )
+             table_exists = cursor.fetchone() is not None
+ 
+             if table_exists:
+                 # Get the current schema of the history table
+-                cursor.execute("PRAGMA table_info(history)")
++                cursor.execute("SELECT ordinal_position, column_name, CASE WHEN data_type IN ('varchar','text','tinytext','mediumtext','longtext') THEN 'TEXT' WHEN data_type IN ('bigint','int') THEN 'INTEGER' ELSE UPPER(data_type) END FROM information_schema.columns WHERE table_schema=database() AND table_name='history'")
+                 current_schema = {row[1]: row[2] for row in cursor.fetchall()}
+ 
+                 # Define the expected schema

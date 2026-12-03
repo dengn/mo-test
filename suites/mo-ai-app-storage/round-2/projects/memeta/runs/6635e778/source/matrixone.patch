@@ -1,0 +1,42 @@
+--- a/src/memory_feedback.py
++++ b/src/memory_feedback.py
+@@ -14,11 +14,11 @@
+         feedback TEXT NOT NULL CHECK (feedback IN ('good', 'bad')),
+         timestamp TEXT NOT NULL,
+         session_context TEXT,
+-        created_at TEXT DEFAULT CURRENT_TIMESTAMP
++        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+     )
+ 
+     CREATE TABLE feedback_trigger_state (
+-        id INTEGER PRIMARY KEY CHECK (id = 1),
++        id BIGINT PRIMARY KEY CHECK (id = 1),
+         last_feedback_completion TEXT,
+         session_count INTEGER DEFAULT 0
+     )
+@@ -26,7 +26,7 @@
+ 
+ import json
+ import random
+-import sqlite3
++import mo_dbapi as sqlite3
+ from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+ 
+@@ -62,14 +62,14 @@
+                 feedback TEXT NOT NULL CHECK (feedback IN ('good', 'bad')),
+                 timestamp TEXT NOT NULL,
+                 session_context TEXT,
+-                created_at TEXT DEFAULT CURRENT_TIMESTAMP
++                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+             )
+         """)
+ 
+         # Trigger state table
+         conn.execute("""
+             CREATE TABLE IF NOT EXISTS feedback_trigger_state (
+-                id INTEGER PRIMARY KEY CHECK (id = 1),
++                id BIGINT PRIMARY KEY CHECK (id = 1),
+                 last_feedback_completion TEXT,
+                 session_count INTEGER DEFAULT 0
+             )

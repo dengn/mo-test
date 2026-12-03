@@ -1,0 +1,46 @@
+project,narrow_run,first_rejected_input_bytes,post_migration_passed,recovered,input_bytes,migration_sql,evidence
+leotangcw/AIE,188483e0,131087,True,7,131088,ALTER TABLE `vectors` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/aie/188483e0/1159b8d1
+aidanvidal/AI-RPG-Game,cdd725d5,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/airpg/cdd725d5/525d5af6
+Ebimsv/AITutorAgent,908d6bcd,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/aitutor/908d6bcd/ed621387
+itshen/alice_ai,1da6adbe,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/alice/1da6adbe/7a3ba907
+bludnov/AuraMind_bot,90616543,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `message_text` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/auramind/90616543/fb8a3915
+Jzy258/canteen-recommendation-agent,58d35355,131087,True,7,131088,ALTER TABLE `dish` MODIFY COLUMN `flavor_tags` MEDIUMTEXT DEFAULT '';,results/wide-payloads/canteen/58d35355/0dde5b9b
+danyQe/codebase-mcp,a7079e61,131087,True,7,131088,ALTER TABLE `chunks` MODIFY COLUMN `docstring` MEDIUMTEXT DEFAULT NULL; ALTER TABLE `chunks` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/codebasemcp/a7079e61/e8583c40
+elara-labs/code-context-engine,584ee3f6,131087,True,7,131088,ALTER TABLE `nodes` MODIFY COLUMN `properties` MEDIUMTEXT NOT NULL DEFAULT '{}';,results/wide-payloads/codegraph/584ee3f6/07e51356
+Julez071/Confidant,3151ec14,131087,True,7,131088,ALTER TABLE `files` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/confidant/3151ec14/1091ae1f
+Ant1-dote/Corsie,a10c8dd4,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/corsie/a10c8dd4/6bbe3d57
+fiyo/DBCheck,2003bdbc,131087,True,7,131088,ALTER TABLE `rag_embeddings` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/dbcheck/2003bdbc/3420980b
+Gsn00/api-chatbot-devcareer,2429092d,131087,True,7,131088,ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/devcareer/2429092d/673892bd
+kevinArgueta96/documentation-llm,d3802ad5,131087,True,7,131088,ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/docllm/d3802ad5/8bec5542
+VictorLopes/LocalEnglishTutor,e67ebc69,131087,True,7,131088,ALTER TABLE `conversations` MODIFY COLUMN `last_message` MEDIUMTEXT DEFAULT NULL; ALTER TABLE `messages` MODIFY COLUMN `text` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/englishtutor/e67ebc69/17c29d06
+RakeshGanapathy/enterprise-rag-assistant,099eb374,131087,True,7,131088,ALTER TABLE `conversations` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/enterpriserag/099eb374/076cdf50
+amd/gaia,af5c8dbe,131087,True,7,131088,ALTER TABLE `goals` MODIFY COLUMN `description` MEDIUMTEXT NOT NULL;,results/wide-payloads/gaia/af5c8dbe/49c2e720
+cosmiciron/GPT4People,c0d00cae,131087,True,7,131088,ALTER TABLE `history` MODIFY COLUMN `new_memory` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/gpt4people/c0d00cae/779b4a37
+SuleymanKilincc/Halcyon,b5de4be2,131087,True,7,131088,ALTER TABLE `chat_messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/halcyon/b5de4be2/bb0cf7cc
+UKGovernmentBEIS/inspect_ai,b1015523,131087,True,7,131088,ALTER TABLE `kv_store` MODIFY COLUMN `value` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/inspecteval/b1015523/f6e86b49
+yo-WASSUP/Good-Interpreter,9b7515ea,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `source_text` MEDIUMTEXT DEFAULT '';,results/wide-payloads/interpreter/9b7515ea/0caea38b
+CyrilPeng/KokoroMemo,2a7c75e7,131087,True,7,131088,ALTER TABLE `memories` MODIFY COLUMN `content` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/kokoro/2a7c75e7/fb26eb3b
+PromtEngineer/localGPT,4ba3c25f,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/localgpt/4ba3c25f/ca28e7dd
+lee-fuhr/memeta,6635e778,131087,True,7,131088,ALTER TABLE `memory_feedback` MODIFY COLUMN `session_context` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/memeta/6635e778/828ba4df
+alibaizhanov/mengram,09a2bbe6,131087,True,7,131088,ALTER TABLE `chunks` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/mengram/09a2bbe6/4122ed41
+mindroom-ai/mindroom,137fad23,131087,True,7,131088,ALTER TABLE `lines` MODIFY COLUMN `text` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/mindroom/137fad23/c1c90866
+domhofer/mlx-runner,dcf269d2,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/mlxrunner/dcf269d2/5d45c8ad
+nalamap/nalamap,793bb325,131087,True,7,131088,ALTER TABLE `osm_tag_embeddings` MODIFY COLUMN `description` MEDIUMTEXT DEFAULT ''; ALTER TABLE `osm_tag_embeddings` MODIFY COLUMN `text` MEDIUMTEXT NOT NULL;,results/wide-payloads/nalamap/793bb325/1b72aab4
+KevinMoonLab/Nexarag,4af416a7,131087,True,7,131088,ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/nexarag/4af416a7/b164daf7
+msranjana/Nutsy_VA,a39c34ef,131087,True,7,131088,ALTER TABLE `chat_history` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/nutsy/a39c34ef/47edb38e
+ashser004/Ollama-UI,4d072267,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/ollamaui/4d072267/a68f5c5f
+dragon1086/prism-insight,22741a01,131087,True,7,131088,ALTER TABLE `news_titles` MODIFY COLUMN `title` MEDIUMTEXT NOT NULL;,results/wide-payloads/prism/22741a01/063faca2
+raoankitdev/properties.ai,22951751,131087,True,7,131088,ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/properties/22951751/ea938a85
+0xemmkty/QuantMuse,653f8bce,131087,True,7,131088,ALTER TABLE `documents` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/quantmuse/653f8bce/ff75645d
+Paul-Appleby/Quote-Agent,04f78be9,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/quote/04f78be9/ce12925b
+vardhin/RagAI,1b9f3ebc,131087,True,7,131088,ALTER TABLE `chunks` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/ragai/1b9f3ebc/6637243d
+tcabrera23/rag-programming-tutor,bd3485c6,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/ragtutor/bd3485c6/bbb04521
+BiranSama/ReNovel-AI,4c4d5229,131087,True,7,131088,ALTER TABLE `fragments` MODIFY COLUMN `text` MEDIUMTEXT NOT NULL;,results/wide-payloads/renovel/4c4d5229/cf940a38
+MustansirZia/slack-beam,264c69bd,131087,True,7,131088,ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/slackbeam/264c69bd/c9bc222c
+junyang168/smart-answer,b2035274,131087,True,7,131088,ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/smartanswer/b2035274/593b671a
+qualixar/superlocalmemory,6889bab3,131087,True,7,131088,ALTER TABLE `derivations` MODIFY COLUMN `payload` MEDIUMBLOB NOT NULL;,results/wide-payloads/supermemory/6889bab3/2d3a5923
+itzpingcat/TinyCTX,7234b832,131087,True,7,131088,ALTER TABLE `tools` MODIFY COLUMN `text` MEDIUMTEXT NOT NULL;,results/wide-payloads/tinyctx/7234b832/1a9f22ec
+homelab-00/TranscriptionSuite,60e913fe,131087,True,7,131088,ALTER TABLE `profiles` MODIFY COLUMN `description` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/transcription/60e913fe/d329845a
+ACDD49967/TRPG-AI-DM,0cde134f,131087,True,7,131088,ALTER TABLE `document_vectors` MODIFY COLUMN `sparse` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/trpg/0cde134f/6484f37c
+Namronaldo08102004/CSC15105-ViInfographicsVQA,2f2afecb,131087,True,7,131088,ALTER TABLE `messages` MODIFY COLUMN `content` MEDIUMTEXT NOT NULL;,results/wide-payloads/viqa/2f2afecb/107c4bbc
+zlvnt/z3-Agent,0212620a,131087,True,7,131088,ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;,results/wide-payloads/z3agent/0212620a/66f20265

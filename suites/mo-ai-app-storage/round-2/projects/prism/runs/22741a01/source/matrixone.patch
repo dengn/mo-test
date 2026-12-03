@@ -1,0 +1,67 @@
+--- a/prism_core/kr_news_store.py
++++ b/prism_core/kr_news_store.py
+@@ -7,7 +7,7 @@
+ 
+ import json
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ from contextlib import closing
+ from datetime import datetime, timedelta
+ from pathlib import Path
+@@ -19,7 +19,7 @@
+ 
+ _SCHEMA = """
+ CREATE TABLE IF NOT EXISTS news_titles (
+-    serial TEXT PRIMARY KEY,
++    serial VARCHAR(255) PRIMARY KEY,
+     published_at TEXT NOT NULL,          -- 'YYYY-MM-DD HH:MM:SS' KST
+     provider TEXT NOT NULL,
+     provider_code TEXT,
+@@ -29,10 +29,10 @@
+ );
+ CREATE INDEX IF NOT EXISTS idx_news_titles_published ON news_titles(published_at);
+ CREATE TABLE IF NOT EXISTS news_title_tickers (
+-    serial TEXT NOT NULL REFERENCES news_titles(serial) ON DELETE CASCADE,
+-    ticker TEXT NOT NULL,
++    serial VARCHAR(255) NOT NULL REFERENCES news_titles(serial) ON DELETE CASCADE,
++    ticker VARCHAR(255) NOT NULL,
+     name TEXT,
+-    rank INTEGER NOT NULL,
++    `rank` INTEGER NOT NULL,
+     PRIMARY KEY (serial, ticker)
+ );
+ CREATE INDEX IF NOT EXISTS idx_news_title_tickers_ticker ON news_title_tickers(ticker);
+@@ -126,9 +126,26 @@
+ 
+ 
+ def search(conn, *, keywords=(), all_keywords=(), ticker=None, since=None, until=None, limit=50):
+-    """Headlines newest first. `keywords` match any title substring, `all_keywords` must all
+-    appear; `ticker` matches KIS tags."""
+-    params = {"since": since, "until": until, "any_words": _words(keywords), "all_words": _words(all_keywords),
+-              "ticker": ticker, "limit": int(limit)}
+-    with closing(conn.execute(_SEARCH_SQL, params)) as cur:
+-        return [dict(r) for r in cur.fetchall()]
++    conditions, params = [], []
++    def word_clause(terms, joiner):
++        terms = [t.strip() for t in terms if t and t.strip()]
++        if terms:
++            conditions.append('(' + joiner.join(["t.title LIKE ? ESCAPE '!'"]*len(terms)) + ')')
++            params.extend('%'+t.replace('!','!!').replace('%','!%').replace('_','!_')+'%' for t in terms)
++    word_clause(keywords,' OR ')
++    word_clause(all_keywords,' AND ')
++    if ticker is not None:
++        conditions.append('EXISTS (SELECT 1 FROM news_title_tickers k WHERE k.serial=t.serial AND k.ticker=?)')
++        params.append(ticker)
++    for op,value in [('>=',since),('<=',until)]:
++        if value is not None:
++            conditions.append('t.published_at '+op+' ?')
++            params.append(value)
++    sql='SELECT t.serial,t.published_at,t.provider,t.title FROM news_titles t'
++    if conditions:sql+=' WHERE '+' AND '.join(conditions)
++    rows=conn.execute(sql+' ORDER BY t.published_at DESC LIMIT ?',(*params,int(limit))).fetchall()
++    results=[]
++    for row in rows:
++        tags=conn.execute('SELECT name FROM news_title_tickers WHERE serial=? ORDER BY `rank`',(row['serial'],)).fetchall()
++        results.append(dict(row,tag_names=','.join(t[0] for t in tags if t[0] is not None) or None))
++    return results

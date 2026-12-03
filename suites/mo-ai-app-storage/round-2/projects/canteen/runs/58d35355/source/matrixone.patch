@@ -1,0 +1,31 @@
+--- a/backend/db/db.py
++++ b/backend/db/db.py
+@@ -1,4 +1,4 @@
+-import sqlite3
++import mo_dbapi as sqlite3
+ import os
+ from abc import ABC, abstractmethod
+ from contextlib import contextmanager
+@@ -209,6 +209,22 @@
+ # =============================================================================
+ 
+ class SQLiteDatabase(DatabaseInterface):
++    @classmethod
++    def for_dish_catalog(cls, db_path):
++        # Provision the dish catalog, using the project's schema file for the table and its indexes.
++        from pathlib import Path
++        catalog=cls.__new__(cls)
++        catalog.db_path=db_path
++        schema=Path(SCHEMA_PATH).read_text(encoding='utf-8')
++        start=schema.index('CREATE TABLE IF NOT EXISTS dish (')
++        end=schema.index('CREATE INDEX IF NOT EXISTS idx_dish_name',start)
++        ddl=schema[start:schema.index(';',end)+1]
++        import re
++        ddl=re.sub(r"created_at\s+TEXT\s+NOT NULL DEFAULT \(datetime\('now',\s*'localtime'\)\)", "created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP", ddl)
++        ddl=re.sub(r"\bcategory\s+TEXT", "category VARCHAR(255)", ddl)
++        with catalog._connect() as c:c.executescript(ddl)
++        return catalog
++
+     def __init__(self, db_path: str = DB_PATH):
+         self.db_path = db_path
+         os.makedirs(os.path.dirname(db_path), exist_ok=True)

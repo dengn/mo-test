@@ -1,0 +1,1 @@
+ALTER TABLE `dish` MODIFY COLUMN `flavor_tags` MEDIUMTEXT DEFAULT '';

@@ -1,0 +1,13 @@
+--- a/history_manager.py
++++ b/history_manager.py
+@@ -2,7 +2,9 @@
+ from langchain_core.messages import trim_messages
+ from sqlalchemy.ext.asyncio import create_async_engine
+ 
+-async_engine = create_async_engine("sqlite+aiosqlite:///memory.db")
++import os
++from sqlalchemy.pool import NullPool
++async_engine = create_async_engine(os.getenv("X50_URL","sqlite+aiosqlite:///memory.db").replace("mysql+pymysql:","mysql+asyncmy:"), poolclass=NullPool)
+ 
+ def get_session_history(session_id):
+     return SQLChatMessageHistory(session_id, connection=async_engine)
