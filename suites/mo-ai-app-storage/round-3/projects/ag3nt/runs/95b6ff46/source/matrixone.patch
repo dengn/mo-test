@@ -1,0 +1,11 @@
+--- a/apps/agent/ag3nt_agent/embedding_cache.py
++++ b/apps/agent/ag3nt_agent/embedding_cache.py
+@@ -16,7 +16,7 @@
+ import hashlib
+ import json
+ import logging
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import time
+ from dataclasses import dataclass

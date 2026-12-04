@@ -1,0 +1,11 @@
+--- a/src/graphmem/query_embedding_cache.py
++++ b/src/graphmem/query_embedding_cache.py
+@@ -2,7 +2,7 @@
+ 
+ from collections.abc import Mapping, Sequence
+ from pathlib import Path
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import time
+ 

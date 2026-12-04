@@ -1,0 +1,11 @@
+--- a/src/vector_store/embedding_cache.py
++++ b/src/vector_store/embedding_cache.py
+@@ -2,7 +2,7 @@
+ 
+ import hashlib
+ import pickle
+-import sqlite3
++import mo_dbapi as sqlite3
+ from pathlib import Path
+ from typing import List, Optional
+ 

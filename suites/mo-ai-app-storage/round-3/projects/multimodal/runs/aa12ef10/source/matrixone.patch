@@ -1,0 +1,11 @@
+--- a/pinocchio/utils/conversation_store.py
++++ b/pinocchio/utils/conversation_store.py
+@@ -27,7 +27,7 @@
+ from __future__ import annotations
+ 
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import uuid
+ from dataclasses import dataclass, field
+ from datetime import datetime, timezone

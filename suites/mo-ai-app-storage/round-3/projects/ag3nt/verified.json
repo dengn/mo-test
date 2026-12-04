@@ -1,0 +1,38 @@
+{
+  "project": "AP3X-Dev/AG3NT",
+  "app_commit": "1803d52c946b76c5ec7ec49fa7298b6664be8d0d",
+  "source_sha256": "fc550111396908616443d6f10f3c2efd47ccde268b6d8331773b2d502ebef673",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "95b6ff46",
+  "phases": {
+    "shared": {
+      "recovered": 2519,
+      "levels": 16,
+      "errors": 0,
+      "journal": "288669e8d73cfdb2538877ddec1c8d7e43a4a1ee6970a7e581fbd8990618a9ef"
+    },
+    "capacity": {
+      "recovered": 8192,
+      "levels": 9,
+      "errors": 0,
+      "journal": "e924f9770532bcaf14c75002db798705e3ff869da0d21f4bcc4ba38e5a5c19aa"
+    }
+  },
+  "completed": "2026-12-03T02:28:28.905032+00:00",
+  "harness": {
+    "application.py": "a97a78fc86709231d0dd1f1b0d08c8fb8cb1ffe6ced24d7cfd60458e1b2f84c6",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "47bcfe424f066b625efb10e8311c8df0384189d0ac71412fa04211c6c28da1cd"
+  }
+}

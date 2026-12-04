@@ -1,0 +1,13 @@
+--- a/src/backends/sessions/history.py
++++ b/src/backends/sessions/history.py
+@@ -23,7 +23,9 @@
+             db_path: The path to the SQLite database file.
+         """
+         self.db_path = db_path
+-        self.connection_string = f"sqlite:///{self.db_path}"
++        import os
++        from sqlalchemy import create_engine
++        self.connection_string = create_engine(os.getenv("X50_URL",f"sqlite:///{self.db_path}"))
+ 
+     def _get_history_for_session(self, session_id: str) -> SQLChatMessageHistory:
+         """Get a SQLChatMessageHistory instance for a given session."""

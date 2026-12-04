@@ -1,0 +1,11 @@
+--- a/src/isaac/interfaces/conversation_store.py
++++ b/src/isaac/interfaces/conversation_store.py
+@@ -3,7 +3,7 @@
+ from __future__ import annotations
+ 
+ import builtins
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import time
+ import uuid

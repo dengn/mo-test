@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/mo-ai-200/projects/lasagna/runs/0d3e242a/harness/deep_case.py", line 186, in <module>
+    if len(sys.argv)>2:assignment(None,case,sys.argv[2],sys.argv[4],pathlib.Path(sys.argv[3]))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/lasagna/runs/0d3e242a/harness/deep_case.py", line 73, in assignment
+    for result in finished:result.result()
+                           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/lasagna/runs/0d3e242a/harness/deep_case.py", line 62, in check
+    if got!=client.expected(f'item_{n}',payload(n)):raise AssertionError((n,str(got)[:80]))
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (5, 'None')

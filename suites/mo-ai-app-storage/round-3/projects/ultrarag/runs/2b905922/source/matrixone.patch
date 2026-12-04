@@ -1,0 +1,11 @@
+--- a/ui/backend/chat_store.py
++++ b/ui/backend/chat_store.py
+@@ -2,7 +2,7 @@
+ 
+ import json
+ import re
+-import sqlite3
++import mo_dbapi as sqlite3
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from typing import Any, Dict, List, Optional

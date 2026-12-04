@@ -1,0 +1,11 @@
+--- a/backend/services/chat_store.py
++++ b/backend/services/chat_store.py
+@@ -3,7 +3,7 @@
+ Uses SQLite so it works locally without Postgres.
+ """
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import uuid
+ from datetime import datetime
+ from pathlib import Path

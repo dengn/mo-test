@@ -1,0 +1,36 @@
+--- a/src/lasagna/utils/llm_cache.py
++++ b/src/lasagna/utils/llm_cache.py
+@@ -34,7 +34,7 @@
+ import hashlib
+ import json
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import time
+ from contextlib import closing, contextmanager
+@@ -196,8 +196,6 @@
+             )
+ 
+     def get(self, key: str) -> Optional[str]:
+-        if not self._ready and not os.path.exists(self.path):
+-            return None
+         try:
+             self._ensure()
+             with closing(self._connect()) as conn:
+@@ -219,15 +217,11 @@
+             self._failed("write", exc)
+ 
+     def __len__(self) -> int:
+-        if not os.path.exists(self.path):
+-            return 0
+         self._ensure()
+         with closing(self._connect()) as conn:
+             return int(conn.execute("SELECT COUNT(*) FROM responses").fetchone()[0])
+ 
+     def clear(self) -> None:
+-        if not os.path.exists(self.path):
+-            return
+         self._ensure()
+         with closing(self._connect()) as conn, conn:
+             conn.execute("DELETE FROM responses")

@@ -1,0 +1,19 @@
+{
+  "database": "x200_chiken_explicit_024b49ea",
+  "engine": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+  "application": "57397d86dc96bc5b015d439842fba85621ee2266",
+  "path": "results/chiken-boundary/fix-024b49ea",
+  "patched_file_sha256": "3d82e9d7e3786f9d43a72c1eb4582ad32be04ffd0fd2cf7d56baf2b842f06695",
+  "exception": {
+    "pid": 2179141,
+    "error_type": "DataError",
+    "error_code": 1406,
+    "caller_observed_exception": true
+  },
+  "cold": {
+    "pid": 2179143,
+    "rows": 1,
+    "full_input_read_back": 65401
+  },
+  "patch": "propagate-writes.patch"
+}

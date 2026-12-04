@@ -1,0 +1,11 @@
+--- a/backend/chat_store.py
++++ b/backend/chat_store.py
+@@ -28,7 +28,7 @@
+ """
+ 
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ import uuid
+ from pathlib import Path
+ from datetime import datetime

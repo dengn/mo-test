@@ -1,0 +1,11 @@
+--- a/src/agent_rag/storage/llm_cache.py
++++ b/src/agent_rag/storage/llm_cache.py
+@@ -8,7 +8,7 @@
+ 
+ import hashlib
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import time
+ from pathlib import Path

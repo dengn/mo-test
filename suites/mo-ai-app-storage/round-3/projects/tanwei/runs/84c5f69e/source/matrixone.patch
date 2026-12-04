@@ -1,0 +1,10 @@
+--- a/services/central-agent/app/agent/conversation_store.py
++++ b/services/central-agent/app/agent/conversation_store.py
+@@ -1,6 +1,6 @@
+ from __future__ import annotations
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from datetime import datetime, timezone
+ 

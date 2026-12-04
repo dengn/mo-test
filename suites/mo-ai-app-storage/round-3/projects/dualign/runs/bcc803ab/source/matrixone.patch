@@ -1,0 +1,11 @@
+--- a/src/dualign/services/embedding_cache.py
++++ b/src/dualign/services/embedding_cache.py
+@@ -12,7 +12,7 @@
+ 
+ from __future__ import annotations
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ from pathlib import Path
+ from typing import Optional
+ 

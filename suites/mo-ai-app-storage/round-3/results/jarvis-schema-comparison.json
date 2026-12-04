@@ -1,0 +1,44 @@
+{
+  "repo": "Couvbat/Jarvis",
+  "commit": "28e19c77df6e117f4a58ebae2fb6e87d0e34806a",
+  "engine": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+  "before": {
+    "evidence": "projects/cjarvis/runs/303c8de0",
+    "confirmed_shared": 2527,
+    "confirmed_capacity": 4096,
+    "error_tiers": [
+      {
+        "profile": "write",
+        "clients": 8,
+        "count": 2,
+        "messages": [
+          "OperationalError(20706, 'lock options conflict, wait policy is fast fail')",
+          "OperationalError(20706, 'lock options conflict, wait policy is fast fail')"
+        ]
+      },
+      {
+        "profile": "mixed",
+        "clients": 8,
+        "count": 1,
+        "messages": [
+          "OperationalError(20706, 'lock options conflict, wait policy is fast fail')"
+        ]
+      },
+      {
+        "profile": "mixed",
+        "clients": 4,
+        "count": 1,
+        "messages": [
+          "OperationalError(20706, 'lock options conflict, wait policy is fast fail')"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "evidence": "projects/cjarvis/runs/1abec85f",
+    "confirmed_shared": 4735,
+    "confirmed_capacity": 8192,
+    "error_tiers": []
+  },
+  "constructor_trace": "results/size-mix/cjarvis/303c8de0/06105603/load/run.log"
+}

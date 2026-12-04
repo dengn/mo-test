@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "/workspace/mo-ai-200/bench/size_mix.py", line 144, in <module>
+    if len(sys.argv)>1:child(sys.argv[1],Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/bench/size_mix.py", line 72, in child
+    result=list(pool.map(operation,tasks))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/bench/size_mix.py", line 62, in operation
+    handle=client.write(key,message(key,width))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/harness/application.py", line 55, in write
+    def write(self,k,v):return self.current_driver().write(k,v)
+                               ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/harness/application.py", line 53, in current_driver
+    self.local.driver=self.build_driver()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/harness/application.py", line 47, in <lambda>
+    self.build_driver=lambda:driver.App(app,local,kind)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/source/driver.py", line 6, in __init__
+    self.s=m.ConversationStore(local)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/source/adapted/src/jarvis/conversation_store.py", line 76, in __init__
+    self._connection.executescript(SCHEMA)
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/harness/mo_dbapi.py", line 97, in executescript
+    self.execute(pending)
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/harness/mo_dbapi.py", line 90, in execute
+    def execute(self,q,args=()):return self.cursor().execute(q,args)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-200/projects/cjarvis/runs/303c8de0/harness/mo_dbapi.py", line 65, in execute
+    try:self.cursor.execute(stmt,args if args else None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/cursors.py", line 157, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/cursors.py", line 328, in _query
+    conn.query(q)
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/connections.py", line 826, in _read_query_result
+    result.read()
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "/workspace/mo-ai-dec/current-batch/toolkit-venv/lib/python3.12/site-packages/pymysql/err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (20706, 'lock options conflict, wait policy is fast fail')

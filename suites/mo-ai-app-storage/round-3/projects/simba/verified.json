@@ -1,0 +1,38 @@
+{
+  "project": "mahmoudimus/simba",
+  "app_commit": "da7d351eb9961d3f64853bc6e53b45dbdb690502",
+  "source_sha256": "a2c46ed3d93af34df9f4485f49297b4e5e11c8a71a5819e88f345d9dd49f1526",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "c4dabf4c",
+  "phases": {
+    "shared": {
+      "recovered": 9652,
+      "levels": 18,
+      "errors": 0,
+      "journal": "c557544a6ffae24112ace168b95050ce15b479e49bbb22508eb79bdecee3e8b6"
+    },
+    "capacity": {
+      "recovered": 8192,
+      "levels": 9,
+      "errors": 0,
+      "journal": "40db788ad205cf827f8bd2da8207543ccf906e82b260de09694729576c1a0613"
+    }
+  },
+  "completed": "2026-12-03T04:20:52.906986+00:00",
+  "harness": {
+    "application.py": "20af7e8305a9e93097d040483df7086199b4dd858adc8af22e73b406422e812b",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "5596f6f8fed1f8bf9238f62b484976baeba750b683b2c439e5927cb001daf449"
+  }
+}

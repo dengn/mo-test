@@ -1,0 +1,38 @@
+{
+  "project": "bwarzecha/knowledge-server",
+  "app_commit": "4310058b77fe63ebd2e35b399df32700fa0625e2",
+  "source_sha256": "b42b46c0715f7fbd023c0a3b5eaabc7917a719cc3dfc7f6cf2cd076e6353815f",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "141fddd2",
+  "phases": {
+    "shared": {
+      "recovered": 1914,
+      "levels": 17,
+      "errors": 0,
+      "journal": "008d4938959b035f6924fd516b859df9c9fed70638744d87dc5067df45967c29"
+    },
+    "capacity": {
+      "recovered": 8192,
+      "levels": 9,
+      "errors": 0,
+      "journal": "61198f46722b916b6b93c5b9a2b9eabb329f2950563ae3b97a49f3ef479b34b3"
+    }
+  },
+  "completed": "2026-12-03T03:34:25.702894+00:00",
+  "harness": {
+    "application.py": "20af7e8305a9e93097d040483df7086199b4dd858adc8af22e73b406422e812b",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "5596f6f8fed1f8bf9238f62b484976baeba750b683b2c439e5927cb001daf449"
+  }
+}

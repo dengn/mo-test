@@ -1,0 +1,34 @@
+--- a/persona_bot/chat_store.py
++++ b/persona_bot/chat_store.py
+@@ -2,12 +2,17 @@
+ 
+ from __future__ import annotations
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import time
++import os
++import threading
+ import uuid
+ from dataclasses import dataclass
+ from pathlib import Path
+ from typing import Any, Literal
++
++_schema_guard = threading.Lock()
++_initialized_databases = set()
+ 
+ Role = Literal["user", "assistant", "system"]
+ 
+@@ -41,7 +46,11 @@
+         self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
+         self._conn.row_factory = sqlite3.Row
+         self._conn.execute("PRAGMA foreign_keys = ON")
+-        self._migrate()
++        database = os.environ["X50_DATABASE"]
++        with _schema_guard:
++            if database not in _initialized_databases:
++                self._migrate()
++                _initialized_databases.add(database)
+ 
+     def close(self) -> None:
+         self._conn.close()

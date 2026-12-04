@@ -1,0 +1,11 @@
+--- a/src/abm/annotate/llm_cache.py
++++ b/src/abm/annotate/llm_cache.py
+@@ -4,7 +4,7 @@
+ 
+ import hashlib
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from dataclasses import dataclass
+ from pathlib import Path

@@ -1,0 +1,11 @@
+--- a/src/vector_store.py
++++ b/src/vector_store.py
+@@ -6,7 +6,7 @@
+ import os
+ import json
+ import uuid
+-import sqlite3
++import mo_dbapi as sqlite3
+ import numpy as np
+ from typing import List, Dict, Optional, Tuple, Callable
+ 

@@ -1,0 +1,38 @@
+{
+  "project": "Cyril-36/Interview-Eval",
+  "app_commit": "988b8b8c697d7ef4ddf6639cd75d7af84ef962f9",
+  "source_sha256": "1d14e198a872f0011b9c11dee9703428da7ea4382726b2fc72da91c09a8f6f56",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "2faa089c",
+  "phases": {
+    "shared": {
+      "recovered": 3236,
+      "levels": 16,
+      "errors": 0,
+      "journal": "ecb12b3b74edc03615e5b1ff867bafdc6d846b4bd8a44399d7cc7cbdd7953486"
+    },
+    "capacity": {
+      "recovered": 8192,
+      "levels": 9,
+      "errors": 0,
+      "journal": "42fc23626069a1158e3d87aa95050967602998698078b155e25c0c5fcadcc2c2"
+    }
+  },
+  "completed": "2026-12-03T03:28:23.373214+00:00",
+  "harness": {
+    "application.py": "20af7e8305a9e93097d040483df7086199b4dd858adc8af22e73b406422e812b",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "5596f6f8fed1f8bf9238f62b484976baeba750b683b2c439e5927cb001daf449"
+  }
+}

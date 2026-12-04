@@ -1,0 +1,11 @@
+--- a/app/ai/conversation_store.py
++++ b/app/ai/conversation_store.py
+@@ -8,7 +8,7 @@
+ from __future__ import annotations
+ 
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ from contextlib import contextmanager
+ from dataclasses import dataclass
+ from datetime import datetime, timezone

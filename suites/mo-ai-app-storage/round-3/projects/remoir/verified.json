@@ -1,0 +1,38 @@
+{
+  "project": "Andrew123s/Remoir",
+  "app_commit": "b61c878e89b1edeb791f682d220b86438b057044",
+  "source_sha256": "5b9c659efff4fd6f39a3ad350a4a7d4e817ffe4dda269df45ffe409b8f0229ff",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "f5d787e7",
+  "phases": {
+    "shared": {
+      "recovered": 1672,
+      "levels": 16,
+      "errors": 0,
+      "journal": "29a2138fdc4cf4a1bb18a5f74316470266aff93dc9ef5985b05d4c0b2c193dab"
+    },
+    "capacity": {
+      "recovered": 4096,
+      "levels": 8,
+      "errors": 0,
+      "journal": "e337d319eb76936077d90484d7432ec4ec51995dfab7057240644a25ad1db828"
+    }
+  },
+  "completed": "2026-12-03T04:12:32.763051+00:00",
+  "harness": {
+    "application.py": "20af7e8305a9e93097d040483df7086199b4dd858adc8af22e73b406422e812b",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "5596f6f8fed1f8bf9238f62b484976baeba750b683b2c439e5927cb001daf449"
+  }
+}

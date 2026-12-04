@@ -1,0 +1,11 @@
+--- a/rag-service/app/rag/embedding_cache.py
++++ b/rag-service/app/rag/embedding_cache.py
+@@ -8,7 +8,7 @@
+ 
+ from __future__ import annotations
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from array import array
+ from collections.abc import Iterable, Sequence

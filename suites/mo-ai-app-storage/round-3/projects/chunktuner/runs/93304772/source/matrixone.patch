@@ -1,0 +1,11 @@
+--- a/src/chunktuner/cache/embedding_cache.py
++++ b/src/chunktuner/cache/embedding_cache.py
+@@ -1,7 +1,7 @@
+ """SQLite-backed embedding cache (SHA256 key)."""
+ 
+ import hashlib
+-import sqlite3
++import mo_dbapi as sqlite3
+ import struct
+ from pathlib import Path
+ from typing import Self

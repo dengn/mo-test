@@ -1,0 +1,11 @@
+--- a/ami_rag/core/embedding_cache.py
++++ b/ami_rag/core/embedding_cache.py
+@@ -4,7 +4,7 @@
+ Đổi embed_model, dim hoặc instruction phía server -> khoá đổi -> cache cũ tự hết hiệu lực.
+ """
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import struct
+ from pathlib import Path
+ 

@@ -1,0 +1,11 @@
+--- a/src/persistence/memory_store.py
++++ b/src/persistence/memory_store.py
+@@ -4,7 +4,7 @@
+ 
+ import logging
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ from dataclasses import dataclass
+ from datetime import datetime, timedelta
+ from typing import List, Optional

@@ -1,0 +1,38 @@
+{
+  "project": "muneeb12011/AgentFlow-OS",
+  "app_commit": "9316ebe4a503202fad371ca865d462719142def7",
+  "source_sha256": "d4a91878df5a6b5f443c26c1e9d17ab21d0b41a4b976821c952669bf77995b1e",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "a76404c4",
+  "phases": {
+    "shared": {
+      "recovered": 1278,
+      "levels": 17,
+      "errors": 0,
+      "journal": "38e348715e7f05f29a08bf05b970ce075a16d6322d488b559bd654f12a726ef7"
+    },
+    "capacity": {
+      "recovered": 4096,
+      "levels": 8,
+      "errors": 0,
+      "journal": "6a96c55bd4697feb89ddd390999c79cf44147811bdcf88338c6cc6a3a2a874ad"
+    }
+  },
+  "completed": "2026-12-03T02:18:29.823241+00:00",
+  "harness": {
+    "application.py": "a97a78fc86709231d0dd1f1b0d08c8fb8cb1ffe6ced24d7cfd60458e1b2f84c6",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "eb3f9f4cc1296588346497dbf2aec79b53d7449c0344a0727f82595e37661608"
+  }
+}

@@ -1,0 +1,11 @@
+--- a/src/comai/history.py
++++ b/src/comai/history.py
+@@ -18,7 +18,7 @@
+ def load_history(session_id: str) -> SQLChatMessageHistory | InMemoryChatMessageHistory:
+     if history_path:
+         return SQLChatMessageHistory(
+-            session_id=session_id, connection_string=f"sqlite:///{history_path}"
++            session_id=session_id, connection=os.getenv("X50_URL",f"sqlite:///{history_path}")
+         )
+     else:
+         return InMemoryChatMessageHistory()

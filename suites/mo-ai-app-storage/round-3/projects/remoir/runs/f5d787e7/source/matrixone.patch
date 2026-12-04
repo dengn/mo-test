@@ -1,0 +1,11 @@
+--- a/app/services/document_store.py
++++ b/app/services/document_store.py
+@@ -7,7 +7,7 @@
+ from __future__ import annotations
+ 
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import uuid
+ from datetime import datetime, timezone

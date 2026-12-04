@@ -1,0 +1,11 @@
+--- a/app/embedding_cache.py
++++ b/app/embedding_cache.py
+@@ -9,7 +9,7 @@
+ import hashlib
+ import json
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ import unicodedata
+ from contextlib import closing
+ from functools import lru_cache
