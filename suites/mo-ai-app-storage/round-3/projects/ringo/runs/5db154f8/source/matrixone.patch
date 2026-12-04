@@ -1,0 +1,11 @@
+--- a/backend/conversation_store.py
++++ b/backend/conversation_store.py
+@@ -7,7 +7,7 @@
+ pattern (own DB file, no new dependency).
+ """
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from contextlib import contextmanager
+ from datetime import datetime, timezone

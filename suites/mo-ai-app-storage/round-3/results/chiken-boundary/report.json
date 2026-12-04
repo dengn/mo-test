@@ -1,0 +1,72 @@
+{
+  "engine": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+  "application": "57397d86dc96bc5b015d439842fba85621ee2266",
+  "database": "x200_boundary_chiken_b637fa1e",
+  "primary_test": "a4116f64",
+  "source": "projects/chiken/runs/a4116f64",
+  "probes": "results/chiken-boundary/b637fa1e/probes.json",
+  "bounds": [
+    {
+      "last": {
+        "unit": "a",
+        "repetitions": 65400,
+        "input_bytes": 65400,
+        "serialized_bytes": 65535,
+        "app_write_returned_normally": true,
+        "native_rows": 1,
+        "read_messages": 1
+      },
+      "first": {
+        "unit": "a",
+        "repetitions": 65401,
+        "input_bytes": 65401,
+        "serialized_bytes": 65536,
+        "app_write_returned_normally": true,
+        "native_rows": 0,
+        "read_messages": 0
+      }
+    },
+    {
+      "last": {
+        "unit": "茶🪶",
+        "repetitions": 3633,
+        "input_bytes": 25431,
+        "serialized_bytes": 65529,
+        "app_write_returned_normally": true,
+        "native_rows": 1,
+        "read_messages": 1
+      },
+      "first": {
+        "unit": "茶🪶",
+        "repetitions": 3634,
+        "input_bytes": 25438,
+        "serialized_bytes": 65547,
+        "app_write_returned_normally": true,
+        "native_rows": 0,
+        "read_messages": 0
+      }
+    }
+  ],
+  "migrated": [
+    {
+      "unit": "a",
+      "repetitions": 65401,
+      "input_bytes": 65401,
+      "serialized_bytes": 65536,
+      "app_write_returned_normally": true,
+      "native_rows": 1,
+      "read_messages": 1
+    },
+    {
+      "unit": "茶🪶",
+      "repetitions": 3634,
+      "input_bytes": 25438,
+      "serialized_bytes": 65547,
+      "app_write_returned_normally": true,
+      "native_rows": 1,
+      "read_messages": 1
+    }
+  ],
+  "migration": "ALTER TABLE `message_store` MODIFY COLUMN `message` MEDIUMTEXT DEFAULT NULL;",
+  "attribution": "Column width is enforced. Application catches the driver error and returns normally. Same messages persist with MEDIUMTEXT."
+}

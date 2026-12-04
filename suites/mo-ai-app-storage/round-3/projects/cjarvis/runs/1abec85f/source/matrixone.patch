@@ -1,0 +1,38 @@
+--- a/src/jarvis/conversation_store.py
++++ b/src/jarvis/conversation_store.py
+@@ -13,7 +13,9 @@
+ from __future__ import annotations
+ 
+ import json
+-import sqlite3
++import os
++import threading
++import mo_dbapi as sqlite3
+ from contextlib import closing
+ from dataclasses import dataclass
+ from datetime import datetime, timezone
+@@ -21,6 +23,9 @@
+ from typing import Any
+ 
+ from loguru import logger
++
++_schema_guard = threading.Lock()
++_initialized_databases = set()
+ 
+ SCHEMA = """
+ CREATE TABLE IF NOT EXISTS conversations (
+@@ -72,8 +77,12 @@
+ 
+         self._connection = sqlite3.connect(self.path, check_same_thread=False)
+         self._connection.row_factory = sqlite3.Row
+-        with self._connection:
+-            self._connection.executescript(SCHEMA)
++        database = os.environ["X50_DATABASE"]
++        with _schema_guard:
++            if database not in _initialized_databases:
++                with self._connection:
++                    self._connection.executescript(SCHEMA)
++                _initialized_databases.add(database)
+ 
+     def close(self) -> None:
+         self._connection.close()

@@ -1,0 +1,11 @@
+--- a/src/perquire/providers/llm_cache.py
++++ b/src/perquire/providers/llm_cache.py
+@@ -9,7 +9,7 @@
+ import hashlib
+ import json
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ from pathlib import Path
+ from typing import Any
+ 

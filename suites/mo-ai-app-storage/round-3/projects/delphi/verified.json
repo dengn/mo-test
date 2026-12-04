@@ -1,0 +1,38 @@
+{
+  "project": "synthetic-sciences/delphi",
+  "app_commit": "a577dbbdfed105aad1f4526fde4bff7d648e30d3",
+  "source_sha256": "79f75a20a00cd564945b960fcbd3b9745050c4cb395b842a0f97ede394a4e224",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "eecec8bd",
+  "phases": {
+    "shared": {
+      "recovered": 2844,
+      "levels": 20,
+      "errors": 0,
+      "journal": "2a6b8f773a1785dbb6dc64a18004fbe7e1ef0c30220674cdb7058c6d7f0a3c19"
+    },
+    "capacity": {
+      "recovered": 4096,
+      "levels": 8,
+      "errors": 0,
+      "journal": "4d836b956bcd68ca40146dcd80498ce76e80b8d623cfaec5a3dcd96777ae243f"
+    }
+  },
+  "completed": "2026-12-03T03:06:13.757231+00:00",
+  "harness": {
+    "application.py": "20af7e8305a9e93097d040483df7086199b4dd858adc8af22e73b406422e812b",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "5596f6f8fed1f8bf9238f62b484976baeba750b683b2c439e5927cb001daf449"
+  }
+}

@@ -1,0 +1,11 @@
+--- a/src/simba/memory/embedding_cache.py
++++ b/src/simba/memory/embedding_cache.py
+@@ -30,7 +30,7 @@
+ import hashlib
+ import logging
+ import pathlib
+-import sqlite3
++import mo_dbapi as sqlite3
+ import time
+ import typing
+ 

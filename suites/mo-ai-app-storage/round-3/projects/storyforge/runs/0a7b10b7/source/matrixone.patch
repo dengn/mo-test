@@ -1,0 +1,11 @@
+--- a/services/embedding_cache.py
++++ b/services/embedding_cache.py
+@@ -18,7 +18,7 @@
+ 
+ import logging
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from datetime import datetime, timezone
+ 

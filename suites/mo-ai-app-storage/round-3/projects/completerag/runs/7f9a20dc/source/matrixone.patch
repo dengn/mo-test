@@ -1,0 +1,20 @@
+--- a/src/tools/conversation_store.py
++++ b/src/tools/conversation_store.py
+@@ -7,7 +7,7 @@
+ 
+ Single-user, no auth required.
+ """
+-import sqlite3
++import mo_dbapi as sqlite3
+ import os
+ from datetime import datetime, timezone
+ from typing import Any, Dict, List, Optional
+@@ -65,7 +65,7 @@
+             """
+             CREATE UNIQUE INDEX IF NOT EXISTS unique_message_turn_role
+             ON messages(conversation_id, turn_id, role)
+-            WHERE turn_id IS NOT NULL
++            
+             """
+         )
+ 

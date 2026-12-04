@@ -1,0 +1,20 @@
+--- a/backend/synsc/core/llm_cache.py
++++ b/backend/synsc/core/llm_cache.py
+@@ -20,7 +20,7 @@
+ import base64
+ import hashlib
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ import time
+ import uuid
+@@ -173,7 +173,7 @@
+             )
+             excess = conn.execute(
+                 """
+-                SELECT MAX(COUNT(*) - ?, 0)
++                SELECT GREATEST(CAST(COUNT(*) AS SIGNED) - ?, 0)
+                 FROM search_stage_cache
+                 WHERE namespace = ?
+                 """,

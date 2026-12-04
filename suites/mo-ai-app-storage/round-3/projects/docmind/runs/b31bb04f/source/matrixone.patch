@@ -1,0 +1,24 @@
+--- a/src/doc2mind/core/store/chat_store.py
++++ b/src/doc2mind/core/store/chat_store.py
+@@ -13,7 +13,7 @@
+ 
+ from __future__ import annotations
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from collections.abc import Generator
+ from contextlib import contextmanager
+@@ -146,9 +146,10 @@
+             except sqlite3.Error:
+                 pass
+             # FTS5 会话全文索引（rowid 对齐 chat_messages.id；CJK 入库时分词）
++            conn.execute("SET experimental_fulltext_index=1")
+             conn.execute(
+-                "CREATE VIRTUAL TABLE IF NOT EXISTS chat_messages_fts "
+-                "USING fts5(content, tokenize='unicode61')"
++                "CREATE TABLE IF NOT EXISTS chat_messages_fts "
++                "(rowid BIGINT PRIMARY KEY, content MEDIUMTEXT, FULLTEXT INDEX idx_content (content))"
+             )
+             self._rebuild_fts_if_needed(conn)
+             conn.commit()

@@ -1,0 +1,11 @@
+--- a/apps/api/memory/conversation_store.py
++++ b/apps/api/memory/conversation_store.py
+@@ -5,7 +5,7 @@
+ """
+ 
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ import threading
+ from contextlib import contextmanager
+ from datetime import datetime, timezone

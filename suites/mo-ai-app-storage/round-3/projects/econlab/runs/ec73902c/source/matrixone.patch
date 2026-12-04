@@ -1,0 +1,11 @@
+--- a/shared/rag/document_store.py
++++ b/shared/rag/document_store.py
+@@ -20,7 +20,7 @@
+ 
+ import json
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ from datetime import datetime, timezone
+ from typing import Any, Callable, Dict, List, Optional
+ 

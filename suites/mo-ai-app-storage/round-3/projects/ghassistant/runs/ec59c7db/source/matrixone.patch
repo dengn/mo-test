@@ -1,0 +1,11 @@
+--- a/conversation_store.py
++++ b/conversation_store.py
+@@ -4,7 +4,7 @@
+ Stores and retrieves conversation history for context and continuity
+ """
+ 
+-import sqlite3
++import mo_dbapi as sqlite3
+ import json
+ from datetime import datetime, timedelta
+ from pathlib import Path

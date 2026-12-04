@@ -1,0 +1,11 @@
+--- a/storage/chat_store.py
++++ b/storage/chat_store.py
+@@ -3,7 +3,7 @@
+ 
+ import json
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ from contextlib import contextmanager
+ import uuid
+ from datetime import datetime, timezone

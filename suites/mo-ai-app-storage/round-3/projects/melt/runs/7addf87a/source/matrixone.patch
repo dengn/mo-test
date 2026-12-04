@@ -1,0 +1,11 @@
+--- a/src/melt/llm_cache.py
++++ b/src/melt/llm_cache.py
+@@ -7,7 +7,7 @@
+ 
+ import hashlib
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ from dataclasses import dataclass
+ from datetime import UTC, datetime
+ from pathlib import Path

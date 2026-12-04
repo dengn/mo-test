@@ -1,0 +1,10 @@
+--- a/conversation_store.py
++++ b/conversation_store.py
+@@ -1,6 +1,6 @@
+ from __future__ import annotations
+ import os
+-import sqlite3
++import mo_dbapi as sqlite3
+ import uuid
+ from datetime import datetime, timezone
+ from pathlib import Path

@@ -1,0 +1,9 @@
+--- a/src/chat_store.py
++++ b/src/chat_store.py
+@@ -1,5 +1,5 @@
+ import json
+-import sqlite3
++import mo_dbapi as sqlite3
+ from contextlib import contextmanager
+ from datetime import datetime, timezone
+ from pathlib import Path

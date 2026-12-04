@@ -1,0 +1,11 @@
+--- a/backend/app/services/embedding_cache.py
++++ b/backend/app/services/embedding_cache.py
+@@ -3,7 +3,7 @@
+ from __future__ import annotations
+ 
+ import hashlib
+-import sqlite3
++import mo_dbapi as sqlite3
+ import struct
+ import threading
+ from pathlib import Path

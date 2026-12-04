@@ -1,0 +1,38 @@
+{
+  "project": "Rajaykumar12/ringo",
+  "app_commit": "919041ae4150810833cf9ee79e394d2246d64f20",
+  "source_sha256": "0e511372f75818450f6587c9f89f212368f99dede7fce8c646eb10b1b46c8c49",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "5db154f8",
+  "phases": {
+    "shared": {
+      "recovered": 8770,
+      "levels": 21,
+      "errors": 0,
+      "journal": "6732ae364c13091849934d783a146470fa3f3f7d10fb7bccfdb8280655369d01"
+    },
+    "capacity": {
+      "recovered": 8192,
+      "levels": 9,
+      "errors": 0,
+      "journal": "932e6b0f11f51c099f95d3519cc6535abab3c373dbe369903c2d66ce195736a3"
+    }
+  },
+  "completed": "2026-12-03T04:16:23.795841+00:00",
+  "harness": {
+    "application.py": "20af7e8305a9e93097d040483df7086199b4dd858adc8af22e73b406422e812b",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "5596f6f8fed1f8bf9238f62b484976baeba750b683b2c439e5927cb001daf449"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "project": "OpenBMB/UltraRAG",
+  "app_commit": "5f48fff03c749c04b804cd2b0505836b03ca1a1d",
+  "source_sha256": "9c5c41fb3a6194ee92ce352ebd140851dc02c89a52d635dc1a0abe76bc4e514e",
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "run": "2b905922",
+  "phases": {
+    "shared": {
+      "recovered": 1643,
+      "levels": 19,
+      "errors": 0,
+      "journal": "173bae2b8c4bfeb33314727ad871817c562ecd2ee3165032538fb1ea506277df"
+    },
+    "capacity": {
+      "recovered": 4096,
+      "levels": 8,
+      "errors": 0,
+      "journal": "b825e8d6f87c6f1b6c525bae094173a44e0dc6ecf1eec6de2a0ca751180b2e3a"
+    }
+  },
+  "completed": "2026-12-03T04:31:38.085144+00:00",
+  "harness": {
+    "application.py": "20af7e8305a9e93097d040483df7086199b4dd858adc8af22e73b406422e812b",
+    "deep_case.py": "87aba3597a7635fdd7b12acf9fd951b72654e4386416b096a5471a345f8440a1",
+    "mo_dbapi.py": "5596f6f8fed1f8bf9238f62b484976baeba750b683b2c439e5927cb001daf449"
+  }
+}

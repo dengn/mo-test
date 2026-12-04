@@ -1,0 +1,4675 @@
+{
+  "verified": 50,
+  "prepared": 51,
+  "target": 50,
+  "engine": {
+    "process_attestation": "unchanged process PID and executable command line, on-disk SHA-256 and SQL build identity",
+    "commit": "66002aa3fd0759485f1e2d3cf25c239d46ca2214",
+    "sql_commit": "66002aa3",
+    "build_epoch": 1796263652,
+    "sql_version": "8.0.30-MatrixOne-v1.3.0",
+    "binary_sha256": "fbc16ae732a380f7fd6d3d45a8a741a29cdd1a3684f0a15954bff9c537fb8ade",
+    "pid": 2167099,
+    "host": "127.0.0.1",
+    "port": 16061,
+    "verified": "2026-12-03T02:15:34.796054+00:00"
+  },
+  "audit_failures": [],
+  "updated_utc": "2026-12-03T04:34:32.405964+00:00",
+  "cases": [
+    {
+      "repository": "AP3X-Dev/AG3NT",
+      "github_id": 1174716158,
+      "commit": "1803d52c946b76c5ec7ec49fa7298b6664be8d0d",
+      "source_files": {
+        "apps/agent/ag3nt_agent/embedding_cache.py": "7c07fb5141cdc07111def88bd97f3b0eb3cf55c5"
+      },
+      "scope": "本地智能体缓存模型嵌入，由内容键读回，核对浮点向量。",
+      "evidence": "projects/ag3nt/runs/95b6ff46",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:28:28.905032+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 2519,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 189.88,
+          "read": 157.16,
+          "mixed": 149.81
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 2519
+        },
+        "journal": "288669e8d73cfdb2538877ddec1c8d7e43a4a1ee6970a7e581fbd8990618a9ef"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 182.26
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "e924f9770532bcaf14c75002db798705e3ff869da0d21f4bcc4ba38e5a5c19aa"
+      }
+    },
+    {
+      "repository": "muneeb12011/AgentFlow-OS",
+      "github_id": 1239109604,
+      "commit": "9316ebe4a503202fad371ca865d462719142def7",
+      "source_files": {
+        "backend/services/chat_store.py": "826a12ad489178eac94e03c35af8fbcf0d50ee67"
+      },
+      "scope": "按租户和用户保存工作流节点发言，并校验会话归属。",
+      "evidence": "projects/agentflow/runs/a76404c4",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:18:29.823241+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError(1406, \"Can't cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")"
+        }
+      ],
+      "shared": {
+        "recovered": 1278,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 73.73,
+          "read": 195.06,
+          "mixed": 113.12
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 1278,
+          "messages": 1278
+        },
+        "journal": "38e348715e7f05f29a08bf05b970ce075a16d6322d488b559bd654f12a726ef7"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 66.66
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 4096,
+          "messages": 4096
+        },
+        "journal": "6a96c55bd4697feb89ddd390999c79cf44147811bdcf88338c6cc6a3a2a874ad"
+      }
+    },
+    {
+      "repository": "CodeGeniusDev/AION",
+      "github_id": 1302671054,
+      "commit": "e675cfe7d97dc08847909b0e6f612b8a6949c0f6",
+      "source_files": {
+        "apps/api/memory/conversation_store.py": "41232be046ab15e422d625b6aa1444643958e275"
+      },
+      "scope": "多智能体助手分别持久化用户和任务回复，核验任务归属。",
+      "evidence": "projects/aion/runs/cb5e5f4d",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:31:07.885182+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1486,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 75.01,
+          "read": 435.46,
+          "mixed": 122.08
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1486,
+          "messages": 2972
+        },
+        "journal": "f3640a63e302bf2ae859fa492e232eaba3ec1c5d09e2072cf2cffe2d68a1d127"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 82.17
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 8192
+        },
+        "journal": "ddf9ba7266c355c1248d1403dc0044fc142bcb54bbd6f586f66e04df7a9b63be"
+      }
+    },
+    {
+      "repository": "Asandhu402/Aman",
+      "github_id": 1449011672,
+      "commit": "562e64fb631e0999a7c0ab5160a5d5e71d362799",
+      "source_files": {
+        "conversation_store.py": "7abc31b00181202d75a08c5eaf0082ad0df719c3"
+      },
+      "scope": "桌面助手会话标题和消息保存，按会话核验角色。",
+      "evidence": "projects/aman/runs/d6760154",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:32:57.876246+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1112,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 66.53,
+          "read": 170.11,
+          "mixed": 103.37
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1112,
+          "messages": 1112
+        },
+        "journal": "56978a2fe5e379ab8d42a933288c5f323df191565fbe76365628b3f615af5c72"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 68.99
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 2048,
+          "messages": 2048
+        },
+        "journal": "d44bfaff8435b89fe3e9acf6fcb6efc145a477ff2b48c2d71061376156e8eac3"
+      }
+    },
+    {
+      "repository": "P-Bao/ami-multimodal-retrieval",
+      "github_id": 1426390920,
+      "commit": "d759d7ae69f17b7f0c37b57270b83c569ccf496b",
+      "source_files": {
+        "ami_rag/core/embedding_cache.py": "fa8969633c3784bf6c9c4cd7802fdec823c1e693"
+      },
+      "scope": "多模态检索服务批量写入和查询嵌入，同时验证未命中键。",
+      "evidence": "projects/amiretrieval/runs/2b59aace",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:53:10.127267+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 11733,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "write": 707.89,
+          "read": 1281.3,
+          "mixed": 925.25
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 11733
+        },
+        "journal": "03275c76682f045ebf0e893306b51e666b9b76f7fbf2964177044899633533bb"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 618.64
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "8313fd86320e03fb1e322f4d922f6fec1243dccd230395634a60c48e792a0297"
+      }
+    },
+    {
+      "repository": "Jcstack/ashare-ai-analyst",
+      "github_id": 1271287051,
+      "commit": "162f8ffdbe21df00736a0ccd9f726a17b8339185",
+      "source_files": {
+        "src/intelligence/memory_store.py": "2fb3035cb5235316b75551bd2d17a9594315ec91"
+      },
+      "scope": "金融分析助手按股票代码、类别、来源核对分析记忆。",
+      "evidence": "projects/ashare/runs/96c53bed",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:40:53.567201+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1988,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "write": 159.95,
+          "read": 193.53,
+          "mixed": 134.45
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "memories": 1988
+        },
+        "journal": "b0252013275ed2a6367ee2b94a6de1de984aaeec2e124d462cdeb6a0d993268a"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 149.22
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "memories": 8192
+        },
+        "journal": "56b33e7bbd8e8782ee1be6ee3ec6fcc2c869beb88ad25da488ba28ca2241451b"
+      }
+    },
+    {
+      "repository": "jwardwell7077/agent-audiobook-maker",
+      "github_id": 1028103194,
+      "commit": "d1b5df9622d8e20abf0a1c28c3d066e228aea46a",
+      "source_files": {
+        "src/abm/annotate/llm_cache.py": "71f59a8cd9ed1cd23f5b25e34fd8c2e77d5cc233"
+      },
+      "scope": "有声书注释按人物表、片段位置和模型缓存说话角色结果。",
+      "evidence": "projects/audiobook/runs/637faf4e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:43:04.704416+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 4859,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 246.25,
+          "read": 1060.22,
+          "mixed": 370.58
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "cache": 4859
+        },
+        "journal": "b63e028d67640edc90a78ec9861aeaaca038faeda41fdc4f6078528765d970cb"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 264.39
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "cache": 8192
+        },
+        "journal": "7317b56c6be820e3cbbfef3fb9fc3701a3aec743ee647507bb303fead75b448d"
+      }
+    },
+    {
+      "repository": "yuanjua/chiken",
+      "github_id": 1037240268,
+      "commit": "57397d86dc96bc5b015d439842fba85621ee2266",
+      "source_files": {
+        "src/backends/sessions/history.py": "045cb256244aafae39e1b6c20139efd1df617d28"
+      },
+      "scope": "Zotero 助手问答历史，按会话核对提问角色和正文。",
+      "evidence": "projects/chiken/runs/a4116f64",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:22:30.635323+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "ValueError('not enough values to unpack (expected 1, got 0)')"
+        }
+      ],
+      "shared": {
+        "recovered": 1869,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 138.67,
+          "read": 135.62,
+          "mixed": 129.4
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 1869
+        },
+        "journal": "e2e594f172ac68804fc773c9bc1f30a8420ed66f6b8696791633cb06db37015e"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 157.21
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 8192
+        },
+        "journal": "07d7a6d72072db5be3893aa64d78400003f7579a3d85ff92f46eef71fab9de92"
+      }
+    },
+    {
+      "repository": "shantanu-deshmukh/chunktuner",
+      "github_id": 1227063460,
+      "commit": "2e93db709cdb7e099df3a5a2195c0fa35034654e",
+      "source_files": {
+        "src/chunktuner/cache/embedding_cache.py": "6cb5bb91ab0e2caffbb25e2bd5dd94d4fbdb4f33"
+      },
+      "scope": "分块效果调参工具按模型缓存文本嵌入，逐维校验。",
+      "evidence": "projects/chunktuner/runs/93304772",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:50:58.515139+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 8472,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 480.4,
+          "read": 2037.26,
+          "mixed": 786.76
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8472
+        },
+        "journal": "74eb2222a5a34491120b4f8558cec9877806415c162c762ab505c374d439bd18"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 538.29
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "800d37cd7be77430cdac9a751c10a92440f0ccdf0fb198064d33bbbe90ffb384"
+      }
+    },
+    {
+      "repository": "Couvbat/Jarvis",
+      "github_id": 1149766745,
+      "commit": "28e19c77df6e117f4a58ebae2fb6e87d0e34806a",
+      "source_files": {
+        "src/jarvis/conversation_store.py": "a45a34d28b3638fcc5db00096b6aaa7fbd0f2f58"
+      },
+      "scope": "本地语音助手的对话生命周期和结构化历史。",
+      "evidence": "projects/cjarvis/runs/1abec85f",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:03:29.793321+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 4735,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "write": 230.79,
+          "read": 1905.55,
+          "mixed": 384.91
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4735,
+          "messages": 4735
+        },
+        "journal": "53625027a66e4278d22cc77e14373748926f38f692d44b577cb496ee8a48a12d"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 181.14
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 8192,
+          "messages": 8192
+        },
+        "journal": "6b15e417ee3689b2af27c6c03c33ebb5e2bc34e549d090f83eee414f48de6adf"
+      }
+    },
+    {
+      "repository": "ricopinazo/comai",
+      "github_id": 632668511,
+      "commit": "f56238188ea7fd4a5e5c32b3bc8c32dc6ab68eae",
+      "source_files": {
+        "src/comai/history.py": "ed3b7d625981cd99fbb56c54181f84c7adb20aa7"
+      },
+      "scope": "终端助手持久化结构化消息，通过重新打开会话校验角色和正文。",
+      "evidence": "projects/comai/runs/533ce19e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:49:22.879469+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131313 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 857,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "write": 53.92,
+          "read": 51.23,
+          "mixed": 57.47
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 857
+        },
+        "journal": "79a741de87375a920e6a011001887f21df103b4756c888616571cf3ee2c54eda"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 46.21
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "message_store": 2048
+        },
+        "journal": "83e1a7a46be43bbc44bf1365f1113cbca0cc1f67e5f759d0bf21db6a09d86b31"
+      }
+    },
+    {
+      "repository": "ronitrai27/Complete_Agentic_system",
+      "github_id": 1271878043,
+      "commit": "3abdb6c348f7cf1e60087a604a2eb13f0d85edfb",
+      "source_files": {
+        "src/tools/conversation_store.py": "b1fab305ce4b9e6e237b7226fa408511b743c423"
+      },
+      "scope": "保留路由及问答正文，并通过会话历史接口重载。",
+      "evidence": "projects/completerag/runs/7f9a20dc",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:56:09.525487+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1135,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "write": 61.39,
+          "read": 187.22,
+          "mixed": 89.28
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1135,
+          "messages": 2270,
+          "search_results": 0
+        },
+        "journal": "7fe712c5c02b34223a1e9ed8249693fef24d7da82209ba7033dcb94a81a088a0"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 58.66
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 8192,
+          "search_results": 0
+        },
+        "journal": "de3143ebb23316ee156dc79afef4b27ca3e7b9ef5396d0f30971aebcbfde6e75"
+      }
+    },
+    {
+      "repository": "synthetic-sciences/delphi",
+      "github_id": 1184450072,
+      "commit": "a577dbbdfed105aad1f4526fde4bff7d648e30d3",
+      "source_files": {
+        "backend/synsc/core/llm_cache.py": "c296809d6728377305d32e0031d585d533af479a"
+      },
+      "scope": "结构化模型结果的持久缓存，重连后核对嵌套数据。",
+      "evidence": "projects/delphi/runs/eecec8bd",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:06:13.757231+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 2844,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "write": 127.57,
+          "read": 496247.75,
+          "mixed": 223.44
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "search_stage_cache": 2844,
+          "search_stage_flights": 0
+        },
+        "journal": "2a6b8f773a1785dbb6dc64a18004fbe7e1ef0c30220674cdb7058c6d7f0a3c19"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 123.05
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "search_stage_cache": 4096,
+          "search_stage_flights": 0
+        },
+        "journal": "4d836b956bcd68ca40146dcd80498ce76e80b8d623cfaec5a3dcd96777ae243f"
+      }
+    },
+    {
+      "repository": "yyh2003-10/DocMind",
+      "github_id": 1315721498,
+      "commit": "8d810cd3a187aace4368b517345bdd6dd2fa6064",
+      "source_files": {
+        "src/doc2mind/core/store/chat_store.py": "c37d56215724de5ad31fb7bb1a628c75ed75f53c"
+      },
+      "scope": "文档 RAG 助手完整问答轮、引用和检索轨迹。",
+      "evidence": "projects/docmind/runs/b31bb04f",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T02:58:33.047896+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1127,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 68.28,
+          "read": 150.81,
+          "mixed": 100.71
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_messages": 2254,
+          "chat_messages_fts": 2254,
+          "chat_sessions": 1127
+        },
+        "journal": "7bf97d58bb048a146dd50a7c158be5c051b6047ccbd8defbf0c142a5c7f5a812"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 71.76
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_messages": 8192,
+          "chat_messages_fts": 8192,
+          "chat_sessions": 4096
+        },
+        "journal": "58161028920f1810ce470a1e8a696dc882621423f8461ecf81cab64c9cc48483"
+      }
+    },
+    {
+      "repository": "NezzyGremory/Data-Overview-Research-Assistant",
+      "github_id": 1360213780,
+      "commit": "dbd9b10587d73c61426ba16cbbc9e2ffba213e6e",
+      "source_files": {
+        "app/ai/conversation_store.py": "97093015a6cc1cadf5f1cae97f6e7c1317350009"
+      },
+      "scope": "数据研究助手保存回答、模型标识和引用来源。",
+      "evidence": "projects/doraai/runs/6eabff24",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:01:25.538039+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1247,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "write": 64.65,
+          "read": 147.37,
+          "mixed": 87.73
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1247,
+          "messages": 1247
+        },
+        "journal": "2092827bfbe43dcd4c5c07c2b7b94f3ef13d659b84c8b4e4c5f7272d1fb885c9"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 63.14
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096,
+          "messages": 4096
+        },
+        "journal": "52758cce2db2aa83b31c177b9b94ce84a069875e428abe7c651a282c96bc2f38"
+      }
+    },
+    {
+      "repository": "LoveElysia1314/dualign",
+      "github_id": 1256808764,
+      "commit": "dcb9008d0aa0db2bf6291b281b54639fb81daced",
+      "source_files": {
+        "src/dualign/services/embedding_cache.py": "ce4d938b94356b4a09f5d3fd96cf9978e11be9f4"
+      },
+      "scope": "双语句子对齐缓存保存模型、文本哈希及浮点数组。",
+      "evidence": "projects/dualign/runs/bcc803ab",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:08:09.370004+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 14730,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "write": 818.52,
+          "read": 2274.78,
+          "mixed": 1244.7
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "vecs": 14730
+        },
+        "journal": "5550593aac599ab527dcc6bac5439dc26945b00f64bd28d74ff8fe4d10b199d7"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 605.23
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "vecs": 8192
+        },
+        "journal": "b4787596ee1e16f7e42d57b8973c5587ea0406f8dbf2e821416b8774c50e637e"
+      }
+    },
+    {
+      "repository": "AgenticEconLab/agentic-econ-lab",
+      "github_id": 1407571642,
+      "commit": "6e8e99d7b5e39bad2ecc5536a82974ac97831cc0",
+      "source_files": {
+        "shared/rag/document_store.py": "dcefbde1c01b4f25e09788094f8417f73d57d875"
+      },
+      "scope": "经济研究文献库保存摘要、作者与年份，再按文献 ID 查询。",
+      "evidence": "projects/econlab/runs/ec73902c",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:10:01.790409+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 9531,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 618.37,
+          "read": 1859.4,
+          "mixed": 775.71
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "documents": 9531
+        },
+        "journal": "0ccde31df049aa11e14c0b2c763aa62b4218862f648e76b2d83b9d2c36f15b83"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 555.75
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "documents": 8192
+        },
+        "journal": "5b132220ef7d4c053ffba22723e65c0a9e8d7eeebe22b6f92aebc0a62e6da42b"
+      }
+    },
+    {
+      "repository": "Dev-serpent/Project_Fiona",
+      "github_id": 1221364983,
+      "commit": "7eef8cd63138638cca01856678999e0e014633c4",
+      "source_files": {
+        "Agent/chat_store.py": "f252e67027f8ee59aadc5be9f64ff47c67b8a38c"
+      },
+      "scope": "角色会话恢复，校验消息的模型、个性与 token 计数。",
+      "evidence": "projects/fiona/runs/51480853",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:12:24.165292+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1151,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 60.78,
+          "read": 655.73,
+          "mixed": 101.2
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 1151,
+          "sessions": 1151
+        },
+        "journal": "57683acb3e3f4004349c603d3d25d9dfbe3db4b4184e21905d3c0dc017442ddd"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 61.36
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 4096,
+          "sessions": 4096
+        },
+        "journal": "857afafe59d02710ca80f406d49969bd32a284c43822e606040c4a832d6f2724"
+      }
+    },
+    {
+      "repository": "scut-zx/Firefly_LLM_Finetune",
+      "github_id": 1293480021,
+      "commit": "c4612578d220f165256de094626009a5dcbb0a5c",
+      "source_files": {
+        "backend/chat_store.py": "175ac153428bdec0cafe7cd590a012e2f6a4da7b"
+      },
+      "scope": "微调工作台保存模型回复，以会话 ID 核对角色和正文。",
+      "evidence": "projects/firefly/runs/ec50586e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:14:59.186860+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1130,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "write": 66.1,
+          "read": 135.0,
+          "mixed": 83.4
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "feedback": 0,
+          "messages": 1130,
+          "sessions": 1130
+        },
+        "journal": "8ea61d5d1d24afa5f90b86af33eaf4c54b067e4a9d36710bbe690e0d83c8ce63"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 61.66
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "feedback": 0,
+          "messages": 4096,
+          "sessions": 4096
+        },
+        "journal": "c23ee28f4b8b64388183e9e64951ec14eca8fa4dd25da7c524053c17523ed208"
+      }
+    },
+    {
+      "repository": "mdshzb04/Forge",
+      "github_id": 1322628027,
+      "commit": "626afb09b28646abf5e09025a713944475a9ed61",
+      "source_files": {
+        "forgecli/optimizer/embedding_cache.py": "3a2812197a1e30a212d8f969a00bce51a7f623e1"
+      },
+      "scope": "代码上下文优化器按模型及版本批量保存嵌入，并检查未命中项。",
+      "evidence": "projects/forge/runs/d9a6e2a8",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:17:06.591744+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 841,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 51.8,
+          "read": 59.51,
+          "mixed": 56.26
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embedding_cache": 841
+        },
+        "journal": "af4910465396e5d4c9947864f7a6f24ec51011410f715f37ee2e9eb6912571e0"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 51.11
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embedding_cache": 2048
+        },
+        "journal": "47543a4bd82c3e1ce805ce76137d8d05cb6da10d87ae522ac591025cf53993fe"
+      }
+    },
+    {
+      "repository": "ohnotnow/gepetto-discord-bot",
+      "github_id": 666413174,
+      "commit": "8a9781c38a287f14c0b5d99de4a2ffc021f11576",
+      "source_files": {
+        "src/persistence/memory_store.py": "e233891cd06295ff2ce979afef2e790482a40a4e"
+      },
+      "scope": "Discord 助手按服务器与用户隔离长期简介。",
+      "evidence": "projects/gepetto/runs/e445c444",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:20:51.099110+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1716,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 156.16,
+          "read": 101.3,
+          "mixed": 116.32
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "user_bios": 1716,
+          "user_memories": 0
+        },
+        "journal": "b5be8d26f430d935fe5b4c0bc10c0724a6fb66a3c9f63fbf1d2c5d41bd1047bc"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 148.93
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "user_bios": 8192,
+          "user_memories": 0
+        },
+        "journal": "1c0a7be921f9dced89b03893d6656c8c6324fa1cf9bb281cad78a53594b9844d"
+      }
+    },
+    {
+      "repository": "zebadiee/gh-ai-assistant",
+      "github_id": 1073135154,
+      "commit": "ac77dfd7e75ebf00f4a58cb4f3a816d8f8326f7b",
+      "source_files": {
+        "conversation_store.py": "952c041302a67b9c3154808eac07d2ba4d3b910f"
+      },
+      "scope": "GitHub 助手对话持久化，核对消息角色、模型和用量。",
+      "evidence": "projects/ghassistant/runs/ec59c7db",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:22:33.059018+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 884,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 50.41,
+          "read": 206.17,
+          "mixed": 80.17
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 884,
+          "messages": 884
+        },
+        "journal": "f9f0b09847e7af00bfc3f56e7e63983dbb0600d1c93a84df1012d9b7bb500c43"
+      },
+      "capacity": {
+        "recovered": 2048,
+        "errors": 0,
+        "levels": 7,
+        "ops_s": {
+          "write": 46.82
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 2048,
+          "messages": 2048
+        },
+        "journal": "fc04df20c7fd5a1028b6918e030475a40fbfd85384a0f5fa8c179d1341641a99"
+      }
+    },
+    {
+      "repository": "Concyclics/GraphMem",
+      "github_id": 1274008631,
+      "commit": "3e267f997ffa3634244be0552080330f77c6d3e1",
+      "source_files": {
+        "src/graphmem/query_embedding_cache.py": "dc5ed2de1518baa8ea4dc8b372fcc14987e77045"
+      },
+      "scope": "查询嵌入批量写入，检查命中和缺失键与浮点向量。",
+      "evidence": "projects/graphmem/runs/57e83e4e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:25:55.690436+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 2239,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "write": 175.02,
+          "read": 143.97,
+          "mixed": 151.83
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "cache_metadata": 1,
+          "query_embeddings": 2239
+        },
+        "journal": "fab0d6870b567913d88fe3bf513c3cdecf657fef3c9b215627a388b33cfcb9e0"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 154.13
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "cache_metadata": 1,
+          "query_embeddings": 8192
+        },
+        "journal": "31407751ce3e67a67dd806569393c9399b4357daa983fa1c50b7abe2557ca6d0"
+      }
+    },
+    {
+      "repository": "Cyril-36/Interview-Eval",
+      "github_id": 1182681932,
+      "commit": "988b8b8c697d7ef4ddf6639cd75d7af84ef962f9",
+      "source_files": {
+        "backend/app/services/llm_cache.py": "b86267ab817c2ee15e4ebf4951f1678ecd004ad4"
+      },
+      "scope": "面试评估缓存保存评分和解释，校验评估维度隔离。",
+      "evidence": "projects/interview/runs/2faa089c",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:28:23.373214+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 3236,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 193.91,
+          "read": 476.92,
+          "mixed": 248.16
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_cache": 3236
+        },
+        "journal": "ecb12b3b74edc03615e5b1ff867bafdc6d846b4bd8a44399d7cc7cbdd7953486"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 205.1
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_cache": 8192
+        },
+        "journal": "42fc23626069a1158e3d87aa95050967602998698078b155e25c0c5fcadcc2c2"
+      }
+    },
+    {
+      "repository": "Matheussoranco/I.S.A.A.C",
+      "github_id": 1162218869,
+      "commit": "e3586681eb9a8896d8b2fe6e71cacc701cec514e",
+      "source_files": {
+        "src/isaac/interfaces/conversation_store.py": "213e6695807e60e9fef4d558ec87cee3a75c08f3"
+      },
+      "scope": "神经符号智能体会话问答，核对角色顺序和正文。",
+      "evidence": "projects/isaac/runs/0375b644",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:30:40.297275+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 310,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 14.4,
+          "read": 55.53,
+          "mixed": 22.59
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 310,
+          "messages": 620
+        },
+        "journal": "5716cc50f5a78c14873784b2677f877e1d6b2816ec45b704de9a95afec244a53"
+      },
+      "capacity": {
+        "recovered": 1024,
+        "errors": 0,
+        "levels": 6,
+        "ops_s": {
+          "write": 13.95
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1024,
+          "messages": 2048
+        },
+        "journal": "8a8f89af18a371feb49841ea4228ac7d8b72945979236d4c7945c5c4024ea736"
+      }
+    },
+    {
+      "repository": "bwarzecha/knowledge-server",
+      "github_id": 1019234597,
+      "commit": "4310058b77fe63ebd2e35b399df32700fa0625e2",
+      "source_files": {
+        "src/vector_store/embedding_cache.py": "e2c416190b1c43f86d4a5a1db35eee6fc687717d"
+      },
+      "scope": "知识库按模型名和内容哈希检索浮点嵌入。",
+      "evidence": "projects/knowledge/runs/141fddd2",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:34:25.702894+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1914,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 158.28,
+          "read": 90.13,
+          "mixed": 129.87
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 1914
+        },
+        "journal": "008d4938959b035f6924fd516b859df9c9fed70638744d87dc5067df45967c29"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 146.42
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "61198f46722b916b6b93c5b9a2b9eabb329f2950563ae3b97a49f3ef479b34b3"
+      }
+    },
+    {
+      "repository": "dolev31/lasagna",
+      "github_id": 1428808706,
+      "commit": "11f3b14d4dd105f5fd2b5f8c1889db39e559fca7",
+      "source_files": {
+        "src/lasagna/utils/llm_cache.py": "5ed0e3a13f909e46c24a1dde13db4154fcf81a0b"
+      },
+      "scope": "评估实验按平台、随机种子和提示键重放模型结果。",
+      "evidence": "projects/lasagna/runs/301be75c",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:43:00.869678+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 2441,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "write": 163.73,
+          "read": 198.21,
+          "mixed": 163.88
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "responses": 2441
+        },
+        "journal": "0aeb5ebd28c70af6d838fe9143d524ec59a0eb48aa7d6a131aa275d4051033b7"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 156.49
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "responses": 8192
+        },
+        "journal": "80c1eca621749073590e0621fd3ef539ef7945af5a2595d50f0b539458e06f74"
+      }
+    },
+    {
+      "repository": "teftef6220/Local_LLM_bot",
+      "github_id": 755105300,
+      "commit": "902b04803dd0c99c939fcf431dc86e32beab2b01",
+      "source_files": {
+        "DB/database.py": "5f2e2454d1f8eabf62c5604dc215035cf2b6f099"
+      },
+      "scope": "语音机器人保存一次问答并按说话人核对模型、Whisper 标记和正文。",
+      "evidence": "projects/localllmbot/runs/ab2f900b",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:36:59.182612+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": false,
+          "matrixone_error": "DataError('(pymysql.err.DataError) (1406, \"Can\\'t cast column from TEXT type to TEXT type because of one or more values in that column. Src length 131087 is larger than Dest length 65535\")')"
+        }
+      ],
+      "shared": {
+        "recovered": 4791,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 280.43,
+          "read": 679.46,
+          "mixed": 403.89
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_sessions": 4791
+        },
+        "journal": "f970d798ba86f1b71faa30552ae823fb4bc9244afcadfc7d6a08c1d51f83b58b"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 256.23
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_sessions": 8192
+        },
+        "journal": "489bfc99fe6313c94d0f0148cb4d4d2396c142fcb3bd225417da7e3cdbe61cb7"
+      }
+    },
+    {
+      "repository": "shisa-ai/MELT",
+      "github_id": 1207976197,
+      "commit": "47c819f417b0d81a57f781ec54d8a5cf84e0c833",
+      "source_files": {
+        "src/melt/llm_cache.py": "df7408a951cd113bb3ef8c9283f76a8e325e5ae9"
+      },
+      "scope": "模型评估工具按任务、模型、提示和解码配置保存评分响应。",
+      "evidence": "projects/melt/runs/7addf87a",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:40:06.560945+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 2747,
+        "errors": 0,
+        "levels": 22,
+        "ops_s": {
+          "write": 158.38,
+          "read": 209.74,
+          "mixed": 198.17
+        },
+        "highest_clients": 128,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 128,
+            "reason": "client ceiling of 128"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_cache": 2747
+        },
+        "journal": "f1094446f58bf41fc4fc455ab5590f0d52a030cab271332429ace5742533baa5"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 161.87
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_cache": 8192
+        },
+        "journal": "a528fa08f6989e928f8a1dd7e8840b75f052f483d66ed0797b4a282db76e948b"
+      }
+    },
+    {
+      "repository": "kryzhh/mockingbird",
+      "github_id": 1249290197,
+      "commit": "79e27dccb00fc3e77f9fc9f023672790287ee403",
+      "source_files": {
+        "backend/chat_store.py": "9b50efcde91d2d6164ce18b0c29acc77ac8cece3"
+      },
+      "scope": "带来源引用的问答消息写入和重载。",
+      "evidence": "projects/mockingbird/runs/11d3dce8",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:45:19.162990+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1375,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "write": 76.4,
+          "read": 202.49,
+          "mixed": 106.54
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 1375,
+          "messages": 1375
+        },
+        "journal": "bbe47df218f64dbcebf205e2f58e44ca56858f27c71bac12b169b71a5a08bd29"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 70.32
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 4096,
+          "messages": 4096
+        },
+        "journal": "02b73ce0532487b4ce92b20dddfa58c85754edc1abc385518a77db7a24a80fd5"
+      }
+    },
+    {
+      "repository": "yujiangsheng/Multimodal_Agent",
+      "github_id": 1177642217,
+      "commit": "3237703e00769013c6085fa513e746378f57a6aa",
+      "source_files": {
+        "pinocchio/utils/conversation_store.py": "748a78a5a3290b373a3e7ee7e373ec00848afc46"
+      },
+      "scope": "多模态助手用真实消息 ID 读回正文，并验证附件元数据。",
+      "evidence": "projects/multimodal/runs/aa12ef10",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:46:55.140050+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 509,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 21.99,
+          "read": 161.49,
+          "mixed": 39.15
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 509,
+          "sessions": 509
+        },
+        "journal": "8ef9d8ea5521706889494ecd222cdfecdb86962c935f3841dfb976328f7e8cff"
+      },
+      "capacity": {
+        "recovered": 1024,
+        "errors": 0,
+        "levels": 6,
+        "ops_s": {
+          "write": 21.46
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 1024,
+          "sessions": 1024
+        },
+        "journal": "e276b5c4635061390cda17a6e9daf5efb5980cfb67e61ee871222ca21fd74e07"
+      }
+    },
+    {
+      "repository": "sepehrtaji-dev/Nova-agent",
+      "github_id": 1389761695,
+      "commit": "a5c9be8b67874ebbb80f8c8f4e219b30cbc09d57",
+      "source_files": {
+        "storage/chat_store.py": "9a14a9cc9e84f7641bb8579b6eaaea2dd73e4d15"
+      },
+      "scope": "本地助手保存附带来源的消息，按会话读回。",
+      "evidence": "projects/nova/runs/0dd6d613",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:49:32.062289+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1520,
+        "errors": 0,
+        "levels": 22,
+        "ops_s": {
+          "write": 68.63,
+          "read": 179.54,
+          "mixed": 103.07
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 1520,
+          "messages": 1520
+        },
+        "journal": "25f38d6c6b69ff39d058f9514f4294b499c1ef88c27bf4636687eef5ef3d4e3f"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 68.1
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chats": 4096,
+          "messages": 4096
+        },
+        "journal": "4f1549623020b6dc7f740b9e1fa465d22e8673376da3ac138c6ac28a3a1ba291"
+      }
+    },
+    {
+      "repository": "ALFAar7/ollama-notebook-ai",
+      "github_id": 1282234964,
+      "commit": "192cf33c6b82ddb58563c1aa63c25eaa57c71855",
+      "source_files": {
+        "src/vector_store.py": "d2a60d1a1d04b8240583441d8eff0a5fe320a58f"
+      },
+      "scope": "翻译笔记分块、译文、嵌入和来源元数据。",
+      "evidence": "projects/ollamanotebook/runs/afb4d290",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:52:23.664534+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 2379,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 177.15,
+          "read": 187.58,
+          "mixed": 174.29
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 2379
+        },
+        "journal": "a286b82cba7d9184b9ee43fbad2d7a96779645a959574355eeee1f835b7976a5"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 180.85
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "0bdc25ff046d6ec878dc4c9879dfabf05eeff852d1c0f6bfe916b401159116c9"
+      }
+    },
+    {
+      "repository": "franklinbaldo/perquire",
+      "github_id": 1010890055,
+      "commit": "a11141cca28c4f383f28d95c4f0bb20577d3a832",
+      "source_files": {
+        "src/perquire/providers/llm_cache.py": "e89ea61a027e86a1a55e8df0aabc3eaccf5b4be0"
+      },
+      "scope": "法律检索助手完整回放模型、提示与采样参数对应的回答。",
+      "evidence": "projects/perquire/runs/f927186a",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:54:22.996860+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 9512,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "write": 628.88,
+          "read": 1111.73,
+          "mixed": 728.86
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_responses": 9512
+        },
+        "journal": "2a1ede93bf9d163e949633b31d3a95e889afcc9655ba8bc06c9d877dec40f0ca"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 606.12
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_responses": 8192
+        },
+        "journal": "fee027bffcd77477f59fef94f35caa112ea612afba121f06461079e76330c423"
+      }
+    },
+    {
+      "repository": "Disorn1998/PERSONAL-BOT",
+      "github_id": 1462305571,
+      "commit": "61c5a08e5b20e169208781e05f68f662e85ac6a8",
+      "source_files": {
+        "persona_bot/chat_store.py": "4491ef19c09079a2f315f574f7392d7cca39957e"
+      },
+      "scope": "角色助手按人格创建话题并保存带元数据的回复。",
+      "evidence": "projects/personalbot/runs/cfad9f1e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:00:41.449398+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 4246,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "write": 250.79,
+          "read": 2153.37,
+          "mixed": 351.65
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 4246,
+          "threads": 4246
+        },
+        "journal": "d0a33ad083cba5b9a5694eb2510f1dbcf82535de5311208d5e916ae7235c30d1"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 213.41
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 8192,
+          "threads": 8192
+        },
+        "journal": "d90729fcb6848605e4dce0c953458abcd1e24a85982c50eb4bbd15464f1151a5"
+      }
+    },
+    {
+      "repository": "MidnaAlfort/EventPhotoSorter",
+      "github_id": 1364306373,
+      "commit": "1dd11b136e4edac70dff799d2caac90a7ac8ef57",
+      "source_files": {
+        "photo_sorter/embedding_cache.py": "c4096130ac312d9530575b1b21f8f7a36cb13587"
+      },
+      "scope": "活动照片整理器保存命名空间内的结构化识别结果。",
+      "evidence": "projects/photosorter/runs/a1122d8c",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:57:01.681933+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 605,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 38.57,
+          "read": 33.59,
+          "mixed": 36.49
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "artifacts": 605
+        },
+        "journal": "fade3de65dbff8f1299596c16bf224fb128856248533577ec0cffdb6e7743feb"
+      },
+      "capacity": {
+        "recovered": 1024,
+        "errors": 0,
+        "levels": 6,
+        "ops_s": {
+          "write": 41.73
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "artifacts": 1024
+        },
+        "journal": "df0c010dc29e3d8126fbbe80eca6a041b5c02b39e452bd32368258ca1d5c1af9"
+      }
+    },
+    {
+      "repository": "13-pieces-teen/PolyUQuest",
+      "github_id": 1260906933,
+      "commit": "11f88e6ce1fe27e564495f1f8423b888c1003165",
+      "source_files": {
+        "src/agent_rag/storage/llm_cache.py": "08b877f466c6f22adf07833409170c38a5098ec4"
+      },
+      "scope": "校园检索问答保存模型响应和 token 使用量，按模型参数回读。",
+      "evidence": "projects/polyuquest/runs/5c97b060",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T03:58:41.184808+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 13332,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "write": 864.79,
+          "read": 2591.17,
+          "mixed": 1102.42
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_cache": 13332
+        },
+        "journal": "1b627949b3052f63690024174b836c9c0318f25fefcf87c6bb798a639fbc7428"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 632.65
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "llm_cache": 8192
+        },
+        "journal": "1538de3b162c4d2cb25f3eea61f009f90708bd1c3bd265d3ee41cd524c9415df"
+      }
+    },
+    {
+      "repository": "vedantbarbhaya/QueryX",
+      "github_id": 991571531,
+      "commit": "ec139a7b591af411894e3877de832d05d219e514",
+      "source_files": {
+        "backend/app/core/conversation_store.py": "e904a134e76e53cd843cc3cc95d22edb94e52705"
+      },
+      "scope": "用用户、会话和查询来源元数据核对已保存的分析对话。",
+      "evidence": "projects/queryx/runs/e6b2ea4e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:03:06.066995+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 8200,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "write": 682.94,
+          "read": 2438.69,
+          "mixed": 369.41
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 8200
+        },
+        "journal": "b583e0e0478e0e6d9bcbc24c9210fd1e2c26063f031a1b69a03ad2e0ea8cea7c"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 620.78
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 8192
+        },
+        "journal": "2ff4361fc118c8451252e2e7d65166446ac86f652a42d2a83d967d293153871c"
+      }
+    },
+    {
+      "repository": "0402anhhuy/RAG-Chatbot",
+      "github_id": 1141075681,
+      "commit": "e8cefcedbda1544a45f7312fd49f28c540a6e43e",
+      "source_files": {
+        "rag-service/app/rag/embedding_cache.py": "1e26d352d848389387d6888e8e4646bd322d91fc"
+      },
+      "scope": "按块校验和与命名空间批量存取嵌入，逐分量核对长度和摘要。",
+      "evidence": "projects/ragchatbot/runs/447bc191",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:05:13.562098+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 4435,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 228.81,
+          "read": 1027.62,
+          "mixed": 368.01
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 4435
+        },
+        "journal": "4aab09ef88b5ffc7080ce1b85a33ee012fbca990866ec1f6e24657c289c34cb3"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 246.77
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "84b5e47e3fcd5396691a2b7c2e75a21d0dfec09959f0281ab8b1fde9b8bc1431"
+      }
+    },
+    {
+      "repository": "Yashbhadiyadra/rag-harness",
+      "github_id": 1285509381,
+      "commit": "12d0b823a55ec1001497fbcfdfa16e487ad8e705",
+      "source_files": {
+        "src/rag_harness/ingest/embedding_cache.py": "cf6bea281d5b9b8040f09c856083ff7ffdfc2b96"
+      },
+      "scope": "检索评估工具在摄取阶段存取嵌入，核对完整维数和数据。",
+      "evidence": "projects/ragharness/runs/5bf7e723",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:14:24.463434+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 16843,
+        "errors": 0,
+        "levels": 20,
+        "ops_s": {
+          "write": 926.71,
+          "read": 2853.27,
+          "mixed": 1399.33
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 16843
+        },
+        "journal": "7ebb3f872b2e2ad4f60100e2092b4f4ae60e6779d3d54d11f016ec10d2c0d61e"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 711.93
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "57990183dc2940cd9e86da438c98a432b9dc9cc2b9743a06d418b39e26e67147"
+      }
+    },
+    {
+      "repository": "Andrew123s/Remoir",
+      "github_id": 1435552574,
+      "commit": "b61c878e89b1edeb791f682d220b86438b057044",
+      "source_files": {
+        "app/services/document_store.py": "cacf8a3ae661aa409ca8a326ed0d4b2d45152786"
+      },
+      "scope": "研究助手存入文档分块，按向量条目标识联查来源和页码。",
+      "evidence": "projects/remoir/runs/f5d787e7",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:12:32.763051+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1672,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 81.12,
+          "read": 672.28,
+          "mixed": 137.28
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 1672,
+          "collections": 0,
+          "collection_documents": 0,
+          "conversations": 0,
+          "documents": 1672,
+          "turns": 0
+        },
+        "journal": "29a2138fdc4cf4a1bb18a5f74316470266aff93dc9ef5985b05d4c0b2c193dab"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 80.36
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chunks": 4096,
+          "collections": 0,
+          "collection_documents": 0,
+          "conversations": 0,
+          "documents": 4096,
+          "turns": 0
+        },
+        "journal": "e337d319eb76936077d90484d7432ec4ec51995dfab7057240644a25ad1db828"
+      }
+    },
+    {
+      "repository": "Rajaykumar12/ringo",
+      "github_id": 1133739437,
+      "commit": "919041ae4150810833cf9ee79e394d2246d64f20",
+      "source_files": {
+        "backend/conversation_store.py": "9fa7080e27beabd231efcfce983b1e74f80be87f"
+      },
+      "scope": "聊天客户端批量保存用户和助手消息，校验会话分隔及双方角色。",
+      "evidence": "projects/ringo/runs/5db154f8",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:16:23.795841+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 8770,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "write": 482.59,
+          "read": 1201.38,
+          "mixed": 708.96
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 17540
+        },
+        "journal": "6732ae364c13091849934d783a146470fa3f3f7d10fb7bccfdb8280655369d01"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 436.58
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "messages": 16384
+        },
+        "journal": "932e6b0f11f51c099f95d3519cc6535abab3c373dbe369903c2d66ce195736a3"
+      }
+    },
+    {
+      "repository": "zitouthani/RSLM",
+      "github_id": 1447526608,
+      "commit": "89e8dc403b23d580ef9c9f0bdc37cc43579c5a77",
+      "source_files": {
+        "src/chat_store.py": "5bbf532a374a028e55154892db963558d019c5ba"
+      },
+      "scope": "多轮文档助手将完整对话序列化后保存和重载。",
+      "evidence": "projects/rslm/runs/cacafabb",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:18:31.383280+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1402,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 95.2,
+          "read": 130.86,
+          "mixed": 111.41
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1402
+        },
+        "journal": "957a144fc1e76ea194b7d3247d0e0ca8a1225d1dba13bea90c690fd22b466499"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 98.38
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 4096
+        },
+        "journal": "0b5c491621bbfadbada166abd35b783996832c4d876a7bc8d8445a880a3c506b"
+      }
+    },
+    {
+      "repository": "mahmoudimus/simba",
+      "github_id": 1151129786,
+      "commit": "da7d351eb9961d3f64853bc6e53b45dbdb690502",
+      "source_files": {
+        "src/simba/memory/embedding_cache.py": "3fb84e26094e6936d469ed5050882644a47c535b"
+      },
+      "scope": "记忆服务以模型、检索前缀和内容共同定位向量。",
+      "evidence": "projects/simba/runs/c4dabf4c",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:20:52.906986+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 9652,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "write": 737.78,
+          "read": 357.96,
+          "mixed": 595.94
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 9652
+        },
+        "journal": "c557544a6ffae24112ace168b95050ce15b479e49bbb22508eb79bdecee3e8b6"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 599.89
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "40db788ad205cf827f8bd2da8207543ccf906e82b260de09694729576c1a0613"
+      }
+    },
+    {
+      "repository": "ArrivedAditya/soul",
+      "github_id": 1115904256,
+      "commit": "8f6593bff18e97899e0674dae0cd4cd281be8abf",
+      "source_files": {
+        "soul/memory/memory_store.py": "ee4734f188907743e475d0aebe643f302123baa8"
+      },
+      "scope": "按记忆编号核对内容、记忆类型和来源。",
+      "evidence": "projects/soul/runs/bb9f3904",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:22:30.335856+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 7990,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 469.0,
+          "read": 1841.53,
+          "mixed": 765.14
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "memories": 7990
+        },
+        "journal": "c22b2047cd057392ea75da317777c06f6d120bb5269f188cad79b678f8915b86"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 480.65
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "memories": 8192
+        },
+        "journal": "d7df8be238562e7b4fdbb7cb6784bb349e829f39a0a9758208735dc8eda73967"
+      }
+    },
+    {
+      "repository": "HieuNTg/STORYFORGE",
+      "github_id": 1189562192,
+      "commit": "4b4d184d50a5d2742dbd2ac24373418aae9d24e2",
+      "source_files": {
+        "services/embedding_cache.py": "1ea7ea578419c19105919efcab8b645626d72b48"
+      },
+      "scope": "故事生成器持久化模型键和二进制嵌入，比较完整向量。",
+      "evidence": "projects/storyforge/runs/0a7b10b7",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:24:17.413578+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 13665,
+        "errors": 0,
+        "levels": 21,
+        "ops_s": {
+          "write": 683.91,
+          "read": 2987.64,
+          "mixed": 1108.75
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embedding_cache": 13665
+        },
+        "journal": "9f3ea0d4670d35938625ed92f352215a9a09a1de5b3090746e4783c96fa45dff"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 559.82
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embedding_cache": 8192
+        },
+        "journal": "d21b0bdf4bbf828fe57620042d6791d4b6304bd31cef356c3cc3c2303cae3984"
+      }
+    },
+    {
+      "repository": "Ttungx/tanwei",
+      "github_id": 1195047434,
+      "commit": "689b47404d42fccb85f2120e2eca660c4c6dc04b",
+      "source_files": {
+        "services/central-agent/app/agent/conversation_store.py": "2df8650e7c3cc44225c0cb328850a804f960d324"
+      },
+      "scope": "中心智能体按对话重组消息历史，核对两种角色的顺序。",
+      "evidence": "projects/tanwei/runs/84c5f69e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:25:49.498001+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 611,
+        "errors": 0,
+        "levels": 17,
+        "ops_s": {
+          "write": 27.52,
+          "read": 194.93,
+          "mixed": 46.83
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 1222
+        },
+        "journal": "6986c71bf8fb311701e9826b3e7408c31c96928314134568b5ba3762d46cbf43"
+      },
+      "capacity": {
+        "recovered": 1024,
+        "errors": 0,
+        "levels": 6,
+        "ops_s": {
+          "write": 25.44
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "conversations": 2048
+        },
+        "journal": "ffc18054a5853ef516939368173eae84f26a491a0b482ff8c82839367ebca4b2"
+      }
+    },
+    {
+      "repository": "mindu2kk/TruyenKieuChat",
+      "github_id": 1071368661,
+      "commit": "5e08978520d733d868fece2752d0afcff91893a4",
+      "source_files": {
+        "app/embedding_cache.py": "ede7c96bb89ea4ebc543f1b3568d1691a71303ba"
+      },
+      "scope": "文学问答查询缓存按模型、任务类型、维数和文本键读取。",
+      "evidence": "projects/truyenkieu/runs/18dde8a1",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:29:24.852589+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1894,
+        "errors": 0,
+        "levels": 18,
+        "ops_s": {
+          "write": 157.07,
+          "read": 101.75,
+          "mixed": 129.82
+        },
+        "highest_clients": 32,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "query_embeddings": 1894
+        },
+        "journal": "1a1b0b27755a8ff9b0524c39427eaec2562bc1a169f7d97057d10c0130b42f8c"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 156.97
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "query_embeddings": 8192
+        },
+        "journal": "d82aa7e210b68663defb6c756765aec9416f161a922e1f7453bb904ac647b7f7"
+      }
+    },
+    {
+      "repository": "OpenBMB/UltraRAG",
+      "github_id": 917628875,
+      "commit": "5f48fff03c749c04b804cd2b0505836b03ca1a1d",
+      "source_files": {
+        "ui/backend/chat_store.py": "3539972821f4fac550cfb2072840e557c2c0f4fd"
+      },
+      "scope": "RAG 工作台按用户保存管线会话，验证标题和消息列表。",
+      "evidence": "projects/ultrarag/runs/2b905922",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:31:38.085144+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 1643,
+        "errors": 0,
+        "levels": 19,
+        "ops_s": {
+          "write": 94.69,
+          "read": 175.39,
+          "mixed": 131.95
+        },
+        "highest_clients": 64,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 32,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 64,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_messages": 1643,
+          "chat_sessions": 1643
+        },
+        "journal": "173bae2b8c4bfeb33314727ad871817c562ecd2ee3165032538fb1ea506277df"
+      },
+      "capacity": {
+        "recovered": 4096,
+        "errors": 0,
+        "levels": 8,
+        "ops_s": {
+          "write": 102.7
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "40-second insertion window at a completed capacity level"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "chat_messages": 4096,
+          "chat_sessions": 4096
+        },
+        "journal": "b825e8d6f87c6f1b6c525bae094173a44e0dc6ecf1eec6de2a0ca751180b2e3a"
+      }
+    },
+    {
+      "repository": "maxshushanikov/voxentia-assistant",
+      "github_id": 1223309363,
+      "commit": "362123cfa58cf6e9b801c324c5cb9f962368ad5d",
+      "source_files": {
+        "backend/app/services/embedding_cache.py": "e73cbb584e0fd7d3b8155e3f155b05e438d00118"
+      },
+      "scope": "本地虚拟助手的文本嵌入缓存，跨进程还原二进制向量。",
+      "evidence": "projects/voxentia/runs/0557291e",
+      "source_provenance": "snapshot",
+      "completed": "2026-12-03T04:33:45.022086+00:00",
+      "payloads": [
+        {
+          "bytes": 31,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 1039,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 16399,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        },
+        {
+          "bytes": 131087,
+          "reference_ok": true,
+          "matrixone_ok": true,
+          "matrixone_error": null
+        }
+      ],
+      "shared": {
+        "recovered": 4662,
+        "errors": 0,
+        "levels": 16,
+        "ops_s": {
+          "write": 246.45,
+          "read": 1074.39,
+          "mixed": 376.14
+        },
+        "highest_clients": 16,
+        "termination": [
+          {
+            "profile": "read",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "write",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          },
+          {
+            "profile": "mixed",
+            "clients": 16,
+            "reason": "two successive levels within 8% of prior peak"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 4662
+        },
+        "journal": "0d4258697bfb56f93e669125861e54c9c5464a0bd84d809d7296f4413a5097ed"
+      },
+      "capacity": {
+        "recovered": 8192,
+        "errors": 0,
+        "levels": 9,
+        "ops_s": {
+          "write": 246.13
+        },
+        "highest_clients": 4,
+        "termination": [
+          {
+            "profile": "write",
+            "clients": 4,
+            "reason": "per-case retained-key budget of 8192"
+          }
+        ],
+        "error_examples": [],
+        "tables": {
+          "embeddings": 8192
+        },
+        "journal": "3d5a746563a26f5c8955d493dedd8561b3535dfab4456d3483c03ede9a017e50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+--- a/DB/database.py
++++ b/DB/database.py
+@@ -7,11 +7,11 @@
+ class User(Base):
+     __tablename__ = 'chat_sessions'
+ 
+-    speaker_id = Column(String, nullable=False)
++    speaker_id = Column(String(192), nullable=False)
+     session_id = Column(Integer, nullable=False)
+     time_stamp = Column(Integer, nullable=False)
+     use_whisper = Column(Boolean, default=False)
+-    llm_model_name = Column(String)
++    llm_model_name = Column(String(192))
+     question = Column(Text)
+     answer = Column(Text)
+     
